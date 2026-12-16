@@ -182,6 +182,18 @@ The following methods operate on the selected family’s state and data.
   net.mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
   ```
 
+  <a id="worked-capi_1a5922107cc84476"></a>
+  **LMX example · `MQTT_ProcessLoop`**
+
+  context is an MQTTContext_t whose callbacks receive incoming packets.
+
+  ```lm2
+  context :net.mqtt\coremqtt\MQTTContext_t
+  net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
+  ```
+
+  Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination.
+
   **C implementation:** [core_mqtt.c:5140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5140)
 
   Source: [core_mqtt.h:1293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1293) · [LMX adapter: net.lm2:28931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28931) · [core_mqtt.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1294) · [LMX adapter: net.lm2:28931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28931)
@@ -1049,10 +1061,10 @@ The following methods operate on the selected family’s state and data.
       return: int
       run:
           matches :native_bool 0
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative.MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative.MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches = 0)
           Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
           return: 0
   ```
@@ -1070,6 +1082,20 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net.mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
   ```
+
+  <a id="worked-capi_e77f66c41ce981fa"></a>
+  **LMX example · `MQTT_Publish`**
+
+  The fragment takes a packet id and publishes info. The fourth argument is 0: no MQTT 5 properties.
+
+  ```lm2
+  context :net.mqtt\coremqtt\MQTTContext_t
+  info :net.mqtt\coremqtt\MQTTPublishInfo_t
+  packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+  net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
+  ```
+
+  Check the status. The fourth argument carries MQTT 5 properties; info contains explicit payload and topic lengths.
 
   **C implementation:** [core_mqtt.c:4731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4731)
 
@@ -2394,6 +2420,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net.mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
   ```
+
+  <a id="worked-capi_587391547ed397fb"></a>
+  **LMX example · `MQTT_GetPacketId`**
+
+  context is an MQTTContext_t. GetPacketId takes the next packet id for QoS 1.
+
+  ```lm2
+  context :net.mqtt\coremqtt\MQTTContext_t
+  net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+  ```
+
+  A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions.
 
   **C implementation:** [core_mqtt.c:5193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5193)
 

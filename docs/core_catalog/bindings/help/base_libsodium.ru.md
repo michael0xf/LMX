@@ -25,19 +25,25 @@ TaggedSize:
 
 ## Примеры вызовов
 
-[`crypto_aead_aegis128l_keybytes`](#worked-capi_2154608646f83f89) · [`crypto_aead_aegis256_abytes`](#worked-capi_dc13ee77f628a020) · [`crypto_aead_chacha20poly1305_keybytes`](#worked-capi_aba3d3ddede0c026) · [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](#worked-capi_d6adce4a84795977)
+[`crypto_aead_aegis128l_keybytes`](#worked-capi_2154608646f83f89) · [`crypto_aead_aegis256_abytes`](#worked-capi_dc13ee77f628a020) · [`crypto_aead_chacha20poly1305_keybytes`](#worked-capi_aba3d3ddede0c026) · [`crypto_auth`](#worked-capi_c0ba52ce84984f2c)
 
-[`crypto_box_sealbytes`](#worked-capi_39d9f51ab3f8ce99) · [`crypto_core_ed25519_is_valid_point`](#worked-capi_28b967732bb4b42f) · [`crypto_core_keccak1600_statebytes`](#worked-capi_6146eb8bcf25c1c2) · [`crypto_core_ristretto255_is_valid_point`](#worked-capi_a1428480f3d53039)
+[`crypto_auth_verify`](#worked-capi_7f6a07b9818f271c) · [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](#worked-capi_d6adce4a84795977) · [`crypto_box_sealbytes`](#worked-capi_39d9f51ab3f8ce99) · [`crypto_core_ed25519_is_valid_point`](#worked-capi_28b967732bb4b42f)
 
-[`crypto_generichash_bytes`](#worked-capi_28e5aa1bee01d7ed) · [`crypto_hash_sha256_bytes`](#worked-capi_b69266aa468fc95e) · [`crypto_hash_sha3256_bytes`](#worked-capi_1170f6d3d2021fea) · [`crypto_ipcrypt_bytes`](#worked-capi_b591a47b11475341)
+[`crypto_core_keccak1600_statebytes`](#worked-capi_6146eb8bcf25c1c2) · [`crypto_core_ristretto255_is_valid_point`](#worked-capi_a1428480f3d53039) · [`crypto_generichash`](#worked-capi_c8a6c632c84db84a) · [`crypto_generichash_bytes`](#worked-capi_28e5aa1bee01d7ed)
 
-[`crypto_kdf_hkdf_sha256_keybytes`](#worked-capi_9a9c67a15c857a86) · [`crypto_kem_seedbytes`](#worked-capi_baa304d239a9b5b6) · [`crypto_kx_seedbytes`](#worked-capi_2e9791bb3578b8af) · [`crypto_pwhash_argon2i_strbytes`](#worked-capi_df799ca12c52ef72)
+[`crypto_hash_sha256_bytes`](#worked-capi_b69266aa468fc95e) · [`crypto_hash_sha3256_bytes`](#worked-capi_1170f6d3d2021fea) · [`crypto_ipcrypt_bytes`](#worked-capi_b591a47b11475341) · [`crypto_kdf_hkdf_sha256_keybytes`](#worked-capi_9a9c67a15c857a86)
 
-[`crypto_pwhash_scryptsalsa208sha256_strbytes`](#worked-capi_d24a59b115457b86) · [`crypto_pwhash_strbytes`](#worked-capi_efefb980a5ccbc1a) · [`crypto_scalarmult_ed25519_bytes`](#worked-capi_775d9a54866f5668) · [`crypto_secretstream_xchacha20poly1305_abytes`](#worked-capi_129ebac4408885bd)
+[`crypto_kem_seedbytes`](#worked-capi_baa304d239a9b5b6) · [`crypto_kx_seedbytes`](#worked-capi_2e9791bb3578b8af) · [`crypto_pwhash_argon2i_strbytes`](#worked-capi_df799ca12c52ef72) · [`crypto_pwhash_scryptsalsa208sha256_strbytes`](#worked-capi_d24a59b115457b86)
 
-[`crypto_shorthash_siphash24_bytes`](#worked-capi_22acf1124dc20a15) · [`crypto_sign_bytes`](#worked-capi_8a501c1cdc87c9eb) · [`crypto_stream_chacha20_ietf_keybytes`](#worked-capi_04fb3d65982a0ea6) · [`crypto_stream_keybytes`](#worked-capi_f293857cdcc5cce1)
+[`crypto_pwhash_strbytes`](#worked-capi_efefb980a5ccbc1a) · [`crypto_scalarmult_ed25519_bytes`](#worked-capi_775d9a54866f5668) · [`crypto_secretstream_xchacha20poly1305_abytes`](#worked-capi_129ebac4408885bd) · [`crypto_shorthash_siphash24_bytes`](#worked-capi_22acf1124dc20a15)
 
-[`crypto_stream_salsa208_keybytes`](#worked-capi_47edd2f31d67d4c3) · [`crypto_xof_shake128_blockbytes`](#worked-capi_e644f993f2530e0d) · [`randombytes_uniform`](#worked-capi_3e4b0ab1000ae1ad) · [`sodium_memzero`](#worked-capi_389c19e5a11ae6ca)
+[`crypto_sign_bytes`](#worked-capi_8a501c1cdc87c9eb) · [`crypto_sign_detached`](#worked-capi_62635e0dd688d303) · [`crypto_sign_seed_keypair`](#worked-capi_8e08f7d33e339091) · [`crypto_sign_verify_detached`](#worked-capi_070adc1cf1742d75)
+
+[`crypto_stream_chacha20_ietf_keybytes`](#worked-capi_04fb3d65982a0ea6) · [`crypto_stream_keybytes`](#worked-capi_f293857cdcc5cce1) · [`crypto_stream_salsa208_keybytes`](#worked-capi_47edd2f31d67d4c3) · [`crypto_xof_shake128_blockbytes`](#worked-capi_e644f993f2530e0d)
+
+[`randombytes_buf`](#worked-capi_74b85365313baa3d) · [`randombytes_uniform`](#worked-capi_3e4b0ab1000ae1ad) · [`sodium_base642bin`](#worked-capi_c6f8421c3e9b7cc4) · [`sodium_base64_encoded_len`](#worked-capi_877015e106ee25e7)
+
+[`sodium_bin2base64`](#worked-capi_81e4990d27c77c73) · [`sodium_memzero`](#worked-capi_389c19e5a11ae6ca)
 
 ## Как читать справку
 
@@ -2288,6 +2294,25 @@ SODIUM_EXPORT int crypto_auth ( unsigned char * out , const unsigned char * in ,
 crypto.libsodium\crypto_auth(input_out input_in input_inlen input_k)
 ```
 
+<a id="worked-capi_c0ba52ce84984f2c"></a>
+**Пример на LMX · `crypto_auth`**
+
+authKey заполнен 0..31. message — Moon, tag вмещает 32 bytes. MAC подтверждает key и не скрывает message.
+
+```lm2
+crypto.libsodium\init()
+authKey :[32]uchar
+i :size_t 0
+while: i < 32
+    authKey[i] := i
+    i += 1
+message :[]uchar [77 111 111 110]
+tag :[32]uchar
+crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+```
+
+Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.
+
 **Реализация C:** [crypto_auth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
 
 Источник: [crypto_auth.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_auth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
@@ -3251,6 +3276,25 @@ SODIUM_EXPORT int crypto_auth_verify ( const unsigned char * h , const unsigned 
 ```lm2
 crypto.libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
 ```
+
+<a id="worked-capi_7f6a07b9818f271c"></a>
+**Пример на LMX · `crypto_auth_verify`**
+
+Фрагмент считает MAC для Moon и сразу проверяет тот же tag тем же authKey.
+
+```lm2
+authKey :[32]uchar
+i :size_t 0
+while: i < 32
+    authKey[i] := i
+    i += 1
+message :[]uchar [77 111 111 110]
+tag :[32]uchar
+crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
+```
+
+0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.
 
 **Реализация C:** [crypto_auth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
 
@@ -7372,6 +7416,24 @@ SODIUM_EXPORT int crypto_generichash ( unsigned char * out , size_t outlen , con
 ```lm2
 crypto.libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
 ```
+
+<a id="worked-capi_c8a6c632c84db84a"></a>
+**Пример на LMX · `crypto_generichash`**
+
+hashKey — отдельные 32 bytes, не authKey. digest вмещает 32 bytes.
+
+```lm2
+hashKey :[32]uchar
+i :size_t 0
+while: i < 32
+    hashKey[i] := 32 + i
+    i += 1
+message :[]uchar [77 111 111 110]
+digest :[32]uchar
+crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
+```
+
+Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.
 
 **Реализация C:** [crypto_generichash.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-54)
 
@@ -17625,6 +17687,20 @@ SODIUM_EXPORT int crypto_sign_detached ( unsigned char * sig , unsigned long lon
 crypto.libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
 ```
 
+<a id="worked-capi_62635e0dd688d303"></a>
+**Пример на LMX · `crypto_sign_detached`**
+
+message — четыре bytes Moon. signature вмещает 64 bytes. secretKey — Ed25519 secret key.
+
+```lm2
+message :[]uchar [77 111 111 110]
+signature :[64]uchar
+signatureSize :ulonglong 0
+crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
+```
+
+Detached signature хранится отдельно. После проверки status передают исходное message и signature; сам message не стал зашифрованным.
+
 **Реализация C:** [crypto_sign.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-76)
 
 Источник: [crypto_sign.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:5276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5276)
@@ -18647,6 +18723,25 @@ SODIUM_EXPORT int crypto_sign_seed_keypair ( unsigned char * pk , unsigned char 
 crypto.libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
 ```
 
+<a id="worked-capi_8e08f7d33e339091"></a>
+**Пример на LMX · `crypto_sign_seed_keypair`**
+
+seed заполнен 0..31, чтобы пример повторялся. publicKey — 32 bytes, secretKey — 64.
+
+```lm2
+crypto.libsodium\init()
+seed :[32]uchar
+i :size_t 0
+while: i < 32
+    seed[i] := i
+    i += 1
+publicKey :[32]uchar
+secretKey :[64]uchar
+crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
+```
+
+Одинаковый seed воспроизводит тот же keypair. Поэтому seed остаётся secret; эта операция не добавляет непредсказуемость плохому исходному seed.
+
 **Реализация C:** [crypto_sign.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-47)
 
 Источник: [crypto_sign.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
@@ -18767,6 +18862,30 @@ SODIUM_EXPORT int crypto_sign_verify_detached ( const unsigned char * sig , cons
 ```lm2
 crypto.libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
 ```
+
+<a id="worked-capi_070adc1cf1742d75"></a>
+**Пример на LMX · `crypto_sign_verify_detached`**
+
+Фрагмент строит keypair из seed 0..31, подписывает Moon и проверяет эту signature.
+
+```lm2
+crypto.libsodium\init()
+publicKey :[32]uchar
+secretKey :[64]uchar
+seed :[32]uchar
+i :size_t 0
+while: i < 32
+    seed[i] := i
+    i += 1
+crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
+message :[]uchar [77 111 111 110]
+signature :[64]uchar
+signatureSize :ulonglong 0
+crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
+crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
+```
+
+0 означает корректную signature этих bytes для данного key. Это не доказывает истинность утверждений внутри message или благонадёжность неизвестного key.
 
 **Реализация C:** [crypto_sign.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-84)
 
@@ -21685,6 +21804,19 @@ SODIUM_EXPORT void randombytes_buf ( void * const buf , const size_t size ) __at
 random.libsodium\randombytes_buf(input_buf input_size)
 ```
 
+<a id="worked-capi_74b85365313baa3d"></a>
+**Пример на LMX · `randombytes_buf`**
+
+Фрагмент инициализирует libsodium и заполняет key тридцатью двумя bytes.
+
+```lm2
+crypto.libsodium\init()
+key :[32]uchar
+random.libsodium\randombytes_buf(@key[0] 32)
+```
+
+Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется.
+
 **Реализация C:** [randombytes.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-151)
 
 Источник: [randombytes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-35) · [LMX adapter: random.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-490)
@@ -22025,6 +22157,21 @@ SODIUM_EXPORT int sodium_base642bin ( unsigned char * const bin , const size_t b
 crypto.libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
 ```
 
+<a id="worked-capi_c6f8421c3e9b7cc4"></a>
+**Пример на LMX · `sodium_base642bin`**
+
+textBytes — TWFu. output вмещает 3 bytes. Пустая string — ignore. 1 — sodium_base64_VARIANT_ORIGINAL.
+
+```lm2
+textBytes :[]char "TWFu"
+output :[3]uchar
+decoded :size_t 0
+endOut :@char
+crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
+```
+
+Проверяют status, decoded_size и конец потреблённого input. Для этого примера получаются три bytes Man; произвольный trailing text не принимают молча.
+
 **Реализация C:** [codecs.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-276)
 
 Источник: [utils.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-98) · [LMX adapter: crypto.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5762)
@@ -22055,6 +22202,18 @@ SODIUM_EXPORT size_t sodium_base64_encoded_len ( const size_t bin_len , const in
 ```lm2
 crypto.libsodium\base64_encoded_len(input_bin_len input_variant)
 ```
+
+<a id="worked-capi_877015e106ee25e7"></a>
+**Пример на LMX · `sodium_base64_encoded_len`**
+
+3 — длина bytes Man. 1 — sodium_base64_VARIANT_ORIGINAL.
+
+```lm2
+input :[]uchar [77 97 110]
+crypto.libsodium\base64_encoded_len(3 1)
+```
+
+Требуется 5 bytes: четыре Base64 characters и завершающий NUL. Этот размер предназначен для buffer, а не для длины передаваемой строки.
 
 **Реализация C:** [codecs.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-174)
 
@@ -22089,6 +22248,19 @@ SODIUM_EXPORT char * sodium_bin2base64 ( char * const b64 , const size_t b64_max
 ```lm2
 crypto.libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
 ```
+
+<a id="worked-capi_81e4990d27c77c73"></a>
+**Пример на LMX · `sodium_bin2base64`**
+
+input — bytes Man. output вмещает 5 bytes. 1 — sodium_base64_VARIANT_ORIGINAL.
+
+```lm2
+input :[]uchar [77 97 110]
+output :[5]char
+crypto.libsodium\bin2base64(@output[0] 5 @input[0] 3 1)
+```
+
+После успешного вызова text равен TWFu. Он обратим без secret key: encoding меняет представление, но не скрывает данные.
 
 **Реализация C:** [codecs.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-185)
 
@@ -22331,21 +22503,21 @@ include: "../bindings/extensions/base_libsodium.lm2"
 MoreSystemsSodiumAuthentication:
     return: int
     run:
-        key :[SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar
-        tag :[SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar
+        key :[SodiumNative.crypto_auth_hmacsha256_KEYBYTES()]uchar
+        tag :[SodiumNative.crypto_auth_hmacsha256_BYTES()]uchar
         message :[]uchar [97 109 111 117 110 116 61 49 48 0]
         Standard\assert(crypto.libsodium\init() >= 0)
         i :uint 0
-        while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+        while: i < SodiumNative.crypto_auth_hmacsha256_KEYBYTES()
             key[i] := i
             i += 1
         Standard\assert(crypto.libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
         Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
         message[8] := 57
         Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
-        crypto.libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
+        crypto.libsodium\memzero(@key[0] SodiumNative.crypto_auth_hmacsha256_KEYBYTES())
         i := 0
-        while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+        while: i < SodiumNative.crypto_auth_hmacsha256_KEYBYTES()
             Standard\assert(key[i] = 0)
             i += 1
         Standard\puts("HMAC: original accepted, changed amount rejected")

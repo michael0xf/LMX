@@ -26,6 +26,10 @@ The function returns offset 1 and stores length 3 in `matchLength`. The matched 
 - [Extract a price from text](#scenario-data_regex_extract_price)
 - [Validate several codes with one pattern](#scenario-data_regex_reuse_pattern)
 
+## Function examples
+
+[`re_compile`](#worked-capi_857e86208a906625) · [`re_match`](#worked-capi_25f09bf8f4ed9160) · [`re_matchp`](#worked-capi_c96d28a23380a292)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -58,6 +62,18 @@ re_t re_compile ( const char * pattern )
 ```lm2
 text.tiny_regex_c\re_compile(input_pattern)
 ```
+
+<a id="worked-capi_857e86208a906625"></a>
+**LMX example · `re_compile`**
+
+digits is the C string [0-9]+. This pattern belongs to the supported tiny-regex-c subset.
+
+```lm2
+digits :[]char "[0-9]+\0"
+text.tiny_regex_c\re_compile(@digits[0])
+```
+
+The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
 
 **C implementation:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-109)
 
@@ -92,6 +108,20 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 ```lm2
 text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
+
+<a id="worked-capi_25f09bf8f4ed9160"></a>
+**LMX example · `re_match`**
+
+whole is the C string ^[0-9]+$; text is still moon42; length is a writable int pointer.
+
+```lm2
+whole :[]char "^[0-9]+$\0"
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
+```
+
+This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer.
 
 <details>
 <summary>Details from the library documentation</summary>
@@ -163,6 +193,21 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 ```lm2
 text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 ```
+
+<a id="worked-capi_c96d28a23380a292"></a>
+**LMX example · `re_matchp`**
+
+compiled came from [0-9]+, with no intervening re_compile or re_match. text is the C string moon42; length points to a writable int.
+
+```lm2
+digits :[]char "[0-9]+\0"
+compiled :text.tiny_regex_c\re_t text.tiny_regex_c\re_compile(@digits[0])
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
+```
+
+The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits.
 
 **C implementation:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-78)
 

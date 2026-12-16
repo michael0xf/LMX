@@ -1635,6 +1635,25 @@ start specifies the origin; count gives the number of elements along each axis.
   document.netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
+  <a id="worked-capi_9303683bf308d7f0"></a>
+  **LMX example · `nc_get_vara_double`**
+
+  The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values.
+
+  ```lm2
+  file_id :int
+  document.netcdf\netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+  name :[]char "temperature\0"
+  variable_id :int
+  document.netcdf\netcdf\nc_inq_varid(file_id @name[0] @variable_id)
+  start :[3]size_t [2 0 0]
+  count :[3]size_t [1 2 3]
+  output :[6]double
+  document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
+  ```
+
+  This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values.
+
   **C implementation:** [dvarget.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-808)
 
   Source: [netcdf.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1439) · [LMX adapter: document.lm2:74006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74006) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298)

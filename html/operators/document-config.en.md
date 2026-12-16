@@ -216,11 +216,11 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   IniSettings:
       return: int
       run:
-          InihNative\Settings: settings
+          InihNative.Settings: settings
           Standard\memset(@settings, 0, sizeof(settings))
-          Standard\assert(document.config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
+          Standard\assert(document.config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative.settingsCallback(), @settings) = 0)
           Standard\assert(settings\rate = 42 && Standard\strcmp(@(settings\name[0]), "north") = 0 && settings\fields = 2)
-          Standard\assert(document.config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
+          Standard\assert(document.config\ini_parse_string("[sensor]\ninvalid\n", InihNative.settingsCallback(), @settings) = 2)
           Standard\puts("INI sensor north: rate 42; invalid line 2")
           return: 0
   ```
@@ -445,12 +445,12 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
           document.config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
           Standard\assert(document.config\yaml_parser_load(@parser, @yamlDocument))
           root :@document.config\libyaml\yaml_node_t document.config\yaml_document_get_root_node(@yamlDocument)
-          Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
-          Standard\assert(YamlNative\sequenceLength(root) = 2)
+          Standard\assert(root != 0 && root\type = YamlNative.YAML_SEQUENCE_NODE())
+          Standard\assert(YamlNative.sequenceLength(root) = 2)
           @document.config\libyaml\yaml_node_t:
               first := document.config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
               second := document.config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
-          Standard\assert(first\type = YamlNative\YAML_SCALAR_NODE() && second\type = YamlNative\YAML_SCALAR_NODE())
+          Standard\assert(first\type = YamlNative.YAML_SCALAR_NODE() && second\type = YamlNative.YAML_SCALAR_NODE())
           Standard\assert(Standard\strcmp((cast: (const: @char) first\data\scalar\value), "red") = 0)
           Standard\assert(Standard\strcmp((cast: (const: @char) second\data\scalar\value), "blue") = 0)
           document.config\yaml_document_delete(@yamlDocument)
@@ -827,6 +827,21 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   ```lm2
   document.config\tomlc99\toml_key_exists(input_tab input_key)
   ```
+
+  <a id="worked-capi_59e49fa8ca06d773"></a>
+  **LMX example · `toml_key_exists`**
+
+  The fragment parses `retries = 3` and asks whether the key retries is present.
+
+  ```lm2
+  sourceBytes :[]char "retries = 3\n\0"
+  error :[200]char
+  settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+  keyName :[]char "retries\0"
+  document.config\tomlc99\toml_key_exists(settings @keyName[0])
+  ```
+
+  Key presence says nothing about its type or validity. This is the first question before choosing a default value.
 
   **C implementation:** [toml.c:1880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1880)
 
@@ -1934,6 +1949,21 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document.config\tomlc99\toml_int_in(input_arr input_key)
   ```
 
+  <a id="worked-capi_bb64740d2b42fc09"></a>
+  **LMX example · `toml_int_in`**
+
+  The fragment parses `retries = 3` and reads that integer.
+
+  ```lm2
+  sourceBytes :[]char "retries = 3\n\0"
+  error :[200]char
+  settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+  keyName :[]char "retries\0"
+  document.config\tomlc99\toml_int_in(settings @keyName[0])
+  ```
+
+  The toml_datum_t result includes an ok flag and a value. After ok, the application checks its range, for example 0 through 5 inclusive.
+
   **C implementation:** [toml.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2340)
 
   Source: [toml.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-115) · [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23853) · [toml_cat.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-177)
@@ -2303,6 +2333,21 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document.config\tomlc99\toml_string_in(input_arr input_key)
   ```
+
+  <a id="worked-capi_0094f31730766ec6"></a>
+  **LMX example · `toml_string_in`**
+
+  The fragment parses `retries = "3"` and reads that string.
+
+  ```lm2
+  sourceBytes :[]char "retries = \"3\"\n\0"
+  error :[200]char
+  settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+  keyName :[]char "retries\0"
+  document.config\tomlc99\toml_string_in(settings @keyName[0])
+  ```
+
+  The type is now string. A successful read does not make it an integer; release the library-allocated string according to its contract after use.
 
   **C implementation:** [toml.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2323)
 

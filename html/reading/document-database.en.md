@@ -485,10 +485,16 @@ A cursor need not hold the complete result set at once. A driver can fetch batch
 
 ### Describe a query and obtain a cursor
 
-collection is an open MongoDB collection; filter, options and read_preferences are prepared objects with appropriate lifetimes.
+The fragment opens a client, takes the moons collection, and finds with an empty filter. options and read_preferences are 0: no extra settings.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter options read_preferences)
+db.document\mongo_c_driver\mongoc_init()
+client := db.document\mongo_c_driver\mongoc_client_new("mongodb://127.0.0.1")
+dbName :[]char "sky\0"
+collName :[]char "moons\0"
+collection := db.document\mongo_c_driver\mongoc_client_get_collection(client @dbName[0] @collName[0])
+filter := document.bson\mongo_c_driver\bson_new()
+db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
 ```
 
 The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully.
@@ -503,10 +509,11 @@ An error may emerge while advancing the cursor rather than only at creation.
 
 ### Obtain the next document
 
-cursor exists; document_out points to a variable for a borrowed bson_t pointer.
+documentOut receives the borrowed bson_t. cursor was created by the preceding find.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_cursor_next(cursor document_out)
+documentOut :@document.bson\mongo_c_driver\bson_t
+db.document\mongo_c_driver\mongoc_cursor_next(cursor @documentOut)
 ```
 
 True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy.
@@ -525,10 +532,11 @@ An aggregation pipeline selects, transforms and groups documents in stages. It m
 
 ### Distinguish completion from failure
 
-An ordinary, non-tailable cursor returned false from cursor_next; error points to a writable bson_error_t. A tailable cursor, which follows new documents, has different waiting rules.
+error is a writable bson_error_t. cursor has already returned false from cursor_next.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_cursor_error(cursor error)
+error :document.bson\mongo_c_driver\bson_error_t
+db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 ```
 
 No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed.

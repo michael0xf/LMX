@@ -2536,6 +2536,18 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   db.document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
   ```
 
+  <a id="worked-capi_509a5949dbd3451c"></a>
+  **LMX example · `mongoc_cursor_error`**
+
+  error is a writable bson_error_t. cursor has already returned false from cursor_next.
+
+  ```lm2
+  error :document.bson\mongo_c_driver\bson_error_t
+  db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
+  ```
+
+  No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed.
+
   **C implementation:** [mongoc-cursor.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1013)
 
   Source: [mongoc-cursor.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.h&lang=en#line-50) · [LMX adapter: db.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-6025) · [example-client.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fexamples%2Fexample-client.c&lang=en#line-63)

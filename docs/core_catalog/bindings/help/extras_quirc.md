@@ -309,9 +309,9 @@ MoreSystemsQuircReadCode:
     run:
         reader :@image.code\quirc\struct_quirc image.code\quirc\quirc_new()
         Standard\assert(reader != 0)
-        temporary :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
-        qr :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
-        Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+        temporary :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
+        qr :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
+        Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative.qrcodegen_Ecc_LOW() 1 1 QrcodeNative.qrcodegen_Mask_0() 0))
         int:
             modules := image.code\qrcodegen\qrcodegen_getSize(@qr[0])
             side := (modules + 8) * 4
@@ -341,7 +341,7 @@ MoreSystemsQuircReadCode:
         code :image.code\quirc\struct_quirc_code
         data :image.code\quirc\struct_quirc_data
         image.code\quirc\quirc_extract(reader 0 @code)
-        Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+        Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative.QUIRC_SUCCESS())
         Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
         image.code\quirc\quirc_destroy(reader)
         Standard\puts("QR decoded text = LMX")

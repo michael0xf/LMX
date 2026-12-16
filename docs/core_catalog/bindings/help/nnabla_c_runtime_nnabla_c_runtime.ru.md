@@ -3964,21 +3964,21 @@ ReluTensor:
             result := [0, 0, 0, 0]
             expected := [0, 0, 3, 0]
         # Tensor descriptors connect the shapes and storage to this operation.
-        NnablaNative\Variable: input output
+        NnablaNative.Variable: input output
         Standard\memset(@input 0 sizeof(input))
         Standard\memset(@output 0 sizeof(output))
         input\shape\size := 1
         input\shape\data := @shape[0]
-        input\type := NnablaNative\floatData()
+        input\type := NnablaNative.floatData()
         input\data := @values[0]
         output\shape\size := 1
         output\shape\data := @shape[0]
-        output\type := NnablaNative\floatData()
+        output\type := NnablaNative.floatData()
         output\data := @result[0]
-        [1]@NnablaNative\Variable:
+        [1]@NnablaNative.Variable:
             inputs := [@input]
             outputs := [@output]
-        NnablaNative\ReluContext: local
+        NnablaNative.ReluContext: local
         operation :ml.nnabla\nnabla_c_runtime\rt_function_t
         Standard\memset(@local 0 sizeof(local))
         Standard\memset(@operation 0 sizeof(operation))
@@ -3987,13 +3987,13 @@ ReluTensor:
         operation\num_of_outputs := 1
         operation\outputs := @outputs[0]
         operation\local_context := @local
-        Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
-        Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative.success())
+        Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative.success())
         i :int 0
         while: i < 4
             Standard\assert(result[i] = expected[i])
             i := i + 1
-        Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative.success())
         Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
         return: 0
 ```

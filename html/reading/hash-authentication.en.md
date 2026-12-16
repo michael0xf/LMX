@@ -133,10 +133,18 @@ SHA-1 and SHA-2 are different hash families; SHA-2 includes SHA-256 and SHA-512 
 
 ### Add an authentication tag
 
-After sodium initialization, auth_key holds 32 secret bytes; tag is a writable 32-byte buffer and message contains length bytes.
+authKey is filled with 0..31. message is Moon, and tag holds 32 bytes. A MAC confirms the key and does not hide the message.
 
 ```lmx
-crypto.libsodium\crypto_auth(tag message length auth_key)
+crypto.libsodium\init()
+authKey :[32]uchar
+i :size_t 0
+while: i < 32
+    authKey[i] := i
+    i += 1
+message :[]uchar [77 111 111 110]
+tag :[32]uchar
+crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
 ```
 
 Check status before transmitting the tag. The message remains public: a MAC, Message Authentication Code, authenticates possession of the secret key without hiding contents.
@@ -151,10 +159,18 @@ The key is secret; the message need not be.
 
 ### Verify a tag without a manual comparison
 
-tag and message were received together; auth_key is the agreed secret key.
+The fragment computes a MAC for Moon and checks that same tag with the same authKey.
 
 ```lmx
-crypto.libsodium\crypto_auth_verify(tag message length auth_key)
+authKey :[32]uchar
+i :size_t 0
+while: i < 32
+    authKey[i] := i
+    i += 1
+message :[]uchar [77 111 111 110]
+tag :[32]uchar
+crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
 ```
 
 0 means success; another result means verification failed. Use the dedicated verify operation rather than replacing it with ordinary string comparison.
@@ -173,10 +189,17 @@ In symmetric authentication, sender and receiver share a secret key. It verifies
 
 ### Compute a hash for a separate purpose
 
-digest holds 32 bytes; hash_key is a separate 32-byte key for this purpose, not auth_key. Message contains length bytes.
+hashKey is a separate 32 bytes, not authKey. digest holds 32 bytes.
 
 ```lmx
-crypto.libsodium\crypto_generichash(digest 32 message length hash_key 32)
+hashKey :[32]uchar
+i :size_t 0
+while: i < 32
+    hashKey[i] := 32 + i
+    i += 1
+message :[]uchar [77 111 111 110]
+digest :[32]uchar
+crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 ```
 
 The generic-hash API uses keyed BLAKE2b here. Output length and key presence belong to the agreement; it is not interchangeable notation for any SHA or HMAC.

@@ -1106,7 +1106,7 @@ XlsxioCells:
         Standard\assert(document.sheet\xlsxiowrite_close(writer) = 0)
         reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
         Standard\assert(reader != 0)
-        worksheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+        worksheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
         Standard\assert(worksheet != 0 && document.sheet\xlsxioread_sheet_next_row(worksheet))
         Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
         Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)

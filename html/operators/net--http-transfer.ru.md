@@ -1653,14 +1653,14 @@ Adapter сам выбирает параметр для `curl_easy_getinfo`. С�
   MoreSystemsApuUriComponents:
       return: int
       run:
-          Standard\assert(os.apr\initialize() = AprUtilNative\APR_SUCCESS())
+          Standard\assert(os.apr\initialize() = AprUtilNative.APR_SUCCESS())
           pool :@os.memory\apr\apr_pool_t 0
-          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative.APR_SUCCESS())
           parts :net.apr_util\apr_uri_t
-          Standard\assert(net.apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(net.apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative.APR_SUCCESS())
           Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
           Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
-          publicUrl :@char net.apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+          publicUrl :@char net.apr_util\uri_unparse(pool @parts AprUtilNative.APR_URI_UNP_OMITUSERINFO() | AprUtilNative.APR_URI_UNP_OMITQUERY())
           Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
           os.memory\apr\pool_destroy(pool)
           os.apr\terminate()
@@ -2162,6 +2162,20 @@ SameProtocol:
   net.curl\curl_easy_cleanup(input_curl)
   ```
 
+  <a id="worked-capi_225046a52fbf3ea1"></a>
+  **Пример на LMX · `curl_easy_cleanup`**
+
+  Фрагмент завершает perform и затем освобождает handle.
+
+  ```lm2
+  net.curl\curl_global_init(0)
+  transfer := net.curl\curl_easy_init()
+  net.curl\curl_easy_perform(transfer)
+  net.curl\curl_easy_cleanup(transfer)
+  ```
+
+  Cleanup освобождает handle. Полученные application data имеют свой ownership: их сохраняют или освобождают согласно write callback contract.
+
   **Реализация C:** [easy.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-883)
 
   Источник: [easy.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-879) · [easy.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-44) · [LMX adapter: net.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3099)
@@ -2279,6 +2293,18 @@ SameProtocol:
   ```lm2
   net.curl\curl_easy_init()
   ```
+
+  <a id="worked-capi_bb3a1e7def17c747"></a>
+  **Пример на LMX · `curl_easy_init`**
+
+  Фрагмент вызывает curl_global_init(0) и создаёт один easy handle. 0 — без дополнительных глобальных flags.
+
+  ```lm2
+  net.curl\curl_global_init(0)
+  transfer := net.curl\curl_easy_init()
+  ```
+
+  Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает.
 
   **Реализация C:** [easy.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-368)
 
@@ -3077,15 +3103,15 @@ SameProtocol:
       run:
           url :@net.curl\CURLU net.curl\curl_url()
           Standard\assert(url != 0)
-          Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative.CURLUE_OK())
           text :@char 0
-          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+          Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text 0) = CurlNative.CURLUE_OK() && Standard\strcmp(text "/b") = 0)
           net.curl\curl_free(text)
-          Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
-          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_PATH() "/red blue" CurlNative.CURLU_URLENCODE()) = CurlNative.CURLUE_OK())
+          Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_URL() @text 0) = CurlNative.CURLUE_OK())
           Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
           net.curl\curl_free(text)
-          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text CurlNative.CURLU_URLDECODE()) = CurlNative.CURLUE_OK())
           Standard\assert(Standard\strcmp(text "/red blue") = 0)
           net.curl\curl_free(text)
           net.curl\curl_url_cleanup(url)
@@ -3449,6 +3475,19 @@ SameProtocol:
   ```lm2
   net.curl\curl_easy_perform(input_curl)
   ```
+
+  <a id="worked-capi_e6f36bbff10761af"></a>
+  **Пример на LMX · `curl_easy_perform`**
+
+  Фрагмент создаёт easy handle и выполняет blocking transfer. URL и callback задают до perform.
+
+  ```lm2
+  net.curl\curl_global_init(0)
+  transfer := net.curl\curl_easy_init()
+  net.curl\curl_easy_perform(transfer)
+  ```
+
+  Этот interface блокирует caller до результата. CURLcode описывает transfer status; HTTP status и ожидаемое содержимое response проверяются отдельно.
 
   **Реализация C:** [easy.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-849)
 

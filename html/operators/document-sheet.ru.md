@@ -494,7 +494,7 @@
           Standard\assert(document.sheet\xlsxiowrite_close(writer) = 0)
           reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
           Standard\assert(reader != 0)
-          worksheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+          worksheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
           Standard\assert(worksheet != 0 && document.sheet\xlsxioread_sheet_next_row(worksheet))
           Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
           Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
@@ -1268,11 +1268,11 @@ CurrentColumn:
   XlsCells:
       return: int
       run:
-          error :document.sheet\libxls\xls_error_t XlsNative\LIBXLS_OK()
+          error :document.sheet\libxls\xls_error_t XlsNative.LIBXLS_OK()
           book :@document.sheet\libxls\xlsWorkBook document.sheet\xls_open_buffer(@(XlsCellsFixture\bytes[0]), 35840, "UTF-8", @error)
-          Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
+          Standard\assert(book != 0 && error = XlsNative.LIBXLS_OK() && book\sheets\count > 0)
           worksheet :@document.sheet\libxls\xlsWorkSheet document.sheet\xls_getWorkSheet(book, 0)
-          Standard\assert(worksheet != 0 && document.sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
+          Standard\assert(worksheet != 0 && document.sheet\xls_parseWorkSheet(worksheet) = XlsNative.LIBXLS_OK())
           @document.sheet\libxls\xlsCell:
               first := document.sheet\xls_cell(worksheet, 0, 0)
               eighth := document.sheet\xls_cell(worksheet, 0, 7)

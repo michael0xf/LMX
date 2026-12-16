@@ -99,10 +99,12 @@ A uniform distribution gives every permitted outcome the same probability. If th
 
 ### Obtain secret material
 
-After successful sodium initialization, key is a writable 32-byte native buffer.
+The fragment initializes libsodium and fills key with 32 bytes.
 
 ```lmx
-random.libsodium\randombytes_buf(key 32)
+crypto.libsodium\init()
+key :[32]uchar
+random.libsodium\randombytes_buf(@key[0] 32)
 ```
 
 The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier.

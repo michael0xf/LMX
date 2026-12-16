@@ -980,7 +980,7 @@ Open a connection with database options, then configure encoding, limits and cal
                   databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
               if: Standard\strcmp(option\keyword, "user") = 0
                   userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
-              option := LibpqNative\nextOption(option)
+              option := LibpqNative.nextOption(option)
           Standard\assert(databaseFound && userFound)
           db.sql\PQconninfoFree(options)
           options := db.sql\PQconninfoParse("unknown_example_option=1", @error)

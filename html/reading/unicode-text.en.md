@@ -678,6 +678,8 @@ Segmentation divides text at grapheme, word or sentence boundaries. Word selecti
 accent holds the NUL-terminated bytes 65 CC 81 00: Latin e followed by a combining acute accent.
 
 ```lmx
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
 text.utf8\utf8valid(accent)
 ```
 
@@ -696,6 +698,8 @@ This valid UTF-8 string produces null. For invalid input the library returns a p
 accent is the same validated e plus combining accent. A grapheme is a whole character as perceived by a reader.
 
 ```lmx
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
 text.utf8\utf8len(accent)
 ```
 
@@ -718,6 +722,8 @@ String interning stores one shared copy of equal strings and returns references 
 accent is the same buffer. utf8size counts bytes including its terminating NUL.
 
 ```lmx
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
 text.utf8\utf8size(accent)
 ```
 

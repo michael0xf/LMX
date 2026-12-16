@@ -672,7 +672,8 @@ HTML правила закрывают первый li перед вторым.
 name — NUL-terminated C string li.
 
 ```lmx
-document.markup\gumbo\gumbo_tag_enum(name)
+tagName :[]char "li\0"
+document.markup\gumbo\gumbo_tag_enum(@tagName[0])
 ```
 
 Результат — enum, именованный код HTML tag. Он распознаёт имя, но не ищет соответствующий element в уже построенном дереве.

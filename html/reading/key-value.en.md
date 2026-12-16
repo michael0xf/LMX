@@ -328,10 +328,15 @@ A key namespace organizes names to reveal a value’s role and lifetime. For exa
 
 ### Pass a command as arguments
 
-connection is a connected blocking Redis context. argv contains C-string pointers for GET and moon:name; lengths contains their byte lengths.
+The fragment connects to 127.0.0.1:6379 and passes GET and moon:name with lengths 3 and 9.
 
 ```lmx
-db.redis\hiredis\redisCommandArgv(connection 2 argv lengths)
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+argv :[2]@uchar [@get[0] @keyName[0]]
+lengths :[2]size_t [3 9]
+db.redis\hiredis\redisCommandArgv(connection 2 @argv[0] @lengths[0])
 ```
 
 Check the reply for null, then inspect its type. Separate lengths allow binary values containing NUL. Release a received reply after use.
@@ -346,11 +351,19 @@ Length means byte count, not the argument-array length.
 
 ### Queue two commands in order
 
-connection is the same blocking context. first_argv and second_argv hold the two arguments for GET moon:name and GET moon:radius, each with its length array.
+The fragment queues GET moon:name and GET moon:radius without waiting after the first command.
 
 ```lmx
-db.redis\hiredis\redisAppendCommandArgv(connection 2 first_argv first_lengths)
-db.redis\hiredis\redisAppendCommandArgv(connection 2 second_argv second_lengths)
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+nameKey :[]uchar [109 111 111 110 58 110 97 109 101]
+radiusKey :[]uchar [109 111 111 110 58 114 97 100 105 117 115]
+firstArgv :[2]@uchar [@get[0] @nameKey[0]]
+secondArgv :[2]@uchar [@get[0] @radiusKey[0]]
+firstLengths :[2]size_t [3 9]
+secondLengths :[2]size_t [3 11]
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths[0])
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])
 ```
 
 After two successful appends, two replies are expected. This is a pipeline, multiple requests without a wait after each, not one atomic transaction.
@@ -369,10 +382,18 @@ A round trip carries a request to a server and its reply back. Pipelining queues
 
 ### Receive the next reply
 
-Two commands have been queued in the pipeline. reply_out points to a writable reply pointer.
+The fragment queues one GET and takes the first reply.
 
 ```lmx
-db.redis\hiredis\redisGetReply(connection reply_out)
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+argv :[2]@uchar [@get[0] @keyName[0]]
+lengths :[2]size_t [3 9]
+
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @argv[0] @lengths[0])
+reply :@
+db.redis\hiredis\redisGetReply(connection @reply)
 ```
 
 On success this obtains the first command’s reply. Another get is needed for the second; release each received reply with freeReplyObject after use.

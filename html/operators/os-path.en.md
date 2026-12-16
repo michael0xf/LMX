@@ -129,7 +129,7 @@ Parsing extracts the root, directory, name and extension without reading file co
               extension := 0
           length :size_t 0
           Standard\assert(output != 0)
-          os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
           Standard\assert(os.path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
           Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
           Standard\assert(os.path\cwk_path_get_extension(output, @extension, @length))
@@ -678,7 +678,7 @@ Joining respects a path root, while normalization simplifies its textual compone
               relative := Standard\malloc(128)
               restored := Standard\malloc(128)
           Standard\assert(relative != 0 && restored != 0)
-          os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
           Standard\assert(os.path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
           Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
           Standard\assert(os.path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
@@ -709,16 +709,14 @@ Joining respects a path root, while normalization simplifies its textual compone
   <a id="worked-capi_57429dc8c975e83d"></a>
   **LMX example · `cwk_path_is_absolute`**
 
-  Record the answer from `cwk_path_is_absolute` and count true results.
+  cwalk uses UNIX path style here; path is the C string /sky/moon.txt.
 
   ```lm2
-  matches :int 0
-  flag :native_bool os.path\cwalk\cwk_path_is_absolute(path)
-  if: flag
-      matches += 1
+  path :[]char "/sky/moon.txt\0"
+  os.path\cwalk\cwk_path_is_absolute(@path[0])
   ```
 
-  After this call the count is 1 for true and 0 for false.
+  The path is absolute by its spelling. The operation does not establish that the file exists or can be read.
 
   <details>
   <summary>Details from the library documentation</summary>
@@ -779,6 +777,20 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os.path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
   ```
+
+  <a id="worked-capi_56b69d2109e12f89"></a>
+  **LMX example · `cwk_path_join`**
+
+  base is /sky, leaf is moon.txt, and output holds 64 bytes.
+
+  ```lm2
+  base :[]char "/sky"
+  leaf :[]char "moon.txt"
+  output :[64]char
+  os.path\cwalk\cwk_path_join(@base[0] @leaf[0] @output[0] 64)
+  ```
+
+  With sufficient capacity, output contains /sky/moon.txt. Use the returned required length to detect possible truncation.
 
   <details>
   <summary>Details from the library documentation</summary>
@@ -898,7 +910,7 @@ Joining respects a path root, while normalization simplifies its textual compone
           sourcePath :[]char "/home/ana/./notes/../report.txt\0"
           normalized :@char Standard\malloc(128)
           Standard\assert(normalized != 0)
-          os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
           length :size_t os.path\cwk_path_normalize(@sourcePath[0], normalized, 128)
           Standard\assert(length < 128 && length = Standard\strlen(normalized))
           Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)

@@ -769,9 +769,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
       return: int
       run:
           first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
-          Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
+          Standard\assert(first != 0 && first\type = TinySoundFontNative.TML_NOTE_ON() && first\time = 0)
           Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
-          Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
+          Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative.TML_NOTE_OFF() && first\next\time = 500)
           Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
           int:
               channels := 0

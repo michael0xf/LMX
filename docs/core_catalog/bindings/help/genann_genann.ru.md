@@ -269,7 +269,7 @@ GenannIndependentCopy:
     run:
         original :@ml.genann\genann ml.genann_init(1 0 0 1)
         Standard\assert(original != 0)
-        GenannNative\useLinearOutput(original)
+        GenannNative.useLinearOutput(original)
         original\weight[0] := -1.0
         original\weight[1] := 2.0
         copied :@ml.genann\genann ml.genann_copy(original)
@@ -556,7 +556,7 @@ GenannOneLearningStep:
     run:
         network :@ml.genann\genann ml.genann_init(1 0 0 1)
         Standard\assert(network != 0)
-        GenannNative\useLinearOutput(network)
+        GenannNative.useLinearOutput(network)
         network\weight[0] := 0.0
         network\weight[1] := 0.0
         [1]double:

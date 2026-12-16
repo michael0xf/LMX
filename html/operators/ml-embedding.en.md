@@ -111,13 +111,13 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
           values :[4]float [3, 0, 0, 3]
           ids :[2]uint32_t [0, 1]
           # Vocabulary table with two vectors, each containing two coordinates.
-          StaticEmbeddingsNative\Table: table
+          StaticEmbeddingsNative.Table: table
           table\values := @values[0]
           table\value_count := 4
           table\vocabulary_size := 2
           table\dimensions := 2
           out :[2]float
-          Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
+          Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())
           Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
           Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
           Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)

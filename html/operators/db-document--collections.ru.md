@@ -609,14 +609,19 @@
   <a id="worked-capi_bdd1c714b8d57024"></a>
   **Пример на LMX · `mongoc_collection_find_with_opts`**
 
-  Сохраним адрес, возвращённый `mongoc_collection_find_with_opts`, и проверим его перед обращением к данным.
+  Фрагмент открывает client, берёт collection moons и ищет с пустым filter. options и read_preferences здесь 0: дополнительных настроек нет.
 
   ```lm2
-  address :@db.document\mongo_c_driver\mongoc_cursor_t db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
-  hasAddress :int (address != 0)
+  db.document\mongo_c_driver\mongoc_init()
+  client := db.document\mongo_c_driver\mongoc_client_new("mongodb://127.0.0.1")
+  dbName :[]char "sky\0"
+  collName :[]char "moons\0"
+  collection := db.document\mongo_c_driver\mongoc_client_get_collection(client @dbName[0] @collName[0])
+  filter := document.bson\mongo_c_driver\bson_new()
+  db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
   ```
 
-  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+  Возвращается cursor, объект последовательного чтения результатов. Получение cursor ещё не означает, что все данные уже загружены или query завершён успешно.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>

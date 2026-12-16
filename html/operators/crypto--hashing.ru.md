@@ -180,6 +180,24 @@
   crypto.libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
   ```
 
+  <a id="worked-capi_c8a6c632c84db84a"></a>
+  **Пример на LMX · `crypto_generichash`**
+
+  hashKey — отдельные 32 bytes, не authKey. digest вмещает 32 bytes.
+
+  ```lm2
+  hashKey :[32]uchar
+  i :size_t 0
+  while: i < 32
+      hashKey[i] := 32 + i
+      i += 1
+  message :[]uchar [77 111 111 110]
+  digest :[32]uchar
+  crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
+  ```
+
+  Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.
+
   **Реализация C:** [crypto_generichash.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-54)
 
   Источник: [crypto_generichash.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:5570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5570)

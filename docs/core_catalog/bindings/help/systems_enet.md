@@ -25,9 +25,9 @@ The function counts 3 nodes, excluding the list’s sentinel.
 
 ## Function examples
 
-[`enet_host_channel_limit`](#worked-capi_031a97569f2c730e) · [`enet_linked_version`](#worked-capi_e9f8f3732a9cfb93) · [`enet_packet_resize`](#worked-capi_f5b2ccadcaf39144) · [`enet_peer_receive`](#worked-capi_289a493a5e43989a)
+[`enet_host_channel_limit`](#worked-capi_031a97569f2c730e) · [`enet_host_service`](#worked-capi_3153064a9e075cfd) · [`enet_linked_version`](#worked-capi_e9f8f3732a9cfb93) · [`enet_packet_resize`](#worked-capi_f5b2ccadcaf39144)
 
-[`enet_protocol_command_size`](#worked-capi_b5516530af5164eb) · [`enet_time_get`](#worked-capi_ba04ff619bdb43b3)
+[`enet_peer_receive`](#worked-capi_289a493a5e43989a) · [`enet_peer_send`](#worked-capi_f0b12ca441a9b669) · [`enet_protocol_command_size`](#worked-capi_b5516530af5164eb) · [`enet_time_get`](#worked-capi_ba04ff619bdb43b3)
 
 ## Reading the reference
 
@@ -735,6 +735,19 @@ ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
 net.enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 ```
 
+<a id="worked-capi_3153064a9e075cfd"></a>
+**LMX example · `enet_host_service`**
+
+The fragment prepares an ENetEvent. host is a created ENetHost; timeout 0 does not wait for a new event.
+
+```lm2
+net.enet\enet_initialize()
+event :net.enet\ENetEvent
+net.enet\enet_host_service(host @event 0)
+```
+
+A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work.
+
 <details>
 <summary>Details from the library documentation</summary>
 
@@ -1084,14 +1097,14 @@ MoreSystemsEnetPacketResize:
     return: int
     run:
         first :[]uchar [1 2 3 4]
-        packet :@net.enet\ENetPacket net.enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        packet :@net.enet\ENetPacket net.enet\enet_packet_create(@first[0] 4 EnetNative.ENET_PACKET_FLAG_RELIABLE())
         Standard\assert(packet != 0 && packet\dataLength = 4)
         Standard\assert(net.enet\enet_packet_resize(packet 6) = 0)
         Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
         packet\data[4] := 5
         packet\data[5] := 6
         Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
-        Standard\assert(packet\flags & EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        Standard\assert(packet\flags & EnetNative.ENET_PACKET_FLAG_RELIABLE())
         net.enet\enet_packet_destroy(packet)
         Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
         return: 0
@@ -1718,6 +1731,19 @@ ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 ```lm2
 net.enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
 ```
+
+<a id="worked-capi_f0b12ca441a9b669"></a>
+**LMX example · `enet_peer_send`**
+
+payload is the four bytes PING. The packet is created with flags 0. peer is a connected ENet peer.
+
+```lm2
+payload :[]uchar [80 73 78 71]
+packet :@net.enet\ENetPacket net.enet\enet_packet_create(@payload[0] 4 0)
+net.enet\enet_peer_send(peer 0 packet)
+```
+
+On success ENet takes packet ownership. On failure the caller remains responsible. Subsequent service calls advance the queue.
 
 <details>
 <summary>Details from the library documentation</summary>

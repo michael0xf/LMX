@@ -126,7 +126,7 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
       run:
           original :@ml.genann\genann ml.genann_init(1 0 0 1)
           Standard\assert(original != 0)
-          GenannNative\useLinearOutput(original)
+          GenannNative.useLinearOutput(original)
           original\weight[0] := -1.0
           original\weight[1] := 2.0
           copied :@ml.genann\genann ml.genann_copy(original)
@@ -5155,7 +5155,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
       run:
           sizes :[2]int [1, 1]
           input :[1]double [3]
-          net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+          net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] AfanNeuralNetworkNative.linearActivation() AfanNeuralNetworkNative.meanSquaredError())
           Standard\assert(net != 0)
           net\layers[1]\neurons[0]\weights[0] := 2
           net\layers[1]\neurons[0]\bias := 1
@@ -6578,7 +6578,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
       run:
           network :@ml.genann\genann ml.genann_init(1 0 0 1)
           Standard\assert(network != 0)
-          GenannNative\useLinearOutput(network)
+          GenannNative.useLinearOutput(network)
           network\weight[0] := 0.0
           network\weight[1] := 0.0
           [1]double:
@@ -7217,7 +7217,7 @@ The prediction is 0.5 and the resulting loss is zero.
   SquareGradient:
       return: int
       run:
-          x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative\variableFlag() 3)
+          x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative.variableFlag() 3)
           Standard\assert(x != 0)
           gradient :float 0
           x\g := @gradient

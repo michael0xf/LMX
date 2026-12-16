@@ -2864,14 +2864,14 @@ SIMD обрабатывает несколько элементов регист
       run:
           compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
           Standard\assert(compiler != 0)
-          Standard\assert(code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
-          Standard\assert(code.jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
-          Standard\assert(code.jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
+          Standard\assert(code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative.SLJIT_SUCCESS())
+          Standard\assert(code.jit\sljit\sljit_emit_op2(compiler SljitNative.SLJIT_ADD() SljitNative.SLJIT_R0() 0 SljitNative.SLJIT_S0() 0 SljitNative.SLJIT_S1() 0) = SljitNative.SLJIT_SUCCESS())
+          Standard\assert(code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0) = SljitNative.SLJIT_SUCCESS())
           machineCode :@ code.jit\sljit\sljit_generate_code(compiler 0 0)
           Standard\assert(machineCode != 0)
           code.jit\sljit\sljit_free_compiler(compiler)
-          Standard\assert(SljitNative\callSum(machineCode 20 22) = 42)
-          Standard\assert(SljitNative\callSum(machineCode, -3, 4) = 1)
+          Standard\assert(SljitNative.callSum(machineCode 20 22) = 42)
+          Standard\assert(SljitNative.callSum(machineCode, -3, 4) = 1)
           code.jit\sljit\sljit_free_code(machineCode 0)
           Standard\puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
           return: 0
@@ -3027,6 +3027,18 @@ SIMD обрабатывает несколько элементов регист
   code.jit\sljit\sljit_get_compiler_error(input_compiler)
   ```
 
+  <a id="worked-capi_b9a63a4225f0c477"></a>
+  **Пример на LMX · `sljit_get_compiler_error`**
+
+  Фрагмент создаёт SLJIT compiler и читает его код ошибки.
+
+  ```lm2
+  compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
+  code.jit\sljit\sljit_get_compiler_error(compiler)
+  ```
+
+  Возвращаемый код сообщает ошибку генератора. Это ещё не результат выполнения созданной функции и не доказательство правильности её алгоритма.
+
   **Реализация в заголовке:** [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
 
   Источник: [sljitLir.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-675) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000) · [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
@@ -3079,17 +3091,17 @@ SIMD обрабатывает несколько элементов регист
   <a id="worked-capi_406080f344b99a1e"></a>
   **Пример на LMX · `sljit_get_generated_code_size`**
 
-  Соберём входные данные для `sljit_get_generated_code_size` в одном описании метода.
+  Фрагмент создаёт compiler, выпускает return и читает размер machine code.
 
   ```lm2
-  ReadSljitGetGeneratedCodeSize:
-      compiler :@code.jit\sljit\struct_sljit_compiler
-      return: code.jit\sljit\sljit_uw
-      run:
-          return: code.jit\sljit\sljit_get_generated_code_size(compiler)
+  compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
+  code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
+  code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)
+  code.jit\sljit\sljit_generate_code(compiler 0 0)
+  code.jit\sljit\sljit_get_generated_code_size(compiler)
   ```
 
-  При вызове `run` получим значение типа `sljit_uw`. Его можно передать следующему методу с таким же типом входа.
+  Результат — размер сгенерированного кода в bytes. Он отличается от размера входного bytecode и от объёма всех временных структур compiler.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>

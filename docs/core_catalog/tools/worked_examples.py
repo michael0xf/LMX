@@ -127,7 +127,7 @@ def load_examples(catalog_root, records=None, snapshots=None, *, verify_native_s
                     called = any(path and re.search(re.escape(package_path(path)) + r"\s*\(", source_bytes["lmx"]) for path in candidates)
                     callback = eid != method and any(
                         re.search(r"(?<!\w)c\." + re.escape(record["symbol"]) + r"(?!\w)", content)
-                        and any(re.search(re.escape(namespace) + r"\\", source_bytes["lmx"])
+                        and any(re.search(re.escape(namespace) + r"(?:\\|\.)", source_bytes["lmx"])
                                 for namespace in re.findall(r"(?m)^([A-Za-z_]\w*):", content))
                         for name, content in support.items()
                         if Path(name).is_relative_to("docs/core_catalog/bindings/extensions"))

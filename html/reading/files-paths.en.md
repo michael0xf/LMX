@@ -426,7 +426,8 @@ A lexical path operation works on characters: joining segments, extracting a nam
 cwalk uses UNIX path style here; path is the C string /sky/moon.txt.
 
 ```lmx
-os.path\cwalk\cwk_path_is_absolute(path)
+path :[]char "/sky/moon.txt\0"
+os.path\cwalk\cwk_path_is_absolute(@path[0])
 ```
 
 The path is absolute by its spelling. The operation does not establish that the file exists or can be read.
@@ -441,10 +442,13 @@ is_absolute does not open the file.
 
 ### Join a directory and a name
 
-base contains /sky and name contains moon.txt; output is a writable 64-byte buffer. UNIX style is selected.
+base is /sky, leaf is moon.txt, and output holds 64 bytes.
 
 ```lmx
-os.path\cwalk\cwk_path_join(base name output 64)
+base :[]char "/sky"
+leaf :[]char "moon.txt"
+output :[64]char
+os.path\cwalk\cwk_path_join(@base[0] @leaf[0] @output[0] 64)
 ```
 
 With sufficient capacity, output contains /sky/moon.txt. Use the returned required length to detect possible truncation.

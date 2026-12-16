@@ -676,7 +676,8 @@ HTML rules close the first li before the second.
 name is the NUL-terminated C string li.
 
 ```lmx
-document.markup\gumbo\gumbo_tag_enum(name)
+tagName :[]char "li\0"
+document.markup\gumbo\gumbo_tag_enum(@tagName[0])
 ```
 
 The result is an enum, a named code for an HTML tag. It recognizes the name without searching for an element in an existing tree.

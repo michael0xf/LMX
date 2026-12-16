@@ -182,6 +182,18 @@ MQTT передаёт сообщения через broker по именован
   net.mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
   ```
 
+  <a id="worked-capi_1a5922107cc84476"></a>
+  **Пример на LMX · `MQTT_ProcessLoop`**
+
+  context — MQTTContext_t, чьи callbacks принимают входящие packets.
+
+  ```lm2
+  context :net.mqtt\coremqtt\MQTTContext_t
+  net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
+  ```
+
+  Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads.
+
   **Реализация C:** [core_mqtt.c:5140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5140)
 
   Источник: [core_mqtt.h:1293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1293) · [LMX adapter: net.lm2:28931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931) · [core_mqtt.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1294) · [LMX adapter: net.lm2:28931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931)
@@ -1043,10 +1055,10 @@ MQTT передаёт сообщения через broker по именован
       return: int
       run:
           matches :native_bool 0
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
-          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative.MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative.MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches = 0)
           Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
           return: 0
   ```
@@ -1064,6 +1076,20 @@ MQTT передаёт сообщения через broker по именован
   ```lm2
   net.mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
   ```
+
+  <a id="worked-capi_e77f66c41ce981fa"></a>
+  **Пример на LMX · `MQTT_Publish`**
+
+  Фрагмент берёт packet id и публикует info. Четвёртый аргумент 0: без MQTT 5 properties.
+
+  ```lm2
+  context :net.mqtt\coremqtt\MQTTContext_t
+  info :net.mqtt\coremqtt\MQTTPublishInfo_t
+  packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+  net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
+  ```
+
+  Проверяется status. Четвёртый аргумент передаёт MQTT 5 properties; payload и topic имеют явные длины внутри info.
 
   **Реализация C:** [core_mqtt.c:4731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4731)
 
@@ -2375,6 +2401,18 @@ MQTT передаёт сообщения через broker по именован
   ```lm2
   net.mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
   ```
+
+  <a id="worked-capi_587391547ed397fb"></a>
+  **Пример на LMX · `MQTT_GetPacketId`**
+
+  context — MQTTContext_t. GetPacketId берёт следующий packet id для QoS 1.
+
+  ```lm2
+  context :net.mqtt\coremqtt\MQTTContext_t
+  net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+  ```
+
+  Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий.
 
   **Реализация C:** [core_mqtt.c:5193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5193)
 

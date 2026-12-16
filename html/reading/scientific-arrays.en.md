@@ -127,7 +127,15 @@ Finding the identifier begins a read; it does not fully describe the measurement
 The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values.
 
 ```lmx
-document.netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
+file_id :int
+document.netcdf\netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+name :[]char "temperature\0"
+variable_id :int
+document.netcdf\netcdf\nc_inq_varid(file_id @name[0] @variable_id)
+start :[3]size_t [2 0 0]
+count :[3]size_t [1 2 3]
+output :[6]double
+document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
 ```
 
 This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values.

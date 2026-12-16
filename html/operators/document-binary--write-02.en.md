@@ -1569,14 +1569,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
           bytes :size_t 0
           document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
           document.binary\mpack_write_bin(@writer, payload, 4)
-          Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+          Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative.mpack_ok())
           document.binary\mpack_tree_init_data(@tree, data, bytes)
           document.binary\mpack_tree_parse(@tree)
-          Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+          Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative.mpack_ok())
           value :document.binary\mpack\mpack_node_t document.binary\mpack_tree_root(@tree)
           Standard\assert(document.binary\mpack_node_bin_size(value) = 4)
           Standard\assert(Standard\memcmp(document.binary\mpack_node_bin_data(value), payload, 4) = 0)
-          Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative.mpack_ok())
           Standard\free(data)
           Standard\puts("binary bytes: 4, zero preserved")
           return: 0
@@ -2120,12 +2120,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
           field :uint32_t
           value :uint64_t
           eof :native_bool
-          Standard\assert(document.binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
+          Standard\assert(document.binary\pb_encode_tag(@output, NanopbNative.PB_WT_VARINT(), 1))
           Standard\assert(document.binary\pb_encode_varint(@output, 150))
           Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
           input := document.binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
           Standard\assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
-          Standard\assert(!eof && wire = NanopbNative\PB_WT_VARINT() && field = 1)
+          Standard\assert(!eof && wire = NanopbNative.PB_WT_VARINT() && field = 1)
           Standard\assert(document.binary\pb_decode_varint(@input, @value))
           Standard\assert(value = 150 && input\bytes_left = 0)
           Standard\puts("field 1: 150; encoded bytes: 3")

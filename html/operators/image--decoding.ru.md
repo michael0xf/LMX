@@ -1190,12 +1190,12 @@
       run:
           decoder :image.tjpgdec\JDEC
           workspace :[4096]uchar
-          TjpgNative\Transfer: io
+          TjpgNative.Transfer: io
           io\offset := 0
           io\pixels := 0
-          Standard\assert(image.tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
+          Standard\assert(image.tjpgdec\jd_prepare(@decoder TjpgNative.inputCallback() @workspace[0] 4096 @io) = TjpgNative.JDR_OK())
           Standard\assert(decoder\width = 8 && decoder\height = 8)
-          Standard\assert(image.tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
+          Standard\assert(image.tjpgdec\jd_decomp(@decoder TjpgNative.outputCallback() 0) = TjpgNative.JDR_OK())
           Standard\assert(io\pixels = 64)
           Standard\puts("TJpgDec: 64 RGB pixels received")
           return: 0
@@ -2006,13 +2006,13 @@ ReadJpegHeader:
   NsbmpPixel:
       return: int
       run:
-          callbacks :image.libnsbmp\bmp_bitmap_callback_vt NsBmpNative\bitmapCallbacks()
+          callbacks :image.libnsbmp\bmp_bitmap_callback_vt NsBmpNative.bitmapCallbacks()
           bitmapImage :image.libnsbmp\bmp_image
-          Standard\assert(image.bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
-          Standard\assert(image.bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative\BMP_OK())
+          Standard\assert(image.bmp_create(@bitmapImage, @callbacks) = NsBmpNative.BMP_OK())
+          Standard\assert(image.bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative.BMP_OK())
           Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
-          Standard\assert(image.bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
-          pixel :@uint8_t NsBmpNative\pixelBuffer(bitmapImage\bitmap)
+          Standard\assert(image.bmp_decode(@bitmapImage) = NsBmpNative.BMP_OK())
+          pixel :@uint8_t NsBmpNative.pixelBuffer(bitmapImage\bitmap)
           Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
           image.bmp_finalise(@bitmapImage)
           Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
@@ -2467,16 +2467,16 @@ ReadJpegHeader:
   NsgifFrame:
       return: int
       run:
-          NsGifNative\BitmapCallbacks: callbacks := NsGifNative\bitmapCallbacks()
+          NsGifNative\BitmapCallbacks: callbacks := NsGifNative.bitmapCallbacks()
           decoder :@image.libnsgif\nsgif_t
           bitmap :@image.libnsgif\nsgif_bitmap_t
-          Standard\assert(image.nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
-          Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative\NSGIF_OK())
+          Standard\assert(image.nsgif_create(@callbacks, NsGifNative.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative.NSGIF_OK())
+          Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative.NSGIF_OK())
           image.nsgif_data_complete(decoder)
           const: info :@image.libnsgif\nsgif_info_t image.nsgif_get_info(decoder)
           Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
-          Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
-          pixel :@uint8_t NsGifNative\pixelBuffer(bitmap)
+          Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative.NSGIF_OK())
+          pixel :@uint8_t NsGifNative.pixelBuffer(bitmap)
           Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
           image.nsgif_destroy(decoder)
           Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")

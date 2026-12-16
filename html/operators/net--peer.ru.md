@@ -1133,6 +1133,19 @@
   net.enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
   ```
 
+  <a id="worked-capi_f0b12ca441a9b669"></a>
+  **Пример на LMX · `enet_peer_send`**
+
+  payload — четыре bytes PING. packet создан с flags 0. peer — connected ENet peer.
+
+  ```lm2
+  payload :[]uchar [80 73 78 71]
+  packet :@net.enet\ENetPacket net.enet\enet_packet_create(@payload[0] 4 0)
+  net.enet\enet_peer_send(peer 0 packet)
+  ```
+
+  При успехе ENet принимает ownership packet. При ошибке caller всё ещё отвечает за него. Очередь продвигается последующими service calls.
+
   <details>
   <summary>Подробности из документации библиотеки</summary>
 
@@ -1293,6 +1306,19 @@
   ```lm2
   net.enet\enet_host_service(input_arg1 input_arg2 input_arg3)
   ```
+
+  <a id="worked-capi_3153064a9e075cfd"></a>
+  **Пример на LMX · `enet_host_service`**
+
+  Фрагмент готовит ENetEvent. host — созданный ENetHost; timeout 0 не ждёт новое событие.
+
+  ```lm2
+  net.enet\enet_initialize()
+  event :net.enet\ENetEvent
+  net.enet\enet_host_service(host @event 0)
+  ```
+
+  Положительный результат сообщает event, ноль — отсутствие готового event, отрицательный — ошибку. Service также продвигает работу transport.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>

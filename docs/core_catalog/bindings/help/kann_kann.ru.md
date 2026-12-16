@@ -959,7 +959,7 @@ include: "../bindings/extensions/kann_kann.lm2"
 SquareGradient:
     return: int
     run:
-        x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative\variableFlag() 3)
+        x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative.variableFlag() 3)
         Standard\assert(x != 0)
         gradient :float 0
         x\g := @gradient

@@ -269,10 +269,14 @@ INI обычно удобен как набор sections и строковых k
 
 ### Есть ли настройка
 
-settings — разобранная TOML table; name — C string retries.
+Фрагмент разбирает `retries = 3` и спрашивает, есть ли key retries.
 
 ```lmx
-document.config\tomlc99\toml_key_exists(settings name)
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_key_exists(settings @keyName[0])
 ```
 
 Наличие key не сообщает его type или допустимость значения. Это первый вопрос перед выбором default, значения по умолчанию.
@@ -287,10 +291,14 @@ document.config\tomlc99\toml_key_exists(settings name)
 
 ### Прочитать число попыток
 
-settings содержит retries = 3; name указывает на retries.
+Фрагмент разбирает `retries = 3` и читает это целое.
 
 ```lmx
-document.config\tomlc99\toml_int_in(settings name)
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_int_in(settings @keyName[0])
 ```
 
 Результат toml_datum_t включает признак ok и значение. После ok приложение проверяет диапазон: например, от 0 до 5 включительно.
@@ -309,10 +317,14 @@ Default — выбранное значение на случай отсутст
 
 ### Отличить строку от числа
 
-В другом документе записано retries = "3". name снова указывает на retries.
+Фрагмент разбирает `retries = "3"` и читает эту string.
 
 ```lmx
-document.config\tomlc99\toml_string_in(settings name)
+sourceBytes :[]char "retries = \"3\"\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_string_in(settings @keyName[0])
 ```
 
 Теперь type — string. Успех чтения не делает её integer; выделенную library строку освобождают согласно её договору после использования.

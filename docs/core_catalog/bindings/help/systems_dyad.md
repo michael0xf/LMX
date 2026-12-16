@@ -25,7 +25,7 @@ The count is 0. It can serve as the starting point for measuring a later transfe
 
 ## Function examples
 
-[`dyad_getTime`](#worked-capi_afb91618be6565a4)
+[`dyad_end`](#worked-capi_5162133b7573cf20) · [`dyad_getTime`](#worked-capi_afb91618be6565a4) · [`dyad_setTimeout`](#worked-capi_982ae3c518460d9d)
 
 ## Reading the reference
 
@@ -216,6 +216,19 @@ The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`. Exam
 ```lm2
 net.dyad\dyad_end(input_stream)
 ```
+
+<a id="worked-capi_5162133b7573cf20"></a>
+**LMX example · `dyad_end`**
+
+The fragment creates a stream and asks dyad_end to close it after the send queue drains.
+
+```lm2
+net.dyad\dyad_init()
+stream := net.dyad\dyad_newStream()
+net.dyad\dyad_end(stream)
+```
+
+End schedules closure after queued data is sent. Do not treat the object as immediately destroyed; events carry completion through.
 
 **C implementation:** [dyad.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-941)
 
@@ -622,9 +635,9 @@ MoreSystemsDyadListenerLifetime:
             first := net.dyad\dyad_newStream()
             second := net.dyad\dyad_newStream()
         Standard\assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
-        net.dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-        net.dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-        net.dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net.dyad\dyad_addListener(first DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
+        net.dyad\dyad_addListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
+        net.dyad\dyad_removeListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
         net.dyad\dyad_update()
         Standard\assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
         net.dyad\dyad_shutdown()
@@ -907,6 +920,19 @@ void dyad_setTimeout ( dyad_Stream * stream , double seconds )
 ```lm2
 net.dyad\dyad_setTimeout(input_stream input_seconds)
 ```
+
+<a id="worked-capi_982ae3c518460d9d"></a>
+**LMX example · `dyad_setTimeout`**
+
+The fragment calls dyad_init, creates a stream, and sets its timeout to 5 seconds.
+
+```lm2
+net.dyad\dyad_init()
+stream := net.dyad\dyad_newStream()
+net.dyad\dyad_setTimeout(stream 5.0)
+```
+
+This is a library rule for this stream, not a timer that interrupts arbitrary application code. The loop must still continue to run.
 
 **C implementation:** [dyad.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1118)
 

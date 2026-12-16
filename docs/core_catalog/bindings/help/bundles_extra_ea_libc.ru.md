@@ -25,7 +25,7 @@ DistanceFromOrigin:
 
 ## Примеры вызовов
 
-[`lmx_ea_iswalnum`](#worked-capi_6eeefe0602ba068d)
+[`lmx_ea_iswalnum`](#worked-capi_6eeefe0602ba068d) · [`lmx_ea_strncmp`](#worked-capi_893acb003324ce93)
 
 ## Как читать справку
 
@@ -1971,6 +1971,19 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 ```lm2
 text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 ```
+
+<a id="worked-capi_893acb003324ce93"></a>
+**Пример на LMX · `lmx_ea_strncmp`**
+
+first и second — C strings «orbit» и «orbital». Сравним только первые пять bytes.
+
+```lm2
+first :[]char "orbit"
+second :[]char "orbital"
+text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
+```
+
+Результат 0 означает равенство выбранного префикса. Полные строки различны: ограничение n является частью вопроса, который мы задали.
 
 **Реализация C:** [strncmp.c:12 (strncmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=ru#line-12)
 

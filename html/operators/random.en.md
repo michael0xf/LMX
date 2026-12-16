@@ -5892,6 +5892,19 @@ Since 1024 is two to the tenth power, the highest set bit is in position 11. Zer
   random.libsodium\randombytes_buf(input_buf input_size)
   ```
 
+  <a id="worked-capi_74b85365313baa3d"></a>
+  **LMX example · `randombytes_buf`**
+
+  The fragment initializes libsodium and fills key with 32 bytes.
+
+  ```lm2
+  crypto.libsodium\init()
+  key :[32]uchar
+  random.libsodium\randombytes_buf(@key[0] 32)
+  ```
+
+  The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier.
+
   **C implementation:** [randombytes.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=en#line-151)
 
   Source: [randombytes.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=en#line-35) · [LMX adapter: random.lm2:490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-490)

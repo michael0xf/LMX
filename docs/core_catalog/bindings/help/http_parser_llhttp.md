@@ -233,16 +233,16 @@ HttpRequestInPieces:
         parser :net.http\llhttp\llhttp_t
         settings :net.http\llhttp\llhttp_settings_t
         net.http\llhttp_settings_init(@settings)
-        net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-        if: net.http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
+        net.http\llhttp_init(@parser LlhttpNative.HTTP_REQUEST() @settings)
+        if: net.http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative.HPE_OK()
             return: 1
-        if: net.http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative.HPE_OK()
             return: 1
-        if: net.http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
+        if: net.http\llhttp_get_method(@parser) != LlhttpNative.HTTP_GET()
             return: 1
         if: net.http\llhttp_get_http_major(@parser) != 1 || net.http\llhttp_get_http_minor(@parser) != 1
             return: 1
-        if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_finish(@parser) != LlhttpNative.HPE_OK()
             return: 1
         Standard\puts("http-request-in-pieces: ok")
         return: 0
@@ -403,17 +403,17 @@ HttpInvalidLength:
         parser :net.http\llhttp\llhttp_t
         settings :net.http\llhttp\llhttp_settings_t
         net.http\llhttp_settings_init(@settings)
-        net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-        if: net.http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+        net.http\llhttp_init(@parser LlhttpNative.HTTP_REQUEST() @settings)
+        if: net.http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative.HPE_INVALID_CONTENT_LENGTH()
             return: 1
-        if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+        if: net.http\llhttp_get_errno(@parser) != LlhttpNative.HPE_INVALID_CONTENT_LENGTH()
             return: 1
         if: net.http\llhttp_get_error_reason(@parser) = 0
             return: 1
         net.http\llhttp_reset(@parser)
-        if: net.http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative.HPE_OK()
             return: 1
-        if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_get_errno(@parser) != LlhttpNative.HPE_OK() || net.http\llhttp_finish(@parser) != LlhttpNative.HPE_OK()
             return: 1
         Standard\puts("http-invalid-length: ok")
         return: 0
@@ -639,22 +639,22 @@ HttpChunkedResponse:
         parser :net.http\llhttp\llhttp_t
         settings :net.http\llhttp\llhttp_settings_t
         net.http\llhttp_settings_init(@settings)
-        net.http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
+        net.http\llhttp_init(@parser LlhttpNative.HTTP_RESPONSE() @settings)
         size_t:
             count := length(message)
             i := 0
         while: i < count
-            if: net.http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
+            if: net.http\llhttp_execute(@parser @message[i] 1) != LlhttpNative.HPE_OK()
                 return: 1
             i += 1
         if: net.http\llhttp_get_status_code(@parser) != 200
             return: 1
         following :[]char "HTTP/1.1 204 No Content\r\n\r\n"
-        if: net.http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative.HPE_OK()
             return: 1
         if: net.http\llhttp_get_status_code(@parser) != 204
             return: 1
-        if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_finish(@parser) != LlhttpNative.HPE_OK()
             return: 1
         Standard\puts("http-chunked-response: ok")
         return: 0

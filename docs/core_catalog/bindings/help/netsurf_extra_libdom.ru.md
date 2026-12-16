@@ -24274,9 +24274,9 @@ DomUnicodeString:
     return: int
     run:
         @document.dom\libdom\dom_string: first second joined
-        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative\DOM_NO_ERR())
-        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
-        Standard\assert(document.dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative.DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative.DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_concat(first, second, @joined) = DomNative.DOM_NO_ERR())
         Standard\assert(document.dom\dom_string_length(joined) = 5 && document.dom\dom_string_byte_length(joined) = 6)
         Standard\assert(Standard\memcmp(document.dom\dom_string_data(joined), "αbeta", 6) = 0)
         document.dom\dom_string_unref(joined)

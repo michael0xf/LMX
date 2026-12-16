@@ -185,10 +185,12 @@ A URI, Uniform Resource Identifier, separates scheme, authority, path, query and
 
 ### Parse a literal IPv6 address
 
-family is the native platform’s AF_INET6; text is the C string ::1; address is writable storage for a 16-byte IPv6 address.
+literal is the C string ::1, and address holds 16 bytes. family is AF_INET6 of the selected platform.
 
 ```lmx
-net.dns\cares\ares_inet_pton(family text address)
+literal :[]char "::1\0"
+address :[16]uchar
+net.dns\cares\ares_inet_pton(family @literal[0] @address[0])
 ```
 
 This parses a literal address without a DNS request. Success gives the binary representation of the IPv6 loopback address.
@@ -203,10 +205,12 @@ An IPv6 address has a fixed binary size even though textual length varies.
 
 ### Render an address as text
 
-address contains a valid IPv6 address; text is a writable 64-byte buffer; family is AF_INET6.
+address is the 16 bytes of ::1. written holds 64 bytes. family is AF_INET6.
 
 ```lmx
-net.dns\cares\ares_inet_ntop(family address text 64)
+address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+written :[64]char
+net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 ```
 
 Check the result before reading text. Equivalent IPv6 spellings can differ; formatting does not create a DNS name.
@@ -225,10 +229,14 @@ DNS distributes a hierarchical namespace and returns typed records with cache li
 
 ### Request addresses for a name
 
-channel is an initialized c-ares channel; node is example.org and service is 443. hints, callback and context are ready and remain live through completion.
+The fragment initializes channel and passes node example.org and service 443. hints, callback, and context stay alive until the request completes.
 
 ```lmx
-net.dns\cares\ares_getaddrinfo(channel node service hints callback context)
+channel :@net.dns\cares\ares_channel_t
+net.dns\cares\ares_init(@channel)
+node :[]char "example.org\0"
+service :[]char "443\0"
+net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
 ```
 
 The callback may run immediately inside the call or later as the channel is serviced. It receives addresses or an error; a name does not promise one permanent address.

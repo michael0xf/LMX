@@ -410,7 +410,9 @@ C11 задаёт версию языка и standard library; APR — Apache Por
 first и second — C strings «orbit» и «orbital». Сравним только первые пять bytes.
 
 ```lmx
-text.ea_libc\lmx_ea_strncmp(first second 5)
+first :[]char "orbit"
+second :[]char "orbital"
+text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
 ```
 
 Результат 0 означает равенство выбранного префикса. Полные строки различны: ограничение n является частью вопроса, который мы задали.

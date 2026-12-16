@@ -256,9 +256,11 @@ Update обслуживает события. Долгая работа внут
 
 ### Ограничить ожидание неактивного stream
 
-stream — живой Dyad stream; установим его timeout в 5 секунд.
+Фрагмент вызывает dyad_init, создаёт stream и ставит timeout 5 секунд.
 
 ```lmx
+net.dyad\dyad_init()
+stream := net.dyad\dyad_newStream()
 net.dyad\dyad_setTimeout(stream 5.0)
 ```
 
@@ -278,9 +280,11 @@ Graceful shutdown — завершение с отправкой уже прин
 
 ### Закончить после отправки накопленного
 
-В stream уже поставлены bytes для отправки; новых данных больше не будет.
+Фрагмент создаёт stream и просит dyad_end закрыть его после отправки очереди.
 
 ```lmx
+net.dyad\dyad_init()
+stream := net.dyad\dyad_newStream()
 net.dyad\dyad_end(stream)
 ```
 

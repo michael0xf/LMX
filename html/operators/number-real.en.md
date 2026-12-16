@@ -2370,15 +2370,15 @@ The negative result −1 places the first number before the second in ascending 
       run:
           context :number.real\libbf\bf_context_t
           number.real\libbf\bf_t: one epsilon sum difference
-          number.real\context_init(@context LibBfNative\reallocator() 0)
+          number.real\context_init(@context LibBfNative.reallocator() 0)
           number.real\init(@context @one)
           number.real\init(@context @epsilon)
           number.real\init(@context @sum)
           number.real\init(@context @difference)
           Standard\assert(number.real\set_ui(@one 1) = 0 && number.real\set_ui(@epsilon 1) = 0)
-          Standard\assert(number.real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
-          Standard\assert(number.real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
-          Standard\assert(number.real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+          Standard\assert(number.real\mul_2exp(@epsilon, -100, 256, LibBfNative.roundToNearest()) = 0)
+          Standard\assert(number.real\add(@sum @one @epsilon 256 LibBfNative.roundToNearest()) = 0)
+          Standard\assert(number.real\sub(@difference @sum @one 256 LibBfNative.roundToNearest()) = 0)
           Standard\assert(! number.real\is_zero(@difference) && number.real\cmp_eq(@difference @epsilon))
           number.real\delete(@difference)
           number.real\delete(@sum)
@@ -2828,14 +2828,14 @@ The negative result −1 places the first number before the second in ascending 
       return: int
       run:
           number.real\libtomfloat\mp_float: one epsilon sum difference
-          Standard\assert(number.real\mpf_init(@one 256) = LibTomFloatNative\okay() && number.real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
-          Standard\assert(number.real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number.real\mpf_init(@difference 256) = LibTomFloatNative\okay())
-          Standard\assert(number.real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number.real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+          Standard\assert(number.real\mpf_init(@one 256) = LibTomFloatNative.okay() && number.real\mpf_init(@epsilon 256) = LibTomFloatNative.okay())
+          Standard\assert(number.real\mpf_init(@sum 256) = LibTomFloatNative.okay() && number.real\mpf_init(@difference 256) = LibTomFloatNative.okay())
+          Standard\assert(number.real\mpf_const_d(@one 1) = LibTomFloatNative.okay() && number.real\mpf_const_d(@epsilon 1) = LibTomFloatNative.okay())
           epsilon\exp := epsilon\exp - 100
-          Standard\assert(number.real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
-          Standard\assert(number.real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
-          Standard\assert(number.real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
-          Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
+          Standard\assert(number.real\mpf_add(@one @epsilon @sum) = LibTomFloatNative.okay())
+          Standard\assert(number.real\mpf_sub(@sum @one @difference) = LibTomFloatNative.okay())
+          Standard\assert(number.real\mpf_cmp(@difference @epsilon) = LibTomFloatNative.equal())
+          Standard\assert(LibTomFloatNative.isZero(@difference) = LibTomFloatNative.no())
           number.real\mpf_clear(@difference)
           number.real\mpf_clear(@sum)
           number.real\mpf_clear(@epsilon)

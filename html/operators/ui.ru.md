@@ -941,12 +941,12 @@ ResetAssertionReport вызывается без аргументов и очи�
           ui.microui\mu_init(@context)
           ui.microui\mu_input_text(@context "hel")
           ui.microui\mu_input_text(@context "lo")
-          ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
-          ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
-          ui.microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+          ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_SHIFT())
+          ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_CTRL())
+          ui.microui\mu_input_keyup(@context MicrouiNative.MU_KEY_SHIFT())
           Standard\assert(Standard\strcmp(context\input_text "hello") = 0)
-          Standard\assert(context\key_down = MicrouiNative\MU_KEY_CTRL())
-          Standard\assert(context\key_pressed = (MicrouiNative\MU_KEY_SHIFT() | MicrouiNative\MU_KEY_CTRL()))
+          Standard\assert(context\key_down = MicrouiNative.MU_KEY_CTRL())
+          Standard\assert(context\key_pressed = (MicrouiNative.MU_KEY_SHIFT() | MicrouiNative.MU_KEY_CTRL()))
           Standard\puts("MicroUI: hello; Ctrl held; Shift released")
           return: 0
   ```

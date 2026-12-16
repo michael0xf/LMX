@@ -1653,14 +1653,14 @@ Supporting functions compare and convert textual values.
   MoreSystemsApuUriComponents:
       return: int
       run:
-          Standard\assert(os.apr\initialize() = AprUtilNative\APR_SUCCESS())
+          Standard\assert(os.apr\initialize() = AprUtilNative.APR_SUCCESS())
           pool :@os.memory\apr\apr_pool_t 0
-          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative.APR_SUCCESS())
           parts :net.apr_util\apr_uri_t
-          Standard\assert(net.apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(net.apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative.APR_SUCCESS())
           Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
           Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
-          publicUrl :@char net.apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+          publicUrl :@char net.apr_util\uri_unparse(pool @parts AprUtilNative.APR_URI_UNP_OMITUSERINFO() | AprUtilNative.APR_URI_UNP_OMITQUERY())
           Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
           os.memory\apr\pool_destroy(pool)
           os.apr\terminate()
@@ -2165,6 +2165,20 @@ Create an easy object, set options, perform the transfer and query its result.
   net.curl\curl_easy_cleanup(input_curl)
   ```
 
+  <a id="worked-capi_225046a52fbf3ea1"></a>
+  **LMX example · `curl_easy_cleanup`**
+
+  The fragment finishes perform and then releases the handle.
+
+  ```lm2
+  net.curl\curl_global_init(0)
+  transfer := net.curl\curl_easy_init()
+  net.curl\curl_easy_perform(transfer)
+  net.curl\curl_easy_cleanup(transfer)
+  ```
+
+  Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract.
+
   **C implementation:** [easy.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-883)
 
   Source: [easy.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-879) · [easy.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-44) · [LMX adapter: net.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099)
@@ -2293,6 +2307,18 @@ Create an easy object, set options, perform the transfer and query its result.
   ```lm2
   net.curl\curl_easy_init()
   ```
+
+  <a id="worked-capi_bb3a1e7def17c747"></a>
+  **LMX example · `curl_easy_init`**
+
+  The fragment calls curl_global_init(0) and creates one easy handle. 0 adds no extra global flags.
+
+  ```lm2
+  net.curl\curl_global_init(0)
+  transfer := net.curl\curl_easy_init()
+  ```
+
+  A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing.
 
   **C implementation:** [easy.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-368)
 
@@ -3119,15 +3145,15 @@ URL parsing and encoding are separate from constructing and reading request head
       run:
           url :@net.curl\CURLU net.curl\curl_url()
           Standard\assert(url != 0)
-          Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative.CURLUE_OK())
           text :@char 0
-          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+          Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text 0) = CurlNative.CURLUE_OK() && Standard\strcmp(text "/b") = 0)
           net.curl\curl_free(text)
-          Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
-          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_PATH() "/red blue" CurlNative.CURLU_URLENCODE()) = CurlNative.CURLUE_OK())
+          Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_URL() @text 0) = CurlNative.CURLUE_OK())
           Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
           net.curl\curl_free(text)
-          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text CurlNative.CURLU_URLDECODE()) = CurlNative.CURLUE_OK())
           Standard\assert(Standard\strcmp(text "/red blue") = 0)
           net.curl\curl_free(text)
           net.curl\curl_url_cleanup(url)
@@ -3494,6 +3520,19 @@ Multipart parts specify data, field names and associated request-body headers.
   ```lm2
   net.curl\curl_easy_perform(input_curl)
   ```
+
+  <a id="worked-capi_e6f36bbff10761af"></a>
+  **LMX example · `curl_easy_perform`**
+
+  The fragment creates an easy handle and runs the blocking transfer. The URL and callback are set before perform.
+
+  ```lm2
+  net.curl\curl_global_init(0)
+  transfer := net.curl\curl_easy_init()
+  net.curl\curl_easy_perform(transfer)
+  ```
+
+  This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately.
 
   **C implementation:** [easy.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-849)
 

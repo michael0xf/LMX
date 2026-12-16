@@ -619,7 +619,7 @@
               value := 99
               expected := 0
           while: expected < 3
-              Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+              Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative.HANTRO_OK())
               Standard\assert(value = expected)
               expected += 1
           Standard\assert(stream\strmBuffReadBits = 7)
@@ -5033,7 +5033,7 @@ CanReadStartCode:
   MoreSystemsH264KeyFrame:
       return: int
       run:
-          Minih264Native\CreateOptions: config
+          Minih264Native.CreateOptions: config
           Standard\memset(@config 0 sizeof(config))
           config\width := 16
           config\height := 16
@@ -5043,13 +5043,13 @@ CanReadStartCode:
           int:
               persistentSize := 0
               scratchSize := 0
-          Standard\assert(video.minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
+          Standard\assert(video.minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native.H264E_STATUS_SUCCESS())
           encoder :@video.minih264\H264E_persist_t Standard\malloc(persistentSize)
           scratch :@video.minih264\H264E_scratch_t Standard\malloc(scratchSize)
           pixels :@uchar Standard\malloc(384)
           Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
           Standard\memset(pixels 128 384)
-          Standard\assert(video.minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
+          Standard\assert(video.minih264\H264E_init(encoder @config) = Minih264Native.H264E_STATUS_SUCCESS())
           frame :video.minih264\H264E_io_yuv_t
           frame\yuv[0] := pixels
           frame\yuv[1] := @pixels[256]
@@ -5057,10 +5057,10 @@ CanReadStartCode:
           frame\stride[0] := 16
           frame\stride[1] := 8
           frame\stride[2] := 8
-          Minih264Native\RunOptions: options
+          Minih264Native.RunOptions: options
           Standard\memset(@options 0 sizeof(options))
-          options\frame_type := Minih264Native\H264E_FRAME_TYPE_KEY()
-          options\encode_speed := Minih264Native\H264E_SPEED_FASTEST()
+          options\frame_type := Minih264Native.H264E_FRAME_TYPE_KEY()
+          options\encode_speed := Minih264Native.H264E_SPEED_FASTEST()
           options\desired_frame_bytes := 1000
           options\qp_min := 10
           options\qp_max := 20
@@ -5070,7 +5070,7 @@ CanReadStartCode:
               sps := 0
               pps := 0
               idr := 0
-          Standard\assert(video.minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
+          Standard\assert(video.minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native.H264E_STATUS_SUCCESS())
           Standard\assert(encoded != 0 && size > 8)
           i :int 0
           while: i + 3 < size

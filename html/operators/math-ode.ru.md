@@ -162,7 +162,7 @@
               atol := [1e-11]
               state := [1]
           time :double 0
-          context\function := LsodaNative\decayDerivative()
+          context\function := LsodaNative.decayDerivative()
           context\neq := 1
           context\state := 1
           options\itask := 1

@@ -1244,7 +1244,7 @@ R-tree отбирает объекты по пересечению их прям
           Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
           Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
           Standard\assert(geo.rtree_count(tree) = 2)
-          geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+          geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])
           Standard\assert(result[0] = 1 && result[1] = 7)
           geo.rtree_free(tree)
           Standard\puts("R-tree: 2 objects; query matched ID 7")
@@ -3407,7 +3407,7 @@ IndexedObjects:
       run:
           table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
           Standard\assert(table != 0)
-          Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+          Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative.doubleField() 10 2) = 0)
           Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
           geo.DBFClose(table)
           table := geo.DBFOpen("attributes.dbf" "rb")
@@ -4549,11 +4549,11 @@ ColumnCount:
       run:
           geo.h3\H3Index: cell parent
           text :[17]char
-          Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native\success())
+          Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native.success())
           Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
-          Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native\success())
+          Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native.success())
           Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
-          Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native\success())
+          Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())
           Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
           Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
           return: 0

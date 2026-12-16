@@ -98,14 +98,14 @@ WapcapletIntern:
     run:
         @text.libwapcaplet\lwc_string: first again upper
         equal :native_bool false
-        Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
-        Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
-        Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative.lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative.lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative.lwc_error_ok())
         Standard\assert(first = again)
-        Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
-        WapcapletNative\unref(first)
-        WapcapletNative\unref(again)
-        WapcapletNative\unref(upper)
+        Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative.lwc_error_ok() && equal)
+        WapcapletNative.unref(first)
+        WapcapletNative.unref(again)
+        WapcapletNative.unref(upper)
         Standard\puts("shared name: color; case-insensitive match")
         return: 0
 ```

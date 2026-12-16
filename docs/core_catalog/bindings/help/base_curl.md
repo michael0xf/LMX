@@ -26,35 +26,37 @@ A result of 1 means the names match when ASCII letter case is ignored.
 
 ## Function examples
 
-[`curl_easy_getinfo_activesocket`](#worked-capi_041bb469d3981de5) · [`curl_easy_getinfo_certinfo`](#worked-capi_71867c21a4060fd2) · [`curl_easy_getinfo_cookielist`](#worked-capi_5bd8bd198bc578b7) · [`curl_easy_getinfo_effective_url`](#worked-capi_7b203014f78d8912)
+[`curl_easy_cleanup`](#worked-capi_225046a52fbf3ea1) · [`curl_easy_getinfo_activesocket`](#worked-capi_041bb469d3981de5) · [`curl_easy_getinfo_certinfo`](#worked-capi_71867c21a4060fd2) · [`curl_easy_getinfo_cookielist`](#worked-capi_5bd8bd198bc578b7)
 
-[`curl_easy_getinfo_response_code`](#worked-capi_cf6f10ba3fefb776) · [`curl_easy_getinfo_size_download_t`](#worked-capi_46f10466f2814998) · [`curl_easy_getinfo_tls_ssl_ptr`](#worked-capi_1c543750085015d0) · [`curl_easy_getinfo_total_time`](#worked-capi_24ad6ec9182dd704)
+[`curl_easy_getinfo_effective_url`](#worked-capi_7b203014f78d8912) · [`curl_easy_getinfo_response_code`](#worked-capi_cf6f10ba3fefb776) · [`curl_easy_getinfo_size_download_t`](#worked-capi_46f10466f2814998) · [`curl_easy_getinfo_tls_ssl_ptr`](#worked-capi_1c543750085015d0)
 
-[`curl_easy_setopt_chunk_bgn_function`](#worked-capi_2586e6260bf390c4) · [`curl_easy_setopt_chunk_end_function`](#worked-capi_62f13ac2eff6708f) · [`curl_easy_setopt_closesocketfunction`](#worked-capi_e42afc6b152f409e) · [`curl_easy_setopt_conv_from_network_function`](#worked-capi_92b588d04ba30ab4)
+[`curl_easy_getinfo_total_time`](#worked-capi_24ad6ec9182dd704) · [`curl_easy_init`](#worked-capi_bb3a1e7def17c747) · [`curl_easy_perform`](#worked-capi_e6f36bbff10761af) · [`curl_easy_setopt_chunk_bgn_function`](#worked-capi_2586e6260bf390c4)
 
-[`curl_easy_setopt_curlu`](#worked-capi_1faa1ea1b41eda07) · [`curl_easy_setopt_debugfunction`](#worked-capi_dddcfdf81bdd6edd) · [`curl_easy_setopt_errorbuffer`](#worked-capi_2c770dc064774799) · [`curl_easy_setopt_fnmatch_function`](#worked-capi_d1a8d3c433beab28)
+[`curl_easy_setopt_chunk_end_function`](#worked-capi_62f13ac2eff6708f) · [`curl_easy_setopt_closesocketfunction`](#worked-capi_e42afc6b152f409e) · [`curl_easy_setopt_conv_from_network_function`](#worked-capi_92b588d04ba30ab4) · [`curl_easy_setopt_curlu`](#worked-capi_1faa1ea1b41eda07)
 
-[`curl_easy_setopt_hstsreadfunction`](#worked-capi_e183e38a563c16a1) · [`curl_easy_setopt_hstswritefunction`](#worked-capi_42f6fb76f9a66ed1) · [`curl_easy_setopt_httpheader`](#worked-capi_cd8c5be376c57fe5) · [`curl_easy_setopt_httppost`](#worked-capi_ad73eb4bd142e7b3)
+[`curl_easy_setopt_debugfunction`](#worked-capi_dddcfdf81bdd6edd) · [`curl_easy_setopt_errorbuffer`](#worked-capi_2c770dc064774799) · [`curl_easy_setopt_fnmatch_function`](#worked-capi_d1a8d3c433beab28) · [`curl_easy_setopt_hstsreadfunction`](#worked-capi_e183e38a563c16a1)
 
-[`curl_easy_setopt_infilesize_large`](#worked-capi_cb22c5eb1211a1a3) · [`curl_easy_setopt_interleavefunction`](#worked-capi_b62388d25c4691ec) · [`curl_easy_setopt_ioctlfunction`](#worked-capi_eb3aaa15c7b77d2b) · [`curl_easy_setopt_mimepost`](#worked-capi_7c8e58db67765ab8)
+[`curl_easy_setopt_hstswritefunction`](#worked-capi_42f6fb76f9a66ed1) · [`curl_easy_setopt_httpheader`](#worked-capi_cd8c5be376c57fe5) · [`curl_easy_setopt_httppost`](#worked-capi_ad73eb4bd142e7b3) · [`curl_easy_setopt_infilesize_large`](#worked-capi_cb22c5eb1211a1a3)
 
-[`curl_easy_setopt_opensocketfunction`](#worked-capi_b9f3ab5aa48bb728) · [`curl_easy_setopt_postfields`](#worked-capi_df65aac35b6dd71d) · [`curl_easy_setopt_prereqfunction`](#worked-capi_851ec29a8dbf6da2) · [`curl_easy_setopt_progressfunction`](#worked-capi_f8c099c40fe319ba)
+[`curl_easy_setopt_interleavefunction`](#worked-capi_b62388d25c4691ec) · [`curl_easy_setopt_ioctlfunction`](#worked-capi_eb3aaa15c7b77d2b) · [`curl_easy_setopt_mimepost`](#worked-capi_7c8e58db67765ab8) · [`curl_easy_setopt_opensocketfunction`](#worked-capi_b9f3ab5aa48bb728)
 
-[`curl_easy_setopt_readfunction`](#worked-capi_a84a3d416eff9faa) · [`curl_easy_setopt_resolver_start_function`](#worked-capi_bb21757badaa54e4) · [`curl_easy_setopt_seekfunction`](#worked-capi_f66d72a3126c2e4c) · [`curl_easy_setopt_share`](#worked-capi_02e8c04c6270368e)
+[`curl_easy_setopt_postfields`](#worked-capi_df65aac35b6dd71d) · [`curl_easy_setopt_prereqfunction`](#worked-capi_851ec29a8dbf6da2) · [`curl_easy_setopt_progressfunction`](#worked-capi_f8c099c40fe319ba) · [`curl_easy_setopt_readfunction`](#worked-capi_a84a3d416eff9faa)
 
-[`curl_easy_setopt_sockoptfunction`](#worked-capi_fff172a9e68896d7) · [`curl_easy_setopt_ssh_hostkeyfunction`](#worked-capi_1655242d77493420) · [`curl_easy_setopt_ssh_keyfunction`](#worked-capi_cba389d5d1d9133d) · [`curl_easy_setopt_ssl_ctx_function`](#worked-capi_20bddeea57719574)
+[`curl_easy_setopt_resolver_start_function`](#worked-capi_bb21757badaa54e4) · [`curl_easy_setopt_seekfunction`](#worked-capi_f66d72a3126c2e4c) · [`curl_easy_setopt_share`](#worked-capi_02e8c04c6270368e) · [`curl_easy_setopt_sockoptfunction`](#worked-capi_fff172a9e68896d7)
 
-[`curl_easy_setopt_stderr`](#worked-capi_a73dcead24380559) · [`curl_easy_setopt_stream_depends`](#worked-capi_4abbf7a853f41760) · [`curl_easy_setopt_timeout_ms`](#worked-capi_4917216838ac4ff3) · [`curl_easy_setopt_trailerfunction`](#worked-capi_fc270ae18b6eaf82)
+[`curl_easy_setopt_ssh_hostkeyfunction`](#worked-capi_1655242d77493420) · [`curl_easy_setopt_ssh_keyfunction`](#worked-capi_cba389d5d1d9133d) · [`curl_easy_setopt_ssl_ctx_function`](#worked-capi_20bddeea57719574) · [`curl_easy_setopt_stderr`](#worked-capi_a73dcead24380559)
 
-[`curl_easy_setopt_url`](#worked-capi_979a7bf098201461) · [`curl_easy_setopt_writedata`](#worked-capi_39d6a2a49c67622e) · [`curl_easy_setopt_writefunction`](#worked-capi_f3bffa7b9a42dd97) · [`curl_easy_setopt_xferinfofunction`](#worked-capi_7dc95a54224e822a)
+[`curl_easy_setopt_stream_depends`](#worked-capi_4abbf7a853f41760) · [`curl_easy_setopt_timeout_ms`](#worked-capi_4917216838ac4ff3) · [`curl_easy_setopt_trailerfunction`](#worked-capi_fc270ae18b6eaf82) · [`curl_easy_setopt_url`](#worked-capi_979a7bf098201461)
 
-[`curl_easy_strerror`](#worked-capi_2f7fae68b63fb233) · [`curl_free`](#worked-capi_570104005b07b024) · [`curl_mime_filename`](#worked-capi_702a710aae35a2f4) · [`curl_multi_get_handles`](#worked-capi_8a04cab82b5f6cf5)
+[`curl_easy_setopt_writedata`](#worked-capi_39d6a2a49c67622e) · [`curl_easy_setopt_writefunction`](#worked-capi_f3bffa7b9a42dd97) · [`curl_easy_setopt_xferinfofunction`](#worked-capi_7dc95a54224e822a) · [`curl_easy_strerror`](#worked-capi_2f7fae68b63fb233)
 
-[`curl_multi_setopt_content_length_penalty_size`](#worked-capi_190857a67dbf4492) · [`curl_multi_setopt_max_total_connections`](#worked-capi_0df37b342782d84a) · [`curl_multi_setopt_notifyfunction`](#worked-capi_ff9b392e35f0d885) · [`curl_multi_setopt_pipelining_site_bl`](#worked-capi_64fb6b4273df88e3)
+[`curl_free`](#worked-capi_570104005b07b024) · [`curl_mime_filename`](#worked-capi_702a710aae35a2f4) · [`curl_multi_get_handles`](#worked-capi_8a04cab82b5f6cf5) · [`curl_multi_setopt_content_length_penalty_size`](#worked-capi_190857a67dbf4492)
 
-[`curl_multi_setopt_pushfunction`](#worked-capi_c0d61211967ca896) · [`curl_multi_setopt_socketdata`](#worked-capi_6d10a95f27f1aaf7) · [`curl_multi_setopt_socketfunction`](#worked-capi_ee648cfb5e74f23a) · [`curl_multi_setopt_timerfunction`](#worked-capi_43d9c9c1dd3b5942)
+[`curl_multi_setopt_max_total_connections`](#worked-capi_0df37b342782d84a) · [`curl_multi_setopt_notifyfunction`](#worked-capi_ff9b392e35f0d885) · [`curl_multi_setopt_pipelining_site_bl`](#worked-capi_64fb6b4273df88e3) · [`curl_multi_setopt_pushfunction`](#worked-capi_c0d61211967ca896)
 
-[`curl_pushheader_bynum`](#worked-capi_51bbd504ea7aa380) · [`curl_share_strerror`](#worked-capi_1696662a194137b0) · [`curl_version_info`](#worked-capi_8de366afb6fc7876) · [`curl_ws_meta`](#worked-capi_c968663621a573d8)
+[`curl_multi_setopt_socketdata`](#worked-capi_6d10a95f27f1aaf7) · [`curl_multi_setopt_socketfunction`](#worked-capi_ee648cfb5e74f23a) · [`curl_multi_setopt_timerfunction`](#worked-capi_43d9c9c1dd3b5942) · [`curl_pushheader_bynum`](#worked-capi_51bbd504ea7aa380)
+
+[`curl_share_strerror`](#worked-capi_1696662a194137b0) · [`curl_version_info`](#worked-capi_8de366afb6fc7876) · [`curl_ws_meta`](#worked-capi_c968663621a573d8)
 
 ## Reading the reference
 
@@ -103,6 +105,20 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 ```lm2
 net.curl\curl_easy_cleanup(input_curl)
 ```
+
+<a id="worked-capi_225046a52fbf3ea1"></a>
+**LMX example · `curl_easy_cleanup`**
+
+The fragment finishes perform and then releases the handle.
+
+```lm2
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
+net.curl\curl_easy_perform(transfer)
+net.curl\curl_easy_cleanup(transfer)
+```
+
+Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract.
 
 **C implementation:** [easy.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-883)
 
@@ -714,6 +730,18 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 net.curl\curl_easy_init()
 ```
 
+<a id="worked-capi_bb3a1e7def17c747"></a>
+**LMX example · `curl_easy_init`**
+
+The fragment calls curl_global_init(0) and creates one easy handle. 0 adds no extra global flags.
+
+```lm2
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
+```
+
+A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing.
+
 **C implementation:** [easy.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-368)
 
 Source: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-41) · [LMX adapter: net.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2997) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-43)
@@ -967,6 +995,19 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 ```lm2
 net.curl\curl_easy_perform(input_curl)
 ```
+
+<a id="worked-capi_e6f36bbff10761af"></a>
+**LMX example · `curl_easy_perform`**
+
+The fragment creates an easy handle and runs the blocking transfer. The URL and callback are set before perform.
+
+```lm2
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
+net.curl\curl_easy_perform(transfer)
+```
+
+This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately.
 
 **C implementation:** [easy.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-849)
 
@@ -6158,15 +6199,15 @@ MoreSystemsCurlUrlParts:
     run:
         url :@net.curl\CURLU net.curl\curl_url()
         Standard\assert(url != 0)
-        Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+        Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative.CURLUE_OK())
         text :@char 0
-        Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text 0) = CurlNative.CURLUE_OK() && Standard\strcmp(text "/b") = 0)
         net.curl\curl_free(text)
-        Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
-        Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+        Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_PATH() "/red blue" CurlNative.CURLU_URLENCODE()) = CurlNative.CURLUE_OK())
+        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_URL() @text 0) = CurlNative.CURLUE_OK())
         Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
         net.curl\curl_free(text)
-        Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text CurlNative.CURLU_URLDECODE()) = CurlNative.CURLUE_OK())
         Standard\assert(Standard\strcmp(text "/red blue") = 0)
         net.curl\curl_free(text)
         net.curl\curl_url_cleanup(url)

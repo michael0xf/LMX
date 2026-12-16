@@ -1512,8 +1512,8 @@ TensorElements:
               bv := [2, 0, 1, 2]
               expected := [4, 4, 10, 8]
           @tensor.utensil\ut_tensor:
-              a := tensor.ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
-              b := tensor.ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+              a := tensor.ut_from_data(2 @shape[0] @av[0] UtensilNative.cpuDevice())
+              b := tensor.ut_from_data(2 @shape[0] @bv[0] UtensilNative.cpuDevice())
           Standard\assert(a != 0 && b != 0)
           out :@tensor.utensil\ut_tensor tensor.ut_matmul(a b)
           Standard\assert(out != 0)

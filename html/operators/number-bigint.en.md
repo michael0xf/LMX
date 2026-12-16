@@ -3373,10 +3373,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
               sum := number.bigint\mp_rat_alloc()
           Standard\assert(a != 0 && b != 0 && sum != 0)
           text :[32]char
-          Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
-          Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
-          Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative\okay())
-          Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative.okay())
+          Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative.okay())
+          Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative.okay())
+          Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative.okay())
           Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
           number.bigint\mp_rat_free(sum)
           number.bigint\mp_rat_free(b)
@@ -3972,9 +3972,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
       run:
           value :number.bigint\libtommath\mp_int
           text :[32]char
-          Standard\assert(number.bigint\init(@value) = LibTomMathNative\okay())
-          Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative\okay())
-          Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+          Standard\assert(number.bigint\init(@value) = LibTomMathNative.okay())
+          Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
+          Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
           Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
           number.bigint\clear(@value)
           Standard\puts("2^100 = 1267650600228229401496703205376")

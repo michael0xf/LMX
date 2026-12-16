@@ -461,10 +461,12 @@ TCP supplies an ordered byte stream: one write need not correspond to one read. 
 
 ### Service transport without waiting
 
-host is an initialized ENet host; event points to a writable ENetEvent. A zero timeout prevents waiting for a new event.
+The fragment prepares an ENetEvent. host is a created ENetHost; timeout 0 does not wait for a new event.
 
 ```lmx
-net.enet\enet_host_service(host event 0)
+net.enet\enet_initialize()
+event :net.enet\ENetEvent
+net.enet\enet_host_service(host @event 0)
 ```
 
 A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work.
@@ -502,9 +504,11 @@ A send operation may merely accept bytes into a local queue. Remote delivery and
 
 ### Queue a packet on a channel
 
-peer is a connected ENet peer; packet is a successfully created packet not yet transferred to another owner.
+payload is the four bytes PING. The packet is created with flags 0. peer is a connected ENet peer.
 
 ```lmx
+payload :[]uchar [80 73 78 71]
+packet :@net.enet\ENetPacket net.enet\enet_packet_create(@payload[0] 4 0)
 net.enet\enet_peer_send(peer 0 packet)
 ```
 

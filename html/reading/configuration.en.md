@@ -273,10 +273,14 @@ INI commonly offers sections and textual key/value pairs; conversion depends on 
 
 ### Does the setting exist?
 
-settings is a parsed TOML table; name is the C string retries.
+The fragment parses `retries = 3` and asks whether the key retries is present.
 
 ```lmx
-document.config\tomlc99\toml_key_exists(settings name)
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_key_exists(settings @keyName[0])
 ```
 
 Key presence says nothing about its type or validity. This is the first question before choosing a default value.
@@ -291,10 +295,14 @@ A failed typed read alone does not justify selecting the default.
 
 ### Read the retry count
 
-settings contains retries = 3; name points to retries.
+The fragment parses `retries = 3` and reads that integer.
 
 ```lmx
-document.config\tomlc99\toml_int_in(settings name)
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_int_in(settings @keyName[0])
 ```
 
 The toml_datum_t result includes an ok flag and a value. After ok, the application checks its range, for example 0 through 5 inclusive.
@@ -313,10 +321,14 @@ A default is a chosen value for an absent setting. It should not silently hide a
 
 ### Distinguish text from a number
 
-A different document contains retries = "3". name again points to retries.
+The fragment parses `retries = "3"` and reads that string.
 
 ```lmx
-document.config\tomlc99\toml_string_in(settings name)
+sourceBytes :[]char "retries = \"3\"\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_string_in(settings @keyName[0])
 ```
 
 The type is now string. A successful read does not make it an integer; release the library-allocated string according to its contract after use.

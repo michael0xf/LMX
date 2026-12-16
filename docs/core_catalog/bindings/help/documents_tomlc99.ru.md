@@ -27,7 +27,7 @@ ValuesCount:
 
 ## Примеры вызовов
 
-[`toml_array_key`](#worked-capi_9f74ed88731bde31)
+[`toml_array_key`](#worked-capi_9f74ed88731bde31) · [`toml_int_in`](#worked-capi_bb64740d2b42fc09) · [`toml_key_exists`](#worked-capi_59e49fa8ca06d773) · [`toml_string_in`](#worked-capi_0094f31730766ec6)
 
 ## Как читать справку
 
@@ -672,6 +672,21 @@ d = toml_double_in(curtab, key);
 document.config\tomlc99\toml_int_in(input_arr input_key)
 ```
 
+<a id="worked-capi_bb64740d2b42fc09"></a>
+**Пример на LMX · `toml_int_in`**
+
+Фрагмент разбирает `retries = 3` и читает это целое.
+
+```lm2
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_int_in(settings @keyName[0])
+```
+
+Результат toml_datum_t включает признак ok и значение. После ok приложение проверяет диапазон: например, от 0 до 5 включительно.
+
 **Реализация C:** [toml.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2340)
 
 Источник: [toml.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=ru#line-115) · [LMX adapter: document.lm2:23853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23853) · [toml_cat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=ru#line-177)
@@ -704,6 +719,21 @@ TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 ```lm2
 document.config\tomlc99\toml_key_exists(input_tab input_key)
 ```
+
+<a id="worked-capi_59e49fa8ca06d773"></a>
+**Пример на LMX · `toml_key_exists`**
+
+Фрагмент разбирает `retries = 3` и спрашивает, есть ли key retries.
+
+```lm2
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_key_exists(settings @keyName[0])
+```
+
+Наличие key не сообщает его type или допустимость значения. Это первый вопрос перед выбором default, значения по умолчанию.
 
 **Реализация C:** [toml.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1880)
 
@@ -1461,6 +1491,21 @@ if (d.ok) {
 ```lm2
 document.config\tomlc99\toml_string_in(input_arr input_key)
 ```
+
+<a id="worked-capi_0094f31730766ec6"></a>
+**Пример на LMX · `toml_string_in`**
+
+Фрагмент разбирает `retries = "3"` и читает эту string.
+
+```lm2
+sourceBytes :[]char "retries = \"3\"\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_string_in(settings @keyName[0])
+```
+
+Теперь type — string. Успех чтения не делает её integer; выделенную library строку освобождают согласно её договору после использования.
 
 **Реализация C:** [toml.c:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2323)
 

@@ -457,10 +457,12 @@ TCP предоставляет упорядоченный byte stream: один 
 
 ### Обслужить transport без ожидания
 
-host — созданный ENet host; event указывает на writable ENetEvent. Timeout 0 запрещает ждать новое событие.
+Фрагмент готовит ENetEvent. host — созданный ENetHost; timeout 0 не ждёт новое событие.
 
 ```lmx
-net.enet\enet_host_service(host event 0)
+net.enet\enet_initialize()
+event :net.enet\ENetEvent
+net.enet\enet_host_service(host @event 0)
 ```
 
 Положительный результат сообщает event, ноль — отсутствие готового event, отрицательный — ошибку. Service также продвигает работу transport.
@@ -498,9 +500,11 @@ Send operation может только принять bytes в локальну�
 
 ### Передать packet в channel
 
-peer — connected ENet peer; packet — успешно созданный packet, ещё не переданный другому owner.
+payload — четыре bytes PING. packet создан с flags 0. peer — connected ENet peer.
 
 ```lmx
+payload :[]uchar [80 73 78 71]
+packet :@net.enet\ENetPacket net.enet\enet_packet_create(@payload[0] 4 0)
 net.enet\enet_peer_send(peer 0 packet)
 ```
 

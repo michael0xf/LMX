@@ -1262,6 +1262,26 @@ Supply a command as a format string or an argument array with lengths. Append qu
   db.redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
   ```
 
+  <a id="worked-capi_61a4b4b1d14d8b7a"></a>
+  **LMX example · `redisAppendCommandArgv`**
+
+  The fragment queues GET moon:name and GET moon:radius without waiting after the first command.
+
+  ```lm2
+  connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+  get :[]uchar [71 69 84]
+  nameKey :[]uchar [109 111 111 110 58 110 97 109 101]
+  radiusKey :[]uchar [109 111 111 110 58 114 97 100 105 117 115]
+  firstArgv :[2]@uchar [@get[0] @nameKey[0]]
+  secondArgv :[2]@uchar [@get[0] @radiusKey[0]]
+  firstLengths :[2]size_t [3 9]
+  secondLengths :[2]size_t [3 11]
+  db.redis\hiredis\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths[0])
+  db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])
+  ```
+
+  After two successful appends, two replies are expected. This is a pipeline, multiple requests without a wait after each, not one atomic transaction.
+
   **C implementation:** [hiredis.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1170)
 
   Source: [hiredis.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18065)
@@ -1423,6 +1443,22 @@ Supply a command as a format string or an argument array with lengths. Append qu
   ```lm2
   db.redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
   ```
+
+  <a id="worked-capi_b917bba49abc7171"></a>
+  **LMX example · `redisCommandArgv`**
+
+  The fragment connects to 127.0.0.1:6379 and passes GET and moon:name with lengths 3 and 9.
+
+  ```lm2
+  connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+  get :[]uchar [71 69 84]
+  keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+  argv :[2]@uchar [@get[0] @keyName[0]]
+  lengths :[2]size_t [3 9]
+  db.redis\hiredis\redisCommandArgv(connection 2 @argv[0] @lengths[0])
+  ```
+
+  Check the reply for null, then inspect its type. Separate lengths allow binary values containing NUL. Release a received reply after use.
 
   **C implementation:** [hiredis.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1225)
 
@@ -2020,14 +2056,14 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
           reader :@db.redis\hiredis\redisReader db.redis\redisReaderCreate()
           decoded :@ 0
           Standard\assert(reader != 0)
-          Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
-          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
-          Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
-          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
-          reply :@HiredisNative\Reply (cast: (@(HiredisNative\Reply)) decoded)
-          Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
-          Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
-          Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+          Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative.REDIS_OK())
+          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded = 0)
+          Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative.REDIS_OK())
+          Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded != 0)
+          reply :@HiredisNative.Reply (cast: (@(HiredisNative.Reply)) decoded)
+          Standard\assert(reply\type = HiredisNative.REDIS_REPLY_ARRAY() && reply\elements = 2)
+          Standard\assert(reply\element[0]\type = HiredisNative.REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+          Standard\assert(reply\element[1]\type = HiredisNative.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
           db.redis\freeReplyObject(reply)
           db.redis\redisReaderFree(reader)
           Standard\puts("RESP reply: name, 42")
@@ -2277,6 +2313,25 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   ```lm2
   db.redis\hiredis\redisGetReply(input_c input_reply)
   ```
+
+  <a id="worked-capi_f7ac7d2f306ce3e6"></a>
+  **LMX example · `redisGetReply`**
+
+  The fragment queues one GET and takes the first reply.
+
+  ```lm2
+  connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+  get :[]uchar [71 69 84]
+  keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+  argv :[2]@uchar [@get[0] @keyName[0]]
+  lengths :[2]size_t [3 9]
+
+  db.redis\hiredis\redisAppendCommandArgv(connection 2 @argv[0] @lengths[0])
+  reply :@
+  db.redis\hiredis\redisGetReply(connection @reply)
+  ```
+
+  On success this obtains the first command’s reply. Another get is needed for the second; release each received reply with freeReplyObject after use.
 
   **C implementation:** [hiredis.c:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1073)
 

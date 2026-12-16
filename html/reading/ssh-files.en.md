@@ -294,10 +294,11 @@ SSH commonly verifies a server through its host key and an agreed trust rule. TL
 
 ### Read up to 1024 bytes
 
-handle is an open SFTP file after SSH-peer verification and authentication; buffer holds 1024 writable bytes.
+buffer holds 1024 bytes. handle is an open SFTP file.
 
 ```lmx
-net.ssh\libssh2\sftp_read(handle buffer 1024)
+buffer :[1024]char
+net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
 ```
 
 A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API.
@@ -312,10 +313,11 @@ A positive result is the actual byte count; zero means end of file. LIBSSH2_ERRO
 
 ### Write the next file chunk
 
-handle is open for writing and data contains size bytes. This is an agreed step in the file-transfer protocol.
+payload is the five bytes hello. handle is open for writing.
 
 ```lmx
-net.ssh\libssh2\sftp_write(handle data size)
+payload :[]char "hello"
+net.ssh\libssh2\sftp_write(handle @payload[0] 5)
 ```
 
 A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write.

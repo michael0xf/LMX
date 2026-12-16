@@ -298,7 +298,7 @@
           tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
           Standard\assert(tess != 0)
           geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-          Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+          Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))
           count :int geo.tessellation\tessGetElementCount(tess)
           Standard\assert(count = 2)
           const: vertices :@float geo.tessellation\tessGetVertices(tess)
@@ -310,7 +310,7 @@
                   a := indices[3 * i]
                   b := indices[3 * i + 1]
                   third := indices[3 * i + 2]
-              Standard\assert(a != LibTess2Native\undefinedIndex() && b != LibTess2Native\undefinedIndex() && third != LibTess2Native\undefinedIndex())
+              Standard\assert(a != LibTess2Native.undefinedIndex() && b != LibTess2Native.undefinedIndex() && third != LibTess2Native.undefinedIndex())
               double:
                   ux := vertices[2 * b] - vertices[2 * a]
                   uy := vertices[2 * b + 1] - vertices[2 * a + 1]

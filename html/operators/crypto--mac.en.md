@@ -40,6 +40,25 @@ The context retains the algorithm and key between successive message chunks.
   crypto.libsodium\crypto_auth(input_out input_in input_inlen input_k)
   ```
 
+  <a id="worked-capi_c0ba52ce84984f2c"></a>
+  **LMX example · `crypto_auth`**
+
+  authKey is filled with 0..31. message is Moon, and tag holds 32 bytes. A MAC confirms the key and does not hide the message.
+
+  ```lm2
+  crypto.libsodium\init()
+  authKey :[32]uchar
+  i :size_t 0
+  while: i < 32
+      authKey[i] := i
+      i += 1
+  message :[]uchar [77 111 111 110]
+  tag :[32]uchar
+  crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+  ```
+
+  Check status before transmitting the tag. The message remains public: a MAC, Message Authentication Code, authenticates possession of the secret key without hiding contents.
+
   **C implementation:** [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-24)
 
   Source: [crypto_auth.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=en#line-29) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4071) · [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-24)
@@ -129,6 +148,25 @@ The context retains the algorithm and key between successive message chunks.
   ```lm2
   crypto.libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
   ```
+
+  <a id="worked-capi_7f6a07b9818f271c"></a>
+  **LMX example · `crypto_auth_verify`**
+
+  The fragment computes a MAC for Moon and checks that same tag with the same authKey.
+
+  ```lm2
+  authKey :[32]uchar
+  i :size_t 0
+  while: i < 32
+      authKey[i] := i
+      i += 1
+  message :[]uchar [77 111 111 110]
+  tag :[32]uchar
+  crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+  crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
+  ```
+
+  0 means success; another result means verification failed. Use the dedicated verify operation rather than replacing it with ordinary string comparison.
 
   **C implementation:** [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=en#line-31)
 

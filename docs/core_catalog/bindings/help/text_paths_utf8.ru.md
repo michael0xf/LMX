@@ -28,7 +28,7 @@ EuroSignStorage:
 
 ## Примеры вызовов
 
-[`utf8size`](#worked-capi_c88f69cfeff3c4d1)
+[`utf8len`](#worked-capi_4fda53d8fdb7c33c) · [`utf8size`](#worked-capi_c88f69cfeff3c4d1) · [`utf8valid`](#worked-capi_35a450c3f204b811)
 
 ## Как читать справку
 
@@ -633,6 +633,19 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str
 ```lm2
 text.utf8\utf8len(input_str)
 ```
+
+<a id="worked-capi_4fda53d8fdb7c33c"></a>
+**Пример на LMX · `utf8len`**
+
+accent — та же проверенная строка e с combining accent. Grapheme — воспринимаемый читателем цельный знак.
+
+```lm2
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
+text.utf8\utf8len(accent)
+```
+
+Результат равен 2 code points. Перемещение caret, текстового курсора, обычно должно учитывать один grapheme, а не останавливаться между буквой и accent.
 
 **Реализация в заголовке:** [utf8.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-542) · [LMX adapter: text.lm2:11815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
 
@@ -1239,17 +1252,15 @@ text.utf8\utf8size(input_str)
 <a id="worked-capi_c88f69cfeff3c4d1"></a>
 **Пример на LMX · `utf8size`**
 
-Соберём входные данные для `utf8size` в одном описании метода.
+accent — тот же buffer. utf8size считает bytes вместе с завершающим NUL.
 
 ```lm2
-ReadUtf8size:
-    const: str :@text.utf8\utf8_int8_t
-    return: text.utf8\utf8_nonnull_utf8_pure_size_t
-    run:
-        return: text.utf8\utf8size(str)
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
+text.utf8\utf8size(accent)
 ```
 
-При вызове `run` получим значение типа `utf8_nonnull_utf8_pure_size_t`. Его можно передать следующему методу с таким же типом входа.
+Получается 4 bytes: три bytes текста и один NUL. Это третье число, отличное и от двух code points, и от одного grapheme.
 
 **Реализация в заголовке:** [utf8.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-892) · [LMX adapter: text.lm2:11815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
 
@@ -1444,6 +1455,19 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int
 ```lm2
 text.utf8\utf8valid(input_str)
 ```
+
+<a id="worked-capi_35a450c3f204b811"></a>
+**Пример на LMX · `utf8valid`**
+
+accent — NUL-terminated bytes 65 CC 81 00: латинская e и combining acute accent, добавляемое ударение.
+
+```lm2
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
+text.utf8\utf8valid(accent)
+```
+
+Для этой корректной UTF-8 строки результат null. При ошибке library возвращает pointer на проблемное место; это не то же самое, что число символов.
 
 **Реализация в заголовке:** [utf8.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1043) · [LMX adapter: text.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11795)
 

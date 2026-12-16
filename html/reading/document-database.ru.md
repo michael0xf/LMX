@@ -481,10 +481,16 @@ Cursor не обязан хранить весь result set, набор резу
 
 ### Описать query и получить cursor
 
-collection — открытая MongoDB collection; filter, options и read_preferences — подготовленные objects с нужным lifetime.
+Фрагмент открывает client, берёт collection moons и ищет с пустым filter. options и read_preferences здесь 0: дополнительных настроек нет.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter options read_preferences)
+db.document\mongo_c_driver\mongoc_init()
+client := db.document\mongo_c_driver\mongoc_client_new("mongodb://127.0.0.1")
+dbName :[]char "sky\0"
+collName :[]char "moons\0"
+collection := db.document\mongo_c_driver\mongoc_client_get_collection(client @dbName[0] @collName[0])
+filter := document.bson\mongo_c_driver\bson_new()
+db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
 ```
 
 Возвращается cursor, объект последовательного чтения результатов. Получение cursor ещё не означает, что все данные уже загружены или query завершён успешно.
@@ -499,10 +505,11 @@ db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter op
 
 ### Получить следующий document
 
-cursor создан; document_out указывает на переменную для borrowed bson_t pointer.
+documentOut принимает borrowed bson_t. cursor уже создан предыдущим find.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_cursor_next(cursor document_out)
+documentOut :@document.bson\mongo_c_driver\bson_t
+db.document\mongo_c_driver\mongoc_cursor_next(cursor @documentOut)
 ```
 
 True даёт текущий document. Borrowed data действительны до следующего next или уничтожения cursor; для хранения дольше нужна независимая copy.
@@ -521,10 +528,11 @@ Aggregation pipeline — последовательность стадий вы�
 
 ### Различить конец и ошибку
 
-Обычный, non-tailable cursor вернул false из cursor_next; error указывает на writable bson_error_t. Tailable cursor, следящий за новыми documents, имеет другие правила ожидания.
+error — записываемый bson_error_t. cursor уже вернул false из cursor_next.
 
 ```lmx
-db.document\mongo_c_driver\mongoc_cursor_error(cursor error)
+error :document.bson\mongo_c_driver\bson_error_t
+db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 ```
 
 Отсутствие ошибки означает исчерпанный cursor. Наличие ошибки сообщает неполный результат; уже увиденные documents не доказывают, что query завершился полностью.

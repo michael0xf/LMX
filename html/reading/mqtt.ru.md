@@ -299,10 +299,11 @@ Topic — имя потока publications. Retained message сохраняет 
 
 ### Получить packet identifier
 
-context — подключённый coreMQTT context; готовится publish с QoS 1.
+context — MQTTContext_t. GetPacketId берёт следующий packet id для QoS 1.
 
 ```lmx
-net.mqtt\coremqtt\MQTT_GetPacketId(context)
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_GetPacketId(@context)
 ```
 
 Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий.
@@ -317,10 +318,13 @@ Packet identifier не является вечным именем действи
 
 ### Отправить подготовленную publication
 
-info — MQTTPublishInfo_t с topic moon/temperature, payload и QoS 1; properties — допустимый MQTT 5 property builder; packet_id получен заранее.
+Фрагмент берёт packet id и публикует info. Четвёртый аргумент 0: без MQTT 5 properties.
 
 ```lmx
-net.mqtt\coremqtt\MQTT_Publish(context info packet_id properties)
+context :net.mqtt\coremqtt\MQTTContext_t
+info :net.mqtt\coremqtt\MQTTPublishInfo_t
+packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
 ```
 
 Проверяется status. Четвёртый аргумент передаёт MQTT 5 properties; payload и topic имеют явные длины внутри info.
@@ -339,10 +343,11 @@ QoS, Quality of Service, задаёт protocol delivery agreement. Повтор�
 
 ### Продолжать protocol после publish
 
-context остаётся живым и подключённым; callbacks готовы принять входящие messages и acknowledgements.
+context — MQTTContext_t, чьи callbacks принимают входящие packets.
 
 ```lmx
-net.mqtt\coremqtt\MQTT_ProcessLoop(context)
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
 ```
 
 Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads.

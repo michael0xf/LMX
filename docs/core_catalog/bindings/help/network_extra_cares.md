@@ -31,9 +31,11 @@ A return value of 1 leaves bytes `[127, 0, 0, 1]` in network order.
 
 [`ares_dns_record_destroy`](#worked-capi_3a08efdb6d63d01c) · [`ares_dns_record_query_cnt`](#worked-capi_4218afbeac84ae3a) · [`ares_dns_record_query_set_name`](#worked-capi_7b3036322d12205c) · [`ares_dns_record_query_set_type`](#worked-capi_e1adc67dd016803f)
 
-[`ares_dns_record_set_id`](#worked-capi_94a9d522015c7d62) · [`ares_dns_rr_get_ttl`](#worked-capi_4226932c0c050588) · [`ares_inet_ntop`](#worked-capi_2a1d5121729b5dcd) · [`ares_library_init`](#worked-capi_3a55036aae11e3df)
+[`ares_dns_record_set_id`](#worked-capi_94a9d522015c7d62) · [`ares_dns_rr_get_ttl`](#worked-capi_4226932c0c050588) · [`ares_getaddrinfo`](#worked-capi_15f3c8db47e42d04) · [`ares_inet_ntop`](#worked-capi_2a1d5121729b5dcd)
 
-[`ares_set_servers_csv`](#worked-capi_715108815d0e7412) · [`ares_threadsafety`](#worked-capi_a168d376a044b0de) · [`ares_version`](#worked-capi_c3ac82fe01cec1dd)
+[`ares_inet_pton`](#worked-capi_fff5ee4c01044ed1) · [`ares_library_init`](#worked-capi_3a55036aae11e3df) · [`ares_set_servers_csv`](#worked-capi_715108815d0e7412) · [`ares_threadsafety`](#worked-capi_a168d376a044b0de)
+
+[`ares_version`](#worked-capi_c3ac82fe01cec1dd)
 
 ## Reading the reference
 
@@ -2719,6 +2721,21 @@ CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * nod
 net.dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
 ```
 
+<a id="worked-capi_15f3c8db47e42d04"></a>
+**LMX example · `ares_getaddrinfo`**
+
+The fragment initializes channel and passes node example.org and service 443. hints, callback, and context stay alive until the request completes.
+
+```lm2
+channel :@net.dns\cares\ares_channel_t
+net.dns\cares\ares_init(@channel)
+node :[]char "example.org\0"
+service :[]char "443\0"
+net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
+```
+
+The callback may run immediately inside the call or later as the channel is serviced. It receives addresses or an error; a name does not promise one permanent address.
+
 **C implementation:** [ares_getaddrinfo.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getaddrinfo.c&lang=en#line-756)
 
 Source: [ares.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-551) · [LMX adapter: net.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6117)
@@ -2912,14 +2929,15 @@ net.dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 <a id="worked-capi_2a1d5121729b5dcd"></a>
 **LMX example · `ares_inet_ntop`**
 
-Save the address returned by `ares_inet_ntop` and check it before accessing the data.
+address is the 16 bytes of ::1. written holds 64 bytes. family is AF_INET6.
 
 ```lm2
-const: address :@char net.dns\cares\ares_inet_ntop(af src dst size)
-hasAddress :int (address != 0)
+address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+written :[64]char
+net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 ```
 
-Zero means there is no address. For a nonzero result the library determines how long it is valid.
+Check the result before reading text. Equivalent IPv6 spellings can differ; formatting does not create a DNS name.
 
 **C implementation:** [inet_ntop.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=en#line-64)
 
@@ -2956,6 +2974,19 @@ EAFNOSUPPORT if af is not supported.
 ```lm2
 net.dns\cares\ares_inet_pton(input_af input_src input_dst)
 ```
+
+<a id="worked-capi_fff5ee4c01044ed1"></a>
+**LMX example · `ares_inet_pton`**
+
+literal is the C string ::1, and address holds 16 bytes. family is AF_INET6 of the selected platform.
+
+```lm2
+literal :[]char "::1\0"
+address :[16]uchar
+net.dns\cares\ares_inet_pton(family @literal[0] @address[0])
+```
+
+This parses a literal address without a DNS request. Success gives the binary representation of the IPv6 loopback address.
 
 **C implementation:** [inet_net_pton.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-443)
 
@@ -3129,22 +3160,22 @@ include: "../bindings/extensions/network_extra_cares.lm2"
 MoreSystemsCaresDnsPacket:
     return: int
     run:
-        Standard\assert(net.dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
+        Standard\assert(net.dns\cares\ares_library_init(CaresNative.ARES_LIB_INIT_ALL()) = CaresNative.ARES_SUCCESS())
         @net.dns\cares\ares_dns_record_t:
             query := 0
             parsed := 0
-        Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
-        Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
+        Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative.ARES_FLAG_RD() CaresNative.ARES_OPCODE_QUERY() CaresNative.ARES_RCODE_NOERROR()) = CaresNative.ARES_SUCCESS())
+        Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative.ARES_REC_TYPE_A() CaresNative.ARES_CLASS_IN()) = CaresNative.ARES_SUCCESS())
         wire :@uchar 0
         size :size_t 0
-        Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
-        Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
+        Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative.ARES_SUCCESS() && size > 12)
+        Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative.ARES_SUCCESS())
         Standard\assert(net.dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net.dns\cares\ares_dns_record_query_cnt(parsed) = 1)
         name :@char 0
         type :net.dns\cares\ares_dns_rec_type_t
         category :net.dns\cares\ares_dns_class_t
-        Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
-        Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative\ARES_REC_TYPE_A() && category = CaresNative\ARES_CLASS_IN())
+        Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative.ARES_SUCCESS())
+        Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative.ARES_REC_TYPE_A() && category = CaresNative.ARES_CLASS_IN())
         net.dns\cares\ares_dns_record_destroy(parsed)
         net.dns\cares\ares_free_string(wire)
         net.dns\cares\ares_dns_record_destroy(query)

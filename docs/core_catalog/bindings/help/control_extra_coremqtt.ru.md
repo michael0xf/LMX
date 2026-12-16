@@ -27,9 +27,11 @@ PacketNumber:
 
 [`MQTTPropAdd_AuthData`](#worked-capi_9590823e0c0b715a) · [`MQTTPropAdd_MaxPacketSize`](#worked-capi_8ff26d4df14604b6) · [`MQTTPropertyBuilder_Init`](#worked-capi_496dc9102fa575a2) · [`MQTT_CancelCallback`](#worked-capi_199a2d89cd1ea87e)
 
-[`MQTT_CheckConnectStatus`](#worked-capi_df2fdfdc9ff9f04e) · [`MQTT_GetDisconnectPacketSize`](#worked-capi_1c3e6a9551739f29) · [`MQTT_GetPingreqPacketSize`](#worked-capi_f145150c079a04d4) · [`MQTT_GetPublishPacketSize`](#worked-capi_61316868c9086e7e)
+[`MQTT_CheckConnectStatus`](#worked-capi_df2fdfdc9ff9f04e) · [`MQTT_GetDisconnectPacketSize`](#worked-capi_1c3e6a9551739f29) · [`MQTT_GetPacketId`](#worked-capi_587391547ed397fb) · [`MQTT_GetPingreqPacketSize`](#worked-capi_f145150c079a04d4)
 
-[`MQTT_InitConnect`](#worked-capi_113d7732d9142bd0) · [`MQTT_ValidatePublishAckProperties`](#worked-capi_d0381a9f9e922e05) · [`MQTT_ValidateUnsubscribeProperties`](#worked-capi_3e23495357a397c9)
+[`MQTT_GetPublishPacketSize`](#worked-capi_61316868c9086e7e) · [`MQTT_InitConnect`](#worked-capi_113d7732d9142bd0) · [`MQTT_ProcessLoop`](#worked-capi_1a5922107cc84476) · [`MQTT_Publish`](#worked-capi_e77f66c41ce981fa)
+
+[`MQTT_ValidatePublishAckProperties`](#worked-capi_d0381a9f9e922e05) · [`MQTT_ValidateUnsubscribeProperties`](#worked-capi_3e23495357a397c9)
 
 ## Как читать справку
 
@@ -2177,6 +2179,18 @@ uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
 net.mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
 ```
 
+<a id="worked-capi_587391547ed397fb"></a>
+**Пример на LMX · `MQTT_GetPacketId`**
+
+context — MQTTContext_t. GetPacketId берёт следующий packet id для QoS 1.
+
+```lm2
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+```
+
+Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий.
+
 **Реализация C:** [core_mqtt.c:5193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5193)
 
 Источник: [core_mqtt.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1379) · [LMX adapter: net.lm2:28953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28953) · [core_mqtt.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1380) · [LMX adapter: net.lm2:28953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28953) · [core_mqtt.h:1375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1375) · [LMX adapter: net.lm2:28953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28953)
@@ -2710,10 +2724,10 @@ MoreSystemsMqttTopicFilter:
     return: int
     run:
         matches :native_bool 0
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative.MQTTSuccess() && matches)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative.MQTTSuccess() && matches = 0)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches = 0)
         Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
         return: 0
 ```
@@ -2814,6 +2828,18 @@ MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
 net.mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
 ```
 
+<a id="worked-capi_1a5922107cc84476"></a>
+**Пример на LMX · `MQTT_ProcessLoop`**
+
+context — MQTTContext_t, чьи callbacks принимают входящие packets.
+
+```lm2
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
+```
+
+Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads.
+
 **Реализация C:** [core_mqtt.c:5140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5140)
 
 Источник: [core_mqtt.h:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1293) · [LMX adapter: net.lm2:28931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931) · [core_mqtt.h:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1294) · [LMX adapter: net.lm2:28931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931) · [core_mqtt.h:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1236) · [LMX adapter: net.lm2:28931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931)
@@ -2848,6 +2874,20 @@ MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t *
 ```lm2
 net.mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
 ```
+
+<a id="worked-capi_e77f66c41ce981fa"></a>
+**Пример на LMX · `MQTT_Publish`**
+
+Фрагмент берёт packet id и публикует info. Четвёртый аргумент 0: без MQTT 5 properties.
+
+```lm2
+context :net.mqtt\coremqtt\MQTTContext_t
+info :net.mqtt\coremqtt\MQTTPublishInfo_t
+packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
+```
+
+Проверяется status. Четвёртый аргумент передаёт MQTT 5 properties; payload и topic имеют явные длины внутри info.
 
 **Реализация C:** [core_mqtt.c:4731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4731)
 

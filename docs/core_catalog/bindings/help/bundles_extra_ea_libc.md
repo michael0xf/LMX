@@ -25,7 +25,7 @@ The absolute value is 17. A point at 17 has the same distance.
 
 ## Function examples
 
-[`lmx_ea_iswalnum`](#worked-capi_6eeefe0602ba068d)
+[`lmx_ea_iswalnum`](#worked-capi_6eeefe0602ba068d) · [`lmx_ea_strncmp`](#worked-capi_893acb003324ce93)
 
 ## Reading the reference
 
@@ -1971,6 +1971,19 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 ```lm2
 text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 ```
+
+<a id="worked-capi_893acb003324ce93"></a>
+**LMX example · `lmx_ea_strncmp`**
+
+first and second are the C strings “orbit” and “orbital”. Compare only their first five bytes.
+
+```lm2
+first :[]char "orbit"
+second :[]char "orbital"
+text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
+```
+
+A result of 0 means the selected prefixes agree. The complete strings differ: the limit n is part of the question being asked.
 
 **C implementation:** [strncmp.c:12 (strncmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=en#line-12)
 

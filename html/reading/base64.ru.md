@@ -93,10 +93,11 @@ Base64 представляет каждые 3 bytes четырьмя characters
 
 ### Вычислить размер output buffer
 
-variant — native constant sodium_base64_VARIANT_ORIGINAL. Binary input содержит три bytes Man.
+3 — длина bytes Man. 1 — sodium_base64_VARIANT_ORIGINAL.
 
 ```lmx
-crypto.libsodium\base64_encoded_len(3 variant)
+input :[]uchar [77 97 110]
+crypto.libsodium\base64_encoded_len(3 1)
 ```
 
 Требуется 5 bytes: четыре Base64 characters и завершающий NUL. Этот размер предназначен для buffer, а не для длины передаваемой строки.
@@ -111,10 +112,12 @@ crypto.libsodium\base64_encoded_len(3 variant)
 
 ### Записать Man как TWFu
 
-input содержит три bytes Man; output вмещает 5 bytes; variant — ORIGINAL.
+input — bytes Man. output вмещает 5 bytes. 1 — sodium_base64_VARIANT_ORIGINAL.
 
 ```lmx
-crypto.libsodium\bin2base64(output 5 input 3 variant)
+input :[]uchar [77 97 110]
+output :[5]char
+crypto.libsodium\bin2base64(@output[0] 5 @input[0] 3 1)
 ```
 
 После успешного вызова text равен TWFu. Он обратим без secret key: encoding меняет представление, но не скрывает данные.
@@ -133,10 +136,14 @@ Base64url использует URL-friendly alphabet вместо обычных
 
 ### Получить исходные bytes и их длину
 
-text содержит четыре characters TWFu; output вмещает 3 bytes. ignore — пустая C string; decoded_size и end_out — writable output pointers; variant — ORIGINAL.
+textBytes — TWFu. output вмещает 3 bytes. Пустая string — ignore. 1 — sodium_base64_VARIANT_ORIGINAL.
 
 ```lmx
-crypto.libsodium\base642bin(output 3 text 4 ignore decoded_size end_out variant)
+textBytes :[]char "TWFu"
+output :[3]uchar
+decoded :size_t 0
+endOut :@char
+crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
 ```
 
 Проверяют status, decoded_size и конец потреблённого input. Для этого примера получаются три bytes Man; произвольный trailing text не принимают молча.

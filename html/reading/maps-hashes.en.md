@@ -822,7 +822,8 @@ A collision occurs when different keys have the same hash. A hash table retains 
 data contains exactly three bytes abc. The seed, the chosen hash algorithm’s initial value, is zero here.
 
 ```lmx
-hash.xxhash_modern\XXH32(data 3 0)
+data :[]uchar [97 98 99]
+hash.xxhash_modern\XXH32(@data[0] 3 0)
 ```
 
 XXH32 produces a 32-bit hash. A matching hash locates a candidate, but complete keys still need comparison.
@@ -837,9 +838,10 @@ Equality on the complete key makes the final decision.
 
 ### Start a streaming calculation
 
-state is an already allocated XXH32 state; the new calculation uses the same seed 0.
+The fragment allocates an XXH32 state with XXH32_createState and starts the hash at seed 0. `seed` is the hash's starting value.
 
 ```lmx
+state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
 hash.xxhash_modern\XXH32_reset(state 0)
 ```
 
@@ -862,8 +864,12 @@ A streaming hash retains intermediate state between byte chunks. It suits file r
 state was successfully reset with seed 0; first contains a and second contains bc.
 
 ```lmx
-hash.xxhash_modern\XXH32_update(state first 1)
-hash.xxhash_modern\XXH32_update(state second 2)
+state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+hash.xxhash_modern\XXH32_reset(state 0)
+first :[]uchar [97]
+second :[]uchar [98 99]
+hash.xxhash_modern\XXH32_update(state @first[0] 1)
+hash.xxhash_modern\XXH32_update(state @second[0] 2)
 hash.xxhash_modern\XXH32_digest(state)
 ```
 

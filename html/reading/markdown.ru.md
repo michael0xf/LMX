@@ -131,10 +131,12 @@ Renderer превращает parsed structure в HTML или другой фо�
 
 ### Разобрать структуру без вывода HTML
 
-source содержит Markdown, source_size задаёт длину. parser — MD_PARSER с callbacks для blocks, spans и text; userdata хранит состояние обхода.
+Фрагмент передаёт Markdown `*moon*` длиной 6. parser — MD_PARSER с callbacks; userdata здесь 0.
 
 ```lmx
-document.markup\md4c\md_parse(source source_size parser userdata)
+source :[]char "*moon*"
+parser :document.markup\md4c\MD_PARSER
+document.markup\md4c\md_parse(@source[0] 6 @parser 0)
 ```
 
 Так можно собрать список headings, не вырезая их regex из HTML. Parser events сообщают структуру; приложение само решает, какой результат построить.

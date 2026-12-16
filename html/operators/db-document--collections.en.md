@@ -611,14 +611,19 @@ Obtain a collection from a client or database. Queries select documents, update 
   <a id="worked-capi_bdd1c714b8d57024"></a>
   **LMX example · `mongoc_collection_find_with_opts`**
 
-  Save the address returned by `mongoc_collection_find_with_opts` and check it before accessing the data.
+  The fragment opens a client, takes the moons collection, and finds with an empty filter. options and read_preferences are 0: no extra settings.
 
   ```lm2
-  address :@db.document\mongo_c_driver\mongoc_cursor_t db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
-  hasAddress :int (address != 0)
+  db.document\mongo_c_driver\mongoc_init()
+  client := db.document\mongo_c_driver\mongoc_client_new("mongodb://127.0.0.1")
+  dbName :[]char "sky\0"
+  collName :[]char "moons\0"
+  collection := db.document\mongo_c_driver\mongoc_client_get_collection(client @dbName[0] @collName[0])
+  filter := document.bson\mongo_c_driver\bson_new()
+  db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
   ```
 
-  Zero means there is no address. For a nonzero result the library determines how long it is valid.
+  The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully.
 
   <details>
   <summary>Details from the library documentation</summary>

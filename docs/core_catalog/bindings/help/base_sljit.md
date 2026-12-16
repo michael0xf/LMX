@@ -28,7 +28,9 @@ A fresh compiler reports zero. A nonzero code means generation should stop.
 
 [`sljit_emit_fcopy`](#worked-capi_57c4dfc0095f6ae5) · [`sljit_emit_label`](#worked-capi_d88ccb833f6ff19b) · [`sljit_emit_op0`](#worked-capi_3d0c4359f8810532) · [`sljit_emit_simd_mov`](#worked-capi_fe406532e63186fd)
 
-[`sljit_get_generated_code_size`](#worked-capi_406080f344b99a1e) · [`sljit_has_cpu_feature`](#worked-capi_fa5718aae5b7d38b) · [`sljit_jump_is_mov_addr`](#worked-capi_2d956b71920baa4d) · [`sljit_stack_resize`](#worked-capi_118ab28167165076)
+[`sljit_get_compiler_error`](#worked-capi_b9a63a4225f0c477) · [`sljit_get_generated_code_size`](#worked-capi_406080f344b99a1e) · [`sljit_has_cpu_feature`](#worked-capi_fa5718aae5b7d38b) · [`sljit_jump_is_mov_addr`](#worked-capi_2d956b71920baa4d)
+
+[`sljit_stack_resize`](#worked-capi_118ab28167165076)
 
 ## Reading the reference
 
@@ -355,14 +357,14 @@ MoreSystemsSljitSum:
     run:
         compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
         Standard\assert(compiler != 0)
-        Standard\assert(code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
-        Standard\assert(code.jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
-        Standard\assert(code.jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
+        Standard\assert(code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative.SLJIT_SUCCESS())
+        Standard\assert(code.jit\sljit\sljit_emit_op2(compiler SljitNative.SLJIT_ADD() SljitNative.SLJIT_R0() 0 SljitNative.SLJIT_S0() 0 SljitNative.SLJIT_S1() 0) = SljitNative.SLJIT_SUCCESS())
+        Standard\assert(code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0) = SljitNative.SLJIT_SUCCESS())
         machineCode :@ code.jit\sljit\sljit_generate_code(compiler 0 0)
         Standard\assert(machineCode != 0)
         code.jit\sljit\sljit_free_compiler(compiler)
-        Standard\assert(SljitNative\callSum(machineCode 20 22) = 42)
-        Standard\assert(SljitNative\callSum(machineCode, -3, 4) = 1)
+        Standard\assert(SljitNative.callSum(machineCode 20 22) = 42)
+        Standard\assert(SljitNative.callSum(machineCode, -3, 4) = 1)
         code.jit\sljit\sljit_free_code(machineCode 0)
         Standard\puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
         return: 0
@@ -3429,6 +3431,18 @@ static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler *
 code.jit\sljit\sljit_get_compiler_error(input_compiler)
 ```
 
+<a id="worked-capi_b9a63a4225f0c477"></a>
+**LMX example · `sljit_get_compiler_error`**
+
+The fragment creates an SLJIT compiler and reads its error code.
+
+```lm2
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
+code.jit\sljit\sljit_get_compiler_error(compiler)
+```
+
+The return code reports the generator’s error state. It is neither the generated function’s result nor proof that its algorithm is correct.
+
 **Implementation in header:** [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
 
 Source: [sljitLir.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-675) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000) · [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
@@ -3625,17 +3639,17 @@ code.jit\sljit\sljit_get_generated_code_size(input_compiler)
 <a id="worked-capi_406080f344b99a1e"></a>
 **LMX example · `sljit_get_generated_code_size`**
 
-Collect the inputs of `sljit_get_generated_code_size` in one method description.
+The fragment creates a compiler, emits a return, and reads the machine-code size.
 
 ```lm2
-ReadSljitGetGeneratedCodeSize:
-    compiler :@code.jit\sljit\struct_sljit_compiler
-    return: code.jit\sljit\sljit_uw
-    run:
-        return: code.jit\sljit\sljit_get_generated_code_size(compiler)
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
+code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
+code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)
+code.jit\sljit\sljit_generate_code(compiler 0 0)
+code.jit\sljit\sljit_get_generated_code_size(compiler)
 ```
 
-Calling `run` yields a `sljit_uw` value that another method of the same input type can receive.
+The result is generated-code size in bytes. It differs from input bytecode size and from the size of all temporary compiler structures.
 
 <details>
 <summary>Details from the library documentation</summary>

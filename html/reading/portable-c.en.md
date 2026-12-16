@@ -414,7 +414,9 @@ C11 identifies a language and standard-library revision; APR, the Apache Portabl
 first and second are the C strings “orbit” and “orbital”. Compare only their first five bytes.
 
 ```lmx
-text.ea_libc\lmx_ea_strncmp(first second 5)
+first :[]char "orbit"
+second :[]char "orbital"
+text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
 ```
 
 A result of 0 means the selected prefixes agree. The complete strings differ: the limit n is part of the question being asked.

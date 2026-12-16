@@ -1128,14 +1128,14 @@
       run:
           @text.libwapcaplet\lwc_string: first again upper
           equal :native_bool false
-          Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
-          Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
-          Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative.lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative.lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative.lwc_error_ok())
           Standard\assert(first = again)
-          Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
-          WapcapletNative\unref(first)
-          WapcapletNative\unref(again)
-          WapcapletNative\unref(upper)
+          Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative.lwc_error_ok() && equal)
+          WapcapletNative.unref(first)
+          WapcapletNative.unref(again)
+          WapcapletNative.unref(upper)
           Standard\puts("shared name: color; case-insensitive match")
           return: 0
   ```
@@ -3005,6 +3005,19 @@ SharedName:
   text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
   ```
 
+  <a id="worked-capi_893acb003324ce93"></a>
+  **Пример на LMX · `lmx_ea_strncmp`**
+
+  first и second — C strings «orbit» и «orbital». Сравним только первые пять bytes.
+
+  ```lm2
+  first :[]char "orbit"
+  second :[]char "orbital"
+  text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
+  ```
+
+  Результат 0 означает равенство выбранного префикса. Полные строки различны: ограничение n является частью вопроса, который мы задали.
+
   **Реализация C:** [strncmp.c:12 (strncmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=ru#line-12)
 
   Источник: [lmx_ea_libc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-44) · [LMX adapter: text.lm2:1503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1503)
@@ -3101,6 +3114,18 @@ SharedName:
   text.tiny_regex_c\re_compile(input_pattern)
   ```
 
+  <a id="worked-capi_857e86208a906625"></a>
+  **Пример на LMX · `re_compile`**
+
+  digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.
+
+  ```lm2
+  digits :[]char "[0-9]+\0"
+  text.tiny_regex_c\re_compile(@digits[0])
+  ```
+
+  Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
+
   **Реализация C:** [re.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-109)
 
   Источник: [re.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-49) · [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333) · [re.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-50) · [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333)
@@ -3120,6 +3145,20 @@ SharedName:
   ```lm2
   text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
   ```
+
+  <a id="worked-capi_25f09bf8f4ed9160"></a>
+  **Пример на LMX · `re_match`**
+
+  whole — C string ^[0-9]+$; text по-прежнему moon42; length — writable int pointer.
+
+  ```lm2
+  whole :[]char "^[0-9]+$\0"
+  sourceText :[]char "moon42\0"
+  length :int 0
+  text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
+  ```
+
+  Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>
@@ -3177,6 +3216,21 @@ SharedName:
   ```lm2
   text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
   ```
+
+  <a id="worked-capi_c96d28a23380a292"></a>
+  **Пример на LMX · `re_matchp`**
+
+  compiled получен из [0-9]+; после этого re_compile и re_match ещё не вызывались. text — C string moon42; length указывает на writable int.
+
+  ```lm2
+  digits :[]char "[0-9]+\0"
+  compiled :text.tiny_regex_c\re_t text.tiny_regex_c\re_compile(@digits[0])
+  sourceText :[]char "moon42\0"
+  length :int 0
+  text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
+  ```
+
+  Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр.
 
   **Реализация C:** [re.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-78)
 
@@ -6933,6 +6987,19 @@ UTF-8 представляет кодовую точку одним или не�
   text.utf8\utf8len(input_str)
   ```
 
+  <a id="worked-capi_4fda53d8fdb7c33c"></a>
+  **Пример на LMX · `utf8len`**
+
+  accent — та же проверенная строка e с combining accent. Grapheme — воспринимаемый читателем цельный знак.
+
+  ```lm2
+  accentBytes :[]char [65 204 129 0]
+  accent :@text.utf8\utf8_int8_t @accentBytes[0]
+  text.utf8\utf8len(accent)
+  ```
+
+  Результат равен 2 code points. Перемещение caret, текстового курсора, обычно должно учитывать один grapheme, а не останавливаться между буквой и accent.
+
   **Реализация в заголовке:** [utf8.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-542) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
 
   Источник: [utf8.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-164) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815) · [utf8.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-166) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
@@ -7327,17 +7394,15 @@ UTF-8 представляет кодовую точку одним или не�
   <a id="worked-capi_c88f69cfeff3c4d1"></a>
   **Пример на LMX · `utf8size`**
 
-  Соберём входные данные для `utf8size` в одном описании метода.
+  accent — тот же buffer. utf8size считает bytes вместе с завершающим NUL.
 
   ```lm2
-  ReadUtf8size:
-      const: str :@text.utf8\utf8_int8_t
-      return: text.utf8\utf8_nonnull_utf8_pure_size_t
-      run:
-          return: text.utf8\utf8size(str)
+  accentBytes :[]char [65 204 129 0]
+  accent :@text.utf8\utf8_int8_t @accentBytes[0]
+  text.utf8\utf8size(accent)
   ```
 
-  При вызове `run` получим значение типа `utf8_nonnull_utf8_pure_size_t`. Его можно передать следующему методу с таким же типом входа.
+  Получается 4 bytes: три bytes текста и один NUL. Это третье число, отличное и от двух code points, и от одного grapheme.
 
   **Реализация в заголовке:** [utf8.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-892) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
 
@@ -7458,6 +7523,19 @@ UTF-8 представляет кодовую точку одним или не�
   ```lm2
   text.utf8\utf8valid(input_str)
   ```
+
+  <a id="worked-capi_35a450c3f204b811"></a>
+  **Пример на LMX · `utf8valid`**
+
+  accent — NUL-terminated bytes 65 CC 81 00: латинская e и combining acute accent, добавляемое ударение.
+
+  ```lm2
+  accentBytes :[]char [65 204 129 0]
+  accent :@text.utf8\utf8_int8_t @accentBytes[0]
+  text.utf8\utf8valid(accent)
+  ```
+
+  Для этой корректной UTF-8 строки результат null. При ошибке library возвращает pointer на проблемное место; это не то же самое, что число символов.
 
   **Реализация в заголовке:** [utf8.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1043) · [LMX adapter: text.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11795)
 

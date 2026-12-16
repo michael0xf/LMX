@@ -1264,6 +1264,19 @@
   net.dyad\dyad_end(input_stream)
   ```
 
+  <a id="worked-capi_5162133b7573cf20"></a>
+  **Пример на LMX · `dyad_end`**
+
+  Фрагмент создаёт stream и просит dyad_end закрыть его после отправки очереди.
+
+  ```lm2
+  net.dyad\dyad_init()
+  stream := net.dyad\dyad_newStream()
+  net.dyad\dyad_end(stream)
+  ```
+
+  End планирует закрытие после отправки queued data. Объект нельзя считать немедленно уничтоженным: завершение доводится через events.
+
   **Реализация C:** [dyad.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-941)
 
   Источник: [dyad.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-88) · [LMX adapter: net.lm2:8090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8090) · [httpserv.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-42)
@@ -1525,9 +1538,9 @@
               first := net.dyad\dyad_newStream()
               second := net.dyad\dyad_newStream()
           Standard\assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
-          net.dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net.dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net.dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net.dyad\dyad_addListener(first DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
+          net.dyad\dyad_addListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
+          net.dyad\dyad_removeListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
           net.dyad\dyad_update()
           Standard\assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
           net.dyad\dyad_shutdown()
@@ -1582,6 +1595,19 @@
   ```lm2
   net.dyad\dyad_setTimeout(input_stream input_seconds)
   ```
+
+  <a id="worked-capi_982ae3c518460d9d"></a>
+  **Пример на LMX · `dyad_setTimeout`**
+
+  Фрагмент вызывает dyad_init, создаёт stream и ставит timeout 5 секунд.
+
+  ```lm2
+  net.dyad\dyad_init()
+  stream := net.dyad\dyad_newStream()
+  net.dyad\dyad_setTimeout(stream 5.0)
+  ```
+
+  Это правило library для данного stream, а не таймер, прерывающий любой участок программы. Обслуживание loop всё ещё должно продолжаться.
 
   **Реализация C:** [dyad.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1118)
 

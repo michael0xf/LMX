@@ -264,10 +264,11 @@ Transport success означает, что обмен завершился по 
 
 ### Создать easy handle
 
-libcurl global initialization уже выполнена; создаётся отдельный easy handle для одного настроенного transfer.
+Фрагмент вызывает curl_global_init(0) и создаёт один easy handle. 0 — без дополнительных глобальных flags.
 
 ```lmx
-net.curl\curl_easy_init()
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
 ```
 
 Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает.
@@ -282,9 +283,11 @@ net.curl\curl_easy_init()
 
 ### Выполнить настроенный transfer
 
-transfer — easy handle с URL, timeout и write callback. Callback context и output storage остаются живыми на время perform и последующего cleanup.
+Фрагмент создаёт easy handle и выполняет blocking transfer. URL и callback задают до perform.
 
 ```lmx
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
 net.curl\curl_easy_perform(transfer)
 ```
 
@@ -304,9 +307,12 @@ Timeout означает предел ожидания, а не доказате
 
 ### Освободить завершённый transfer
 
-perform завершился и status сохранён. Callback context ещё жив: cleanup тоже может вызвать callbacks.
+Фрагмент завершает perform и затем освобождает handle.
 
 ```lmx
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
+net.curl\curl_easy_perform(transfer)
 net.curl\curl_easy_cleanup(transfer)
 ```
 

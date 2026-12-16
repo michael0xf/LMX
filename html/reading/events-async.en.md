@@ -260,9 +260,11 @@ One long callback delays later callbacks on this loop.
 
 ### Limit waiting on an idle stream
 
-stream is a live Dyad stream; set its timeout to 5 seconds.
+The fragment calls dyad_init, creates a stream, and sets its timeout to 5 seconds.
 
 ```lmx
+net.dyad\dyad_init()
+stream := net.dyad\dyad_newStream()
 net.dyad\dyad_setTimeout(stream 5.0)
 ```
 
@@ -282,9 +284,11 @@ Graceful shutdown finishes work already accepted: stop adding data, drain the qu
 
 ### Finish after draining queued output
 
-Bytes are already queued for stream to send; no new data will be added.
+The fragment creates a stream and asks dyad_end to close it after the send queue drains.
 
 ```lmx
+net.dyad\dyad_init()
+stream := net.dyad\dyad_newStream()
 net.dyad\dyad_end(stream)
 ```
 

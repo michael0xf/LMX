@@ -5822,6 +5822,19 @@ BitWidth:
   random.libsodium\randombytes_buf(input_buf input_size)
   ```
 
+  <a id="worked-capi_74b85365313baa3d"></a>
+  **Пример на LMX · `randombytes_buf`**
+
+  Фрагмент инициализирует libsodium и заполняет key тридцатью двумя bytes.
+
+  ```lm2
+  crypto.libsodium\init()
+  key :[32]uchar
+  random.libsodium\randombytes_buf(@key[0] 32)
+  ```
+
+  Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется.
+
   **Реализация C:** [randombytes.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-151)
 
   Источник: [randombytes.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-35) · [LMX adapter: random.lm2:490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-490)

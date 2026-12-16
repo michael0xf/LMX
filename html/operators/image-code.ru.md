@@ -96,19 +96,19 @@ QR можно построить из текста, бинарных данны�
   QrBinaryCapacity:
       return: int
       run:
-          data :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-          code :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          data :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
           i :int 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
+          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_1() 0) != 0
               return: 1
           i := 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
+          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
               return: 1
           if: image.code\qrcodegen_getSize(@code[0]) != 29
               return: 1
@@ -319,9 +319,9 @@ QR можно построить из текста, бинарных данны�
       return: int
       run:
           payload :[]char "HELLO WORLD\0"
-          work :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-          code :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-          if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
+          work :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
               return: 1
           size :int image.code\qrcodegen_getSize(@code[0])
           if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -980,9 +980,9 @@ QR можно построить из текста, бинарных данны�
       run:
           reader :@image.code\quirc\struct_quirc image.code\quirc\quirc_new()
           Standard\assert(reader != 0)
-          temporary :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
-          qr :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
-          Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+          temporary :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
+          qr :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
+          Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative.qrcodegen_Ecc_LOW() 1 1 QrcodeNative.qrcodegen_Mask_0() 0))
           int:
               modules := image.code\qrcodegen\qrcodegen_getSize(@qr[0])
               side := (modules + 8) * 4
@@ -1012,7 +1012,7 @@ QR можно построить из текста, бинарных данны�
           code :image.code\quirc\struct_quirc_code
           data :image.code\quirc\struct_quirc_data
           image.code\quirc\quirc_extract(reader 0 @code)
-          Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+          Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative.QUIRC_SUCCESS())
           Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
           image.code\quirc\quirc_destroy(reader)
           Standard\puts("QR decoded text = LMX")

@@ -1095,13 +1095,13 @@
           a\columns := 2
           b\rows := 2
           b\columns := 1
-          a\data[0][0] := 2 * LibFixMathNative\one()
-          a\data[1][1] := 3 * LibFixMathNative\one()
-          b\data[0][0] := 4 * LibFixMathNative\one()
-          b\data[1][0] := 5 * LibFixMathNative\one()
+          a\data[0][0] := 2 * LibFixMathNative.one()
+          a\data[1][1] := 3 * LibFixMathNative.one()
+          b\data[0][0] := 4 * LibFixMathNative.one()
+          b\data[1][0] := 5 * LibFixMathNative.one()
           math.linear\mf16_mul(@out @a @b)
           Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
-          Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
+          Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
           Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
           return: 0
   ```

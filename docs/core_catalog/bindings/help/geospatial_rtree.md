@@ -536,7 +536,7 @@ RectangleSearch:
         Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
         Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
         Standard\assert(geo.rtree_count(tree) = 2)
-        geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+        geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])
         Standard\assert(result[0] = 1 && result[1] = 7)
         geo.rtree_free(tree)
         Standard\puts("R-tree: 2 objects; query matched ID 7")

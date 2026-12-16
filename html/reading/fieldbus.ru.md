@@ -192,10 +192,12 @@ CAN bus определяет общий доступ к среде и arbitratio
 
 ### Прочитать два соседних registers
 
-device — настроенный nanoMODBUS context учебного устройства; registers — writable array двух uint16_t. Читаются protocol addresses 10 и 11.
+registers вмещает два uint16_t. Читаются addresses 10 и 11.
 
 ```lmx
-net.modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
+device :net.modbus\nanomodbus\nmbs_t
+registers :[2]uint16_t
+net.modbus\nanomodbus\nmbs_read_holding_registers(@device 10 2 @registers[0])
 ```
 
 Результат проверяют до чтения array. По договору нашего примера первый register хранит count, второй capacity; protocol сам не сообщает эти meanings.
@@ -213,7 +215,8 @@ Protocol addresses в вызове не заменяются печатными 
 Тот же учебный contract разрешает записывать count в register address 10; новое значение равно 8.
 
 ```lmx
-net.modbus\nanomodbus\nmbs_write_single_register(device 10 8)
+device :net.modbus\nanomodbus\nmbs_t
+net.modbus\nanomodbus\nmbs_write_single_register(@device 10 8)
 ```
 
 Успех относится к Modbus operation. Связь числа 8 с физическим смыслом и допустимостью состояния задаётся документацией устройства.
@@ -235,7 +238,8 @@ Meaning относится только к описанному учебному
 device уже создан; read timeout задаётся в milliseconds.
 
 ```lmx
-net.modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
+device :net.modbus\nanomodbus\nmbs_t
+net.modbus\nanomodbus\nmbs_set_read_timeout(@device 1000)
 ```
 
 1000 milliseconds — одна секунда. Предел ожидания не превращает отсутствующий ответ в нулевое измерение; application сохраняет отдельный status.

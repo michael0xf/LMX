@@ -268,10 +268,11 @@ Transport success means an exchange completed according to the library’s rules
 
 ### Create an easy handle
 
-libcurl global initialization has already completed; create an easy handle for a configured transfer.
+The fragment calls curl_global_init(0) and creates one easy handle. 0 adds no extra global flags.
 
 ```lmx
-net.curl\curl_easy_init()
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
 ```
 
 A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing.
@@ -286,9 +287,11 @@ Creating a handle does not itself send a request.
 
 ### Run the configured transfer
 
-transfer is an easy handle configured with URL, timeout and a write callback. Callback context and output storage remain live through perform and subsequent cleanup.
+The fragment creates an easy handle and runs the blocking transfer. The URL and callback are set before perform.
 
 ```lmx
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
 net.curl\curl_easy_perform(transfer)
 ```
 
@@ -308,9 +311,12 @@ A timeout limits waiting; it does not prove the server did nothing. Idempotency 
 
 ### Release the completed transfer
 
-perform returned and its status was retained. Callback context is still live because cleanup can also invoke callbacks.
+The fragment finishes perform and then releases the handle.
 
 ```lmx
+net.curl\curl_global_init(0)
+transfer := net.curl\curl_easy_init()
+net.curl\curl_easy_perform(transfer)
 net.curl\curl_easy_cleanup(transfer)
 ```
 

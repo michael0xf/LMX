@@ -1841,7 +1841,7 @@
               return: 1
           if: archive.getFrameContentSize(@packed[0] count) != 512
               return: 1
-          if: archive.getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
+          if: archive.getFrameContentSize(@packed[0] 3) != ZstdNative.ZSTD_CONTENTSIZE_ERROR()
               return: 1
           decoded :size_t archive.decompress(@restored[0] 512 @packed[0] count)
           if: archive.isError(decoded) != 0 || decoded != 512

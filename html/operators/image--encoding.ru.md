@@ -1387,7 +1387,7 @@
           uint:
               width := 0
               height := 0
-              error := image.lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
+              error := image.lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative.LCT_GREY() 8)
           if: error != 0
               Standard\free(png)
               return: 1
@@ -1507,7 +1507,7 @@
           format\width := 3
           format\height := 1
           format\channels := 4
-          format\colorspace := QoiNative\QOI_SRGB()
+          format\colorspace := QoiNative.QOI_SRGB()
           size :int 0
           encoded :@ image.qoi\qoi_encode(@pixels[0] @format @size)
           Standard\assert(encoded != 0 && size > 0)

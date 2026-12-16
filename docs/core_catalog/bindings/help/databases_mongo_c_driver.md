@@ -41,17 +41,17 @@ Version 2.5.9 has major number 2. Patch releases in this series pass the same ch
 
 [`mongoc_client_encryption_get_key_by_alt_name`](#worked-capi_ac4f5d7492f5078f) · [`mongoc_client_get_crypt_shared_version`](#worked-capi_8d6a1c5e53fa01c8) · [`mongoc_client_get_uri`](#worked-capi_a0315974fcd064d7) · [`mongoc_client_pool_max_size`](#worked-capi_973c7be0a802fbd5)
 
-[`mongoc_client_session_get_dirty`](#worked-capi_27f3286ddb63bf91) · [`mongoc_collection_find_with_opts`](#worked-capi_bdd1c714b8d57024) · [`mongoc_collection_insert_one`](#worked-capi_53b6480514cd2f3c) · [`mongoc_database_drop`](#worked-capi_f0dd057c68bc239f)
+[`mongoc_client_session_get_dirty`](#worked-capi_27f3286ddb63bf91) · [`mongoc_collection_find_with_opts`](#worked-capi_bdd1c714b8d57024) · [`mongoc_collection_insert_one`](#worked-capi_53b6480514cd2f3c) · [`mongoc_cursor_error`](#worked-capi_509a5949dbd3451c)
 
-[`mongoc_database_has_collection`](#worked-capi_1e8a8612928f6ae1) · [`mongoc_error_has_label`](#worked-capi_48591b72c79465ab) · [`mongoc_find_and_modify_opts_get_bypass_document_validation`](#worked-capi_41f4748c2c9bcd1e) · [`mongoc_get_version`](#worked-capi_3413b52c6eb58a36)
+[`mongoc_cursor_next`](#worked-capi_a57a185d111ebbbc) · [`mongoc_database_drop`](#worked-capi_f0dd057c68bc239f) · [`mongoc_database_has_collection`](#worked-capi_1e8a8612928f6ae1) · [`mongoc_error_has_label`](#worked-capi_48591b72c79465ab)
 
-[`mongoc_gridfs_file_save`](#worked-capi_bd2c6530f2e16e42) · [`mongoc_oidc_callback_params_get_version`](#worked-capi_7f4e2ae11c2700bf) · [`mongoc_read_concern_is_default`](#worked-capi_f105d281b8fd6478) · [`mongoc_read_prefs_is_valid`](#worked-capi_3c162ebeb3f361db)
+[`mongoc_find_and_modify_opts_get_bypass_document_validation`](#worked-capi_41f4748c2c9bcd1e) · [`mongoc_get_version`](#worked-capi_3413b52c6eb58a36) · [`mongoc_gridfs_file_save`](#worked-capi_bd2c6530f2e16e42) · [`mongoc_oidc_callback_params_get_version`](#worked-capi_7f4e2ae11c2700bf)
 
-[`mongoc_server_api_get_version`](#worked-capi_48788b4fbe8ce1e4) · [`mongoc_session_opts_get_snapshot`](#worked-capi_9f3326b44fc5f719) · [`mongoc_socket_check_closed`](#worked-capi_f1318cc6d8a1348d) · [`mongoc_stream_check_closed`](#worked-capi_45b83623a749cb91)
+[`mongoc_read_concern_is_default`](#worked-capi_f105d281b8fd6478) · [`mongoc_read_prefs_is_valid`](#worked-capi_3c162ebeb3f361db) · [`mongoc_server_api_get_version`](#worked-capi_48788b4fbe8ce1e4) · [`mongoc_session_opts_get_snapshot`](#worked-capi_9f3326b44fc5f719)
 
-[`mongoc_structured_log_opts_get_max_document_length`](#worked-capi_73d620024c460422) · [`mongoc_topology_description_has_writable_server`](#worked-capi_f64970a89ff9f956) · [`mongoc_uri_get_option_as_bool`](#worked-capi_ba3364b07a9d07c4) · [`mongoc_write_concern_is_valid`](#worked-capi_f7ded853716b9051)
+[`mongoc_socket_check_closed`](#worked-capi_f1318cc6d8a1348d) · [`mongoc_stream_check_closed`](#worked-capi_45b83623a749cb91) · [`mongoc_structured_log_opts_get_max_document_length`](#worked-capi_73d620024c460422) · [`mongoc_topology_description_has_writable_server`](#worked-capi_f64970a89ff9f956)
 
-[`utf8proc_charwidth_ambiguous`](#worked-capi_5ba8a95f36fa0c7f)
+[`mongoc_uri_get_option_as_bool`](#worked-capi_ba3364b07a9d07c4) · [`mongoc_write_concern_is_valid`](#worked-capi_f7ded853716b9051) · [`utf8proc_charwidth_ambiguous`](#worked-capi_5ba8a95f36fa0c7f)
 
 ## Reading the reference
 
@@ -28451,14 +28451,19 @@ db.document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection inp
 <a id="worked-capi_bdd1c714b8d57024"></a>
 **LMX example · `mongoc_collection_find_with_opts`**
 
-Save the address returned by `mongoc_collection_find_with_opts` and check it before accessing the data.
+The fragment opens a client, takes the moons collection, and finds with an empty filter. options and read_preferences are 0: no extra settings.
 
 ```lm2
-address :@db.document\mongo_c_driver\mongoc_cursor_t db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
-hasAddress :int (address != 0)
+db.document\mongo_c_driver\mongoc_init()
+client := db.document\mongo_c_driver\mongoc_client_new("mongodb://127.0.0.1")
+dbName :[]char "sky\0"
+collName :[]char "moons\0"
+collection := db.document\mongo_c_driver\mongoc_client_get_collection(client @dbName[0] @collName[0])
+filter := document.bson\mongo_c_driver\bson_new()
+db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter 0 0)
 ```
 
-Zero means there is no address. For a nonzero result the library determines how long it is valid.
+The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully.
 
 <details>
 <summary>Details from the library documentation</summary>
@@ -29557,6 +29562,18 @@ Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its ad
 db.document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
 ```
 
+<a id="worked-capi_509a5949dbd3451c"></a>
+**LMX example · `mongoc_cursor_error`**
+
+error is a writable bson_error_t. cursor has already returned false from cursor_next.
+
+```lm2
+error :document.bson\mongo_c_driver\bson_error_t
+db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
+```
+
+No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed.
+
 **C implementation:** [mongoc-cursor.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1013)
 
 Source: [mongoc-cursor.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.h&lang=en#line-50) · [LMX adapter: db.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-6025) · [example-client.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fexamples%2Fexample-client.c&lang=en#line-63) · [mongoc-cursor-private.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor-private.h&lang=en#line-116) · [LMX adapter: db.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-6025) · [error.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.h&lang=en#line-29) · [LMX adapter: db.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-6025)
@@ -29902,6 +29919,18 @@ Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its ad
 ```lm2
 db.document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
 ```
+
+<a id="worked-capi_a57a185d111ebbbc"></a>
+**LMX example · `mongoc_cursor_next`**
+
+documentOut receives the borrowed bson_t. cursor was created by the preceding find.
+
+```lm2
+documentOut :@document.bson\mongo_c_driver\bson_t
+db.document\mongo_c_driver\mongoc_cursor_next(cursor @documentOut)
+```
+
+True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy.
 
 **C implementation:** [mongoc-cursor.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1080)
 

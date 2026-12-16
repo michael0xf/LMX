@@ -157,6 +157,10 @@ LowerRunCheck:
                             Platform\text\line("at the word:")
                             Platform\text\line(spelled)
                             Memory\address\free(spelled)
+                    Platform\text\line("the lowered text of the methods:")
+                    Platform\text\line(methods\bytes)
+                    Platform\text\line("the lowered text of the declarations:")
+                    Platform\text\line(declarations\bytes)
                     return: 0
                 at := at + 1U
             rule :@char 0

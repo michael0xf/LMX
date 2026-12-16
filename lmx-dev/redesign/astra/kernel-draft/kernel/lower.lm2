@@ -654,10 +654,11 @@ Lower:
             job\stack[job\top] := item
             job\top := job\top + 1U
             return: 0
-        # whether the node is the address of a place of the frame: `@word`, or `@word[...]` whose base is no pointer and no Array. That is what `return:` promises to keep valid after the return
-        # (LMX_semantics 1871) and the record of the call, which lives through the call only, cannot. An element that lies behind a POINTER, or in the storage of a language Array, is beyond
-        # the frame and stays valid; it is told by the TYPE of the base and not by the square, so that a place of the frame written with a square (a future [n]T local) is not let through.
-        # An element whose base TYPE is not known is refused with the places of the frame. 1, or 0
+        # whether the node is the address of a place of the frame: `@word`, or `@word[...]` whose base is no pointer. That is what `return:` promises to keep valid after the return
+        # (LMX_semantics 1871) and the record of the call, which lives through the call only, cannot. An element that lies behind a POINTER is beyond the frame and stays valid; it is told by
+        # the TYPE of the base and not by the square, so that a place of the frame written with a square (a future [n]T local) is not let through. The base is a pointer when the record of its
+        # declaration writes a pointer TYPE (a formal `values :@int`) or when the head of its declaration row has pointers over it (a one-cell local `slots :@@ (cast: ...)`, which has no record);
+        # an element whose base is neither is refused with the places of the frame. 1, or 0
         returned_address:
             grouping :@ExpressionWalk job\grouping
             binding :@BindingWalk grouping\binding
@@ -675,12 +676,17 @@ Lower:
             if: result = 0 || result\kind != Binding\denotes\variable
                 return: 0
             if: field = Printer\field\square
+                pointer_base :int 0
                 if: result\target != 0
                     base :@KernelLmx Lower\arena_slot_to_lmx\recorded(arena result\target)
                     if: base != 0
                         base_fields :@KernelTypeFields (cast: (@KernelTypeFields) base\storage)
-                        if: base_fields\family = Types\arena_to_ref_lmx\pointer(arena) || base_fields\family = Types\arena_to_ref_lmx\characters(arena)
-                            return: 0
+                        pointer_base := (cast: (int) (base_fields\family = Types\arena_to_ref_lmx\pointer(arena)))
+                    if: pointer_base = 0
+                        declared :@BindingResult Binding\walk_slot_to_ref_result\result(binding result\target)
+                        pointer_base := (cast: (int) (declared != 0 && declared\head_levels != 0U))
+                if: pointer_base != 0
+                    return: 0
             return: 1
     ---
     # a text of bytes onto the stack, backwards, so that it is written in its order

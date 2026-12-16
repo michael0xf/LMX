@@ -564,6 +564,27 @@ LowerRef:
             out@ := row\target
             return: 0
     ---
+    # the relation of two TYPE facts of the lowerer, which is Typing's known_relation except where a fact is a place of a named signature: Typing cannot know the alias (it answers
+    # unknown for every signature, never merging by template alone), the fact carries it. Two signatures are the same TYPE where their aliases and their levels of pointers are;
+    # a signature and any other TYPE are different. 0 the same, 1 different, 2 unknown
+    arena_made_other_alias_alias_to_int:
+        arena :@KernelArena
+        @ExpressionNode: made other
+        @@: made_alias other_alias
+        return: int
+        relation:
+            if: made = 0 || other = 0
+                return: 2
+            made_signature :int (cast: (int) (made\kind = Binding\kinds\signature))
+            other_signature :int (cast: (int) (other\kind = Binding\kinds\signature))
+            if: made_signature != 0 && other_signature != 0
+                if: made\owner = 0 || other\owner = 0 || made_alias = 0 || other_alias = 0
+                    return: 2
+                return: (cast: (int) (made_alias != other_alias || made\levels != other\levels))
+            if: made_signature != 0 || other_signature != 0
+                return: 1
+            return: Typing\arena_made_other_to_int\known_relation(arena made other)
+    ---
     # Compare persistent TYPE facts of two owners. The two ExpressionNodes
     # are caller-owned scratch only; no walk node is retained in the plan.
     # 0 equal, 1 different, 3 unknown or inconsistent facts.
@@ -598,7 +619,7 @@ LowerRef:
                 next\owner := second\shape_facts[at]\owner
                 next\levels := second\shape_facts[at]\levels
                 next\kind := second\shape_facts[at]\kind
-                relation :int Typing\arena_made_other_to_int\known_relation(arena nodes next)
+                relation :int LowerRef\arena_made_other_alias_alias_to_int\relation(arena nodes next first\shape_facts[at]\alias second\shape_facts[at]\alias)
                 if: relation = 2
                     return: 3
                 if: relation != 0
@@ -797,6 +818,12 @@ LowerRef:
                         node\levels := formal\levels
                         node\kind := formal\kind
                         return: 0
+                    # a place of a named signature holds a reference: the template of its alias is its owner, with the levels of pointers over it (its alias is kept in the fact, where the relation reads it)
+                    if: formal\kind = Binding\kinds\signature && formal\owner != 0
+                        node\owner := formal\owner
+                        node\levels := formal\levels
+                        node\kind := formal\kind
+                        return: 0
                     return: 3
                 return: 0
             written :@KernelLmx formal\type
@@ -974,6 +1001,9 @@ LowerRef:
                         facts[at]\levels := node\levels
                         facts[at]\kind := formal\kind
                         facts[at]\head := formal\head
+                        facts[at]\alias := 0
+                        if: formal\kind = Binding\kinds\signature
+                            facts[at]\alias := formal\alias
                 at := at + 1U
             if: outcome = 0 && result_state = 1
                 if: (result_node\type = 0 && result_node\owner = 0) || (result_node\type != 0 && result_node\owner != 0)
@@ -983,6 +1013,7 @@ LowerRef:
                     facts[count]\owner := result_node\owner
                     facts[count]\levels := result_node\levels
                     facts[count]\kind := result_node\kind
+                    facts[count]\alias := 0
             Memory\address\free(node)
             if: outcome != 0
                 Memory\address\free(facts)
@@ -1147,7 +1178,7 @@ LowerRef:
                 other\owner := fact\owner
                 other\levels := fact\levels
                 other\kind := fact\kind
-                if: Typing\arena_made_other_to_int\known_relation(arena nodes other) != 0
+                if: LowerRef\arena_made_other_alias_alias_to_int\relation(arena nodes other fact\alias fact\alias) != 0
                     return: 3
                 size_t: chosen_owner := index, chosen_index := i, p := 0U
                 matched :int 0
@@ -1174,7 +1205,7 @@ LowerRef:
                             other\owner := candidate\owner
                             other\levels := candidate\levels
                             other\kind := candidate\kind
-                            relation :int Typing\arena_made_other_to_int\known_relation(arena nodes other)
+                            relation :int LowerRef\arena_made_other_alias_alias_to_int\relation(arena nodes other fact\alias candidate\alias)
                             if: relation = 0
                                 chosen_owner := candidate\cell_owner
                                 chosen_index := candidate\cell_index

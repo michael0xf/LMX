@@ -831,6 +831,8 @@ layout:
         # categories when comparing proven TYPE identity.
         kind :int
         levels :size_t
+        # the alias slot of a place of a named signature (its identity: the template alone never merges two signatures), 0 for any other fact
+        alias :@@
         # For a captured formal, the first captured equal TYPE's owner and
         # formal index. The result fact has no cell-type representative.
         cell_owner :size_t, cell_index :size_t

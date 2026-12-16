@@ -20,6 +20,10 @@ a suffix of what stands before it.
 
 ## 2. What exists
 
+- **The rule of the documents** (LMX_semantics.en.md 2091 and 1781, LMX_grammar.en.md 1097): «Dereferencing uses postfix `@`: `ptr@`. Prefix `@` takes the address of a variable's place, or the address of a
+  directly named Structure itself. **Address taking binds more strongly than dereferencing, which binds more strongly than the `\` transition.** Thus `@ptr@` returns the original pointer value, and
+  `@int_value@` the original integer value.» And: «`@p` addresses the variable place; `p@` dereferences. `@p@` restores the value of `p`. To dereference the whole selected path, use `(S\p)@`; to
+  address its place, use `@(S\p)`.» So `@x@` is `(@x)@` and it is valid for a non-pointer.
 - The sign table (`Expression binding_to_ref_walk`, expression.lm2 line 95) has one row for `@`: `Operand\uses\prefix`, priority 0, threshold 140, kind `address`. The rows of `++ --` are the model of a sign with
   two uses: `Operand\uses\prefix | Operand\uses\suffix 150 0 140 Expression\kinds\increment`. The comment above the row of `\` already says «the step of a path, and the dereference of what follows it, bind as
   the suffixes do, and tighter than every prefix».
@@ -36,15 +40,20 @@ a suffix of what stands before it.
 **The rule.** A dereference is a postfix `@`. Where it is written after a group it is the atom `@`; where it is written after a word it is the last character of the word's atom. Either way it is the suffix
 `@` of what stands before it, binds as a suffix (150), and its type is the target of the TYPE of its argument.
 
-1. **Groups (E7 and E17): one row of the sign table.** `@` gets the suffix use besides the prefix one: `Operand\uses\prefix | Operand\uses\suffix`, priority 150, threshold 140, kind `address` kept
-   (the consumers tell the two uses by the form of the node: prefix is the address, suffix is the dereference). The rule of `usage` then does what is needed with no new code: `(g)@ != 5` has a value on the
-   left and an infix sign on the right, so `@` is a suffix; `@(g)` after an operator has no value on the left, so it is a prefix. The only reading that changes is a bare `@` that stands between two
-   values, `a @ (b)` or `a @(b)`, which now reads as `(a@)` and `(b)`; there is none in the sources (checked above).
-2. **Words (B1): the word the lookup sees is the stem.** In `walk_slot_word_to_int resolve`, where the `[` of an index is taken off, a trailing `@` is taken off too (one, the sources have no more), and the
-   stem is looked up; the result is bound at the slot of the atom as for any word. The node stays ONE operand node, and what makes it a dereference is the spelling of its own slot, which Typing and the
-   lowerer read.
-3. **Typing: the dereference is `target`.** `Typing suffix` keeps copying the TYPE for `++ --` and takes the target for kind `address` (the pointee of a pointer); the operand of Typing takes the target
-   once more where the spelling of the slot ends with `@` (the word case). A target that does not exist (the argument is no pointer) is the refusal the step already gives.
+1. **Groups (E7 and E17): one row of the sign table, with two strengths.** `@` gets the suffix use besides the prefix one, and the row says the order of the documents with its two numbers, which are
+   different fields: the **threshold** (the strength of a prefix sign that waits for its argument) **160** and the **priority** (the strength of the suffix use) **155**, above the `\` step (150, as the
+   suffixes `++ --`). The grouper reduces a pending prefix when a sign of lower strength arrives, so: `@x@` first reduces the prefix (160 against the suffix's 154) and groups as `(@x)@`; a bare `@`
+   before an operand and a step, `@ x\f`, groups as `(@x)\f`; a suffix after a step, `S\p@`, groups as `S\(p@)` (the suffix wraps the last operand, the step still waits); `p@\f` as `(p@)\f`; `-p@` as
+   `-(p@)`. The rule of `usage` then does what is needed with no new code: `(g)@ != 5` has a value on the left and an infix sign on the right, so `@` is a suffix; `@(g)` after an operator has no value on the
+   left, so it is a prefix. The readings that change: a bare `@` between two values, `a @ (b)`, now reads as `(a@)` and `(b)`; and the old threshold 140 (below the step's 150) grouped a bare prefix `@`
+   before an operand and a step as `@(x\f)`, against the documents. There is no occurrence of either in the sources (checked: no bare `@` before a non-group operand, no `@(` right after a value).
+2. **Words (B1): the word the lookup sees is the stem, the leading marks first, the trailing ones after.** `walk_word_container_first lookup` (binding.lm2 2118) already takes the leading `@` marks off
+   («the @ it starts with are pointers taken of what it goes on with»); it takes a trailing `@` off the tail too (one, the sources have no more), and the stem is looked up; the result is bound at the slot of
+   the atom as for any word. The node stays ONE operand node, and what makes it an address and/or a dereference is the spelling of its own slot, which Typing and the lowerer read: the leading marks are
+   applied first and the trailing ones after, as the documents say, so `@int_value@` is the integer and `@ptr@` the pointer.
+3. **Typing: the dereference is `target`, applied after the address.** `Typing suffix` keeps copying the TYPE for `++ --` and takes the target for kind `address` (one level of pointer less); `Typing word`
+   (typing.lm2 `word`) applies `pointered` for the leading marks, as it does, and then `target` once for a trailing `@`: `@int_value@` is `int`, `@ptr@` the TYPE of `ptr`, `p@` the pointee of `p`. A target
+   that does not exist (`p@` of an `int` that was not taken the address of) is the refusal the step already gives.
 4. **The lowerer.** A suffix node is already written `(argument)@`. A word with a glued `@` is written as it stands where it is a local or a field; where it is a place of the DATA the access to the place
    is written by `place` and the `@` after it (the same append the plain operand will need in S8's index writer: one line each).
 
@@ -62,14 +71,17 @@ Each of these methods will then reach the next layer, which is unknown (the rule
 
 ## 5. Risks and the tests
 
-- A bare `@` between two values changes its reading (§3.1): none in the sources, and the reference of `tests/expression.lm2` pins every grouping: its cases for `@` get the suffix twin.
-- The threshold of the prefix `@` (140) against the suffix (150): `@p@` groups as `@(p@)`, the document says `(@p)@`; both are the same value for every pointer (the address of the pointee is the pointer, the
-  dereference of the address of a pointer is the pointer), and nothing in the sources writes `@p@` in this order; the test pins the reading that the table gives.
-- Cases: in `tests/expression.lm2` the groupings `(g)@ != 5`, `(g)@ := v`, `f((T) (g)@)`, `@(g)` and `a := @(g)`; in Typing the TYPE of `(p)@` and of `p@` for `p :@int`; in `lower-run-reference.txt`
-  `deref_word_local` (a local `p :@int` and `p@`), `deref_group_place` (`(lm_s place)@`), `deref_assigned` (`p@ := 9` through the address of a local, as `indexed_input_written_through`), with values.
+- **The two strengths.** The first version of this note had one shared row and the reading `@p@` = `@(p@)`, justified by «the same value for every pointer». That was wrong: the documents order the three
+  operations (address, dereference, step) and say `@int_value@` is the original integer; `@(x@)` would refuse it for a non-pointer. The row above (160 and 155 against the step's 150) gives the order of the
+  documents with the fields the table already has.
+- A bare `@` between two values changes its reading (§3.1): none in the sources. The reference of `tests/expression.lm2` pins every grouping: its cases for `@` get the suffix twin.
+- Cases. `tests/expression.lm2` (groupings): `(g)@ != 5`, `(g)@ := v`, `f((T) (g)@)`, `@(g)`, `a := @(g)`, `@(g)@`, `S\p@`, `(S\p)@`, `p@\f`, `-p@`. Typing: `@int_value@` is `int`, `@ptr@` is the TYPE of
+  `ptr`, `p@` is the pointee, `(S\p)@` the pointee of the whole path. `lower-run-reference.txt`, with values: `deref_word_local` (a local `p :@int` and `p@`), `address_then_deref` (`@int_value@` is the
+  integer, `@ptr@` is the pointer), `deref_group_place` (`(lm_s place)@`), `deref_assigned` (`p@ := 9` through the address of a local, as `indexed_input_written_through`), `deref_then_step`
+  (`p@\f` of a pointer to a record of a layout).
 
 ## 6. Who
 
 The three parts are one change: a table row, one line in Binding, one case in Typing and one append in the lowerer, with their tests. Haiku's tree is open on `binding.lm2` and `expression.lm2` (f1 and the
-registry), so nothing is coded before his publication. Proposal: the same agent does all four and one gate checks them, because the word case (B1) and the group case (E7, E17) share the Typing rule and the
+registry), so nothing is coded before his publication (Haiku has not started B1; the lead has assigned all four parts to me as one slice, D3). Proposal: the same agent does all four and one gate checks them, because the word case (B1) and the group case (E7, E17) share the Typing rule and the
 test cases. I am free now and have read all four places; if Haiku has started on the Binding line, he takes parts 2 and 3, I take 1 and 4, and one commit is made of the two.

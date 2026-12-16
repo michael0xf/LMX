@@ -303,7 +303,7 @@ Q16.16 matrix a=diag(2,3), b=(4,5); output обнулён.
 ```lmx
 math.linear\mf16_mul(@out @a @b)
 Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
-Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
+Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
 ```
 
 Matrix multiplication даёт (8,15); это linear transform, а не Kalman measurement update.

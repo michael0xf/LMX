@@ -108,7 +108,10 @@ XPath selects nodes through structure and conditions; XPointer combines a refere
 root is the parsed XML element `<sky><moon name="Io"/></sky>`; child_name is the C string moon.
 
 ```lmx
-document.markup\ezxml\ezxml_child(root child_name)
+source :[]char "<sky><moon name=\"Io\"/></sky>\0"
+child_name :[]char "moon\0"
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+document.markup\ezxml\ezxml_child(root @child_name[0])
 ```
 
 The lookup returns the first matching child or null. It is one tree step, not evaluation of an XPath expression.
@@ -126,7 +129,12 @@ A child lookup selects an immediate child, not an arbitrary similar-looking text
 moon is the non-null child from the previous step; attribute_name is the C string name.
 
 ```lmx
-document.markup\ezxml\ezxml_attr(moon attribute_name)
+source :[]char "<sky><moon name=\"Io\"/></sky>\0"
+child_name :[]char "moon\0"
+attribute_name :[]char "name\0"
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+moon :document.markup\ezxml\ezxml_t document.markup\ezxml_child(root @child_name[0])
+document.markup\ezxml\ezxml_attr(moon @attribute_name[0])
 ```
 
 The returned string contains Io. It is a borrowed view into the tree; do not retain it after destroying the corresponding XML document.
@@ -148,6 +156,8 @@ XML Schema and RELAX NG describe permitted document structure. Schematron adds a
 root is the handle returned by the parser; error checking happens before tree contents are used.
 
 ```lmx
+source :[]char "<sky><moon name=\"Io\"/></sky>\0"
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
 document.markup\ezxml\ezxml_error(root)
 ```
 

@@ -482,7 +482,8 @@ Check a negative result separately as an error; a zero timeout does not stop the
 payload contains the four bytes PING. Flags 0 select an ordinary packet without the reliable flag.
 
 ```lmx
-net.enet\enet_packet_create(payload 4 0)
+payload :[]uchar [80 73 78 71]
+net.enet\enet_packet_create(@payload[0] 4 0)
 ```
 
 A checked non-null result is a packet. The library defines this message boundary; an arbitrary TCP stream does not inherit it.

@@ -317,6 +317,7 @@ Executable file хранит код вместе с информацией дл�
 compiler больше не нужен для генерации. Ранее полученный executable code учитывается как отдельный ресурс.
 
 ```lmx
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
 code.jit\sljit\sljit_free_compiler(compiler)
 ```
 

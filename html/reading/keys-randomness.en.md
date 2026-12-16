@@ -143,7 +143,12 @@ HKDF derives keys from sufficiently strong key material; context labels separate
 key is the same writable 32-byte buffer; this copy is no longer needed.
 
 ```lmx
-crypto.libsodium\memzero(key 32)
+key :[32]uchar
+i :uint 0
+while: i < 32
+    key[i] := i
+    i += 1
+crypto.libsodium\memzero(@key[0] 32)
 ```
 
 The specified region is cleared. Temporary copies and logs do not disappear because of this call; avoid unnecessary copies of secret material.

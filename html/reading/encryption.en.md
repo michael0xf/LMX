@@ -142,10 +142,25 @@ AEAD, Authenticated Encryption with Associated Data, combines confidentiality wi
 
 ### Encrypt a message and bind its header
 
-key and nonce are prepared 32- and 24-byte native buffers; nonce is fresh for this key. tag holds 16 bytes and ciphertext holds message_size bytes. header is public associated data, whose authenticity is checked too.
+The buffers come first. key holds 32 bytes and nonce holds 24 bytes, fresh for this key. header is 4 public bytes and message is 14 bytes of plaintext. ciphertext and tag are the result storage, 14 and 16 bytes. The call receives their addresses; 4 and 14 are their lengths.
 
 ```lmx
-crypto.monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)
+key :[32]uint8_t
+nonce :[24]uint8_t
+tag :[16]uint8_t
+[]uint8_t:
+    header := [1 0 2 0]
+    message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+[14]uint8_t: ciphertext
+i :size_t 0
+while: i < 32
+    key[i] := i
+    i += 1
+i := 0
+while: i < 24
+    nonce[i] := 80 + i
+    i += 1
+crypto.monocypher\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
 ```
 
 The call produces ciphertext and an authentication tag. The header is not encrypted, but altering it is detected when verifying the message.
@@ -160,10 +175,26 @@ These sizes apply specifically to the illustrated Monocypher AEAD API.
 
 ### Accept plaintext only after verification
 
-key, nonce, header, tag and ciphertext belong to one message; plaintext is writable storage of the required size. The surrounding operation returns int and propagates nonzero status on failure.
+Verification uses the same key, nonce and header that sealed the message, plus the tag and ciphertext just produced. plaintext is an empty buffer of the message length. status is the int result: 0 means the check passed.
 
 ```lmx
-status :int crypto.monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)
+key :[32]uint8_t
+nonce :[24]uint8_t
+tag :[16]uint8_t
+[]uint8_t:
+    header := [1 0 2 0]
+    message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+[14]uint8_t: ciphertext plaintext
+i :size_t 0
+while: i < 32
+    key[i] := i
+    i += 1
+i := 0
+while: i < 24
+    nonce[i] := 80 + i
+    i += 1
+crypto.monocypher\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+status :int crypto.monocypher\crypto_aead_unlock(@plaintext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14)
 if: status != 0
     return: status
 ```
@@ -184,10 +215,15 @@ AES and ChaCha20 name different encryption primitives; their safe use also depen
 
 ### Wipe an unneeded secret copy
 
-key is a caller-owned writable 32-byte buffer; all cryptographic operations using this copy have finished.
+One concrete copy is cleared. key is the same 32-byte array that the call just used. The 32 passed to wipe is that array's length, not an unspecified key.
 
 ```lmx
-crypto.monocypher\crypto_wipe(key 32)
+key :[32]uint8_t
+i :size_t 0
+while: i < 32
+    key[i] := i
+    i += 1
+crypto.monocypher\crypto_wipe(@key[0] 32)
 ```
 
 Wipe clears the specified buffer. Other key copies, if any, need their own lifetime management; clearing one region does not find them automatically.

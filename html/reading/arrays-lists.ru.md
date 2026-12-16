@@ -549,7 +549,9 @@ Queue — последовательность с добавлением в од
 text — шесть bytes banana; suffixes — writable array из шести saidx_t. Завершающий NUL не входит в n.
 
 ```lmx
-text.search\libdivsufsort\divsufsort(text suffixes 6)
+sourceText :[]char "banana"
+suffixes :[6]int32_t
+text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6)
 ```
 
 При успехе suffixes содержит 5, 3, 1, 0, 4, 2: позиции суффиксов в лексикографическом порядке. Сначала проверяется код возврата.
@@ -567,7 +569,10 @@ text.search\libdivsufsort\divsufsort(text suffixes 6)
 text и suffixes — тот же текст и уже заполненный suffix array. Последний аргумент выключает подробный вывод.
 
 ```lmx
-text.search\libdivsufsort\sufcheck(text suffixes 6 0)
+sourceText :[]char "banana"
+suffixes :[6]int32_t
+text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6)
+text.search\libdivsufsort\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6 0)
 ```
 
 Проверяется соответствие index тексту и порядок суффиксов. После изменения text прежний index нельзя автоматически считать актуальным.
@@ -589,7 +594,12 @@ Suffix array — array начальных позиций всех суффикс
 pattern содержит три bytes ana; left — pointer на writable saidx_t для начала найденного интервала. Остальные buffers — из предыдущего примера.
 
 ```lmx
-text.search\libdivsufsort\sa_search(text 6 pattern 3 suffixes 6 left)
+sourceText :[]char "banana"
+pattern :[]char "ana"
+suffixes :[6]int32_t
+left :int32_t -1
+text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6)
+text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) 6 (cast: (const: @(text.search\libdivsufsort\sauchar_t)) @pattern[0]) 3 @suffixes[0] 6 @left)
 ```
 
 Два подходящих суффикса стоят рядом в index: ana и anana. Их исходные позиции — 3 и 1; порядок index не равен порядку в тексте.

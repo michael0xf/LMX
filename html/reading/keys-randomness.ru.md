@@ -139,7 +139,12 @@ HKDF получает keys из уже достаточно сильного key
 key — тот же writable buffer на 32 bytes; эта copy больше не нужна.
 
 ```lmx
-crypto.libsodium\memzero(key 32)
+key :[32]uchar
+i :uint 0
+while: i < 32
+    key[i] := i
+    i += 1
+crypto.libsodium\memzero(@key[0] 32)
 ```
 
 Очищается выбранная область. Временные copies и logs не исчезают от этого вызова; удобнее не создавать лишних copies secret material.

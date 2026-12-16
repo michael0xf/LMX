@@ -508,7 +508,10 @@ Point — единица страницы, равная 1/72 inch. Размер 
 pdf и page — созданные PDFGen document и page; label — C string Moon; colour — выбранный PDFGen colour.
 
 ```lmx
-document.pdf\pdfgen\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)
+pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200 100 0)
+page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdf)
+label :[]char "Moon\0"
+document.pdf\pdfgen\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 PdfgenNative.PDF_BLACK())
 ```
 
 Текст размера 12 размещается в coordinates (50,20). Это элементы страницы в points, а не позиции characters в потоке текста.

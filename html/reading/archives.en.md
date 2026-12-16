@@ -210,7 +210,10 @@ Tar places file headers and contents sequentially, traditionally in 512-byte blo
 tar is an open microtar write handle; name is the C string moon.txt. The payload will contain the five bytes hello.
 
 ```lmx
-archive.microtar\mtar_write_file_header(tar name 5)
+tar :archive.microtar\mtar_t
+name :[]char "moon.txt\0"
+archive.microtar\mtar_open(@tar "notes.tar" "w")
+archive.microtar\mtar_write_file_header(@tar @name[0] 5)
 ```
 
 The header records the name and payload length. The number 5 describes file contents, not the complete archive size.
@@ -228,7 +231,11 @@ The content length excludes the archive header.
 The preceding header was written successfully; payload points to the five bytes hello.
 
 ```lmx
-archive.microtar\mtar_write_data(tar payload 5)
+tar :archive.microtar\mtar_t
+payload :[]char "hello"
+archive.microtar\mtar_open(@tar "notes.tar" "w")
+archive.microtar\mtar_write_file_header(@tar "moon.txt" 5)
+archive.microtar\mtar_write_data(@tar @payload[0] 5)
 ```
 
 On success the declared contents have been written. Tar pads the entry to a block boundary; padding is not part of the extracted hello.
@@ -250,7 +257,12 @@ A member name becomes a filesystem path during extraction. An extractor therefor
 All tar members have been written successfully; no further files will be added.
 
 ```lmx
-archive.microtar\mtar_finalize(tar)
+tar :archive.microtar\mtar_t
+payload :[]char "hello"
+archive.microtar\mtar_open(@tar "notes.tar" "w")
+archive.microtar\mtar_write_file_header(@tar "moon.txt" 5)
+archive.microtar\mtar_write_data(@tar @payload[0] 5)
+archive.microtar\mtar_finalize(@tar)
 ```
 
 Finalize appends end blocks. Check the result, then close the handle separately; marking the archive end and releasing the resource are different steps.

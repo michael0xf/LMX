@@ -87,7 +87,7 @@ table contains vectors (3,0),(0,3); ids=[0,1], dimension=2.
 
 ```lmx
 out :[2]float
-Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
+Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())
 Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
 Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
 Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
@@ -121,12 +121,12 @@ Token vectors (3, 0) and (0, 3) have mean (1.5, 1.5). Normalization, scaling to 
 database and query are declared; sqlite-vec is initialized for this database.
 
 ```lmx
-Standard\assert(db.sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
-Standard\assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
-Standard\assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
-Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
-Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_DONE())
-Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK() && db.sql\close(database) = SqliteNative\SQLITE_OK())
+Standard\assert(db.sql\open(":memory:", @database) = SqliteNative.SQLITE_OK())
+Standard\assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative.SQLITE_OK())
+Standard\assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative.SQLITE_OK())
+Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
+Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_DONE())
+Standard\assert(db.sql\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\close(database) = SqliteNative.SQLITE_OK())
 ```
 
 The L2 distance between (1,2) and (4,6) is five.

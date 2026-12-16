@@ -206,7 +206,10 @@ Tar последовательно располагает headers и содер�
 tar — открытый для записи microtar handle; name — C string moon.txt. Payload будет состоять из пяти bytes hello.
 
 ```lmx
-archive.microtar\mtar_write_file_header(tar name 5)
+tar :archive.microtar\mtar_t
+name :[]char "moon.txt\0"
+archive.microtar\mtar_open(@tar "notes.tar" "w")
+archive.microtar\mtar_write_file_header(@tar @name[0] 5)
 ```
 
 Header сохраняет имя и длину payload. Значение 5 относится к содержимому файла, а не ко всему размеру archive.
@@ -224,7 +227,11 @@ Header сохраняет имя и длину payload. Значение 5 от�
 Предыдущий header записан успешно; payload указывает на пять bytes hello.
 
 ```lmx
-archive.microtar\mtar_write_data(tar payload 5)
+tar :archive.microtar\mtar_t
+payload :[]char "hello"
+archive.microtar\mtar_open(@tar "notes.tar" "w")
+archive.microtar\mtar_write_file_header(@tar "moon.txt" 5)
+archive.microtar\mtar_write_data(@tar @payload[0] 5)
 ```
 
 После успеха записано ровно заявленное содержимое. Tar дополняет запись до границы block; padding не является частью извлекаемого hello.
@@ -246,7 +253,12 @@ Member name, имя записи внутри archive, становится path
 Все tar members уже записаны успешно; новых файлов не будет.
 
 ```lmx
-archive.microtar\mtar_finalize(tar)
+tar :archive.microtar\mtar_t
+payload :[]char "hello"
+archive.microtar\mtar_open(@tar "notes.tar" "w")
+archive.microtar\mtar_write_file_header(@tar "moon.txt" 5)
+archive.microtar\mtar_write_data(@tar @payload[0] 5)
+archive.microtar\mtar_finalize(@tar)
 ```
 
 Finalize добавляет завершающие blocks. Затем проверяют результат и отдельно закрывают handle; формирование конца archive и освобождение ресурса — разные шаги.

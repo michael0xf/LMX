@@ -150,8 +150,8 @@ x is allocated with lbfgs_malloc(2), starts at (0,0), and the callback supplies 
 ```lmx
 parameters :math.optimize\liblbfgs\lbfgs_parameter_t
 math.optimize\lbfgs_parameter_init(@parameters)
-status :int math.optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
-Standard\assert(status = LbfgsNative\success())
+status :int math.optimize\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)
+Standard\assert(status = LbfgsNative.success())
 Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
 Standard\assert(value < 1e-12)
 math.optimize\lbfgs_free(x)
@@ -188,8 +188,8 @@ calibrationResidual supplies the full program’s four observations.
 parameters :[2]double [0, 0]
 result :math.fit\cmpfit\mp_result
 Standard\memset(@result 0 sizeof(result))
-status :int math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
-Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
+status :int math.fit\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+Standard\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())
 Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
 Standard\assert(result\bestnorm < 1e-18)
 ```
@@ -219,7 +219,7 @@ The squareRootResidual callback computes x² − 2.
     x := [1]
     residual
 work :[8]double
-status :int math.fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+status :int math.fit\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
 Standard\assert(status = 1)
 Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
 Standard\assert(math.fabs(residual[0]) < 1e-12)

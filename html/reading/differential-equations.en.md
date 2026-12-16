@@ -90,7 +90,7 @@ In an implicit step, the unknown new state participates in the derivative, which
 context and options are zeroed; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0.
 
 ```lmx
-context\function := LsodaNative\decayDerivative()
+context\function := LsodaNative.decayDerivative()
 context\neq := 1
 context\state := 1
 options\itask := 1
@@ -156,7 +156,7 @@ This asks a different question: the integral of exp(−t) on [0,+∞), not its v
 ```lmx
 error :double
 int: evaluations status
-integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
 Standard\assert(status = 0 && evaluations > 0)
 Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```

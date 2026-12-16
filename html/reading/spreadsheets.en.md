@@ -95,6 +95,12 @@ A worksheet is one sheet in a workbook, a collection of sheets and related data.
 sheet is an open XLSXIO read handle; the application traverses a worksheet by rows.
 
 ```lmx
+writer :document.sheet\xlsxio\xlsxiowriter document.sheet\xlsxiowrite_open("values.xlsx" "Measures")
+document.sheet\xlsxiowrite_add_cell_int(writer 12)
+document.sheet\xlsxiowrite_next_row(writer)
+document.sheet\xlsxiowrite_close(writer)
+reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
 document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 ```
 
@@ -113,7 +119,15 @@ Skipping an empty cell changes the value stream, not the original sheet coordina
 The next cell contains 12; amount points to a writable int64_t.
 
 ```lmx
-document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet amount)
+writer :document.sheet\xlsxio\xlsxiowriter document.sheet\xlsxiowrite_open("values.xlsx" "Measures")
+document.sheet\xlsxiowrite_add_cell_int(writer 12)
+document.sheet\xlsxiowrite_next_row(writer)
+document.sheet\xlsxiowrite_close(writer)
+reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
+document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
+amount :int64_t 0
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet @amount)
 ```
 
 After checking success, amount holds 12. Whether it means a quantity, identifier or part of a date comes from the table’s schema, not the integer type.
@@ -135,7 +149,11 @@ Office Open XML stores a workbook as a package of related XML parts. A cell may 
 text_out points to the writable XLSXIOCHAR pointer variable text. This is the successful-read path: the application uses the returned text between read and free.
 
 ```lmx
-document.sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheet text_out)
+reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
+document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
+text :@char 0
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheet @text)
 document.sheet\xlsxio\xlsxioread_free(text)
 ```
 

@@ -105,7 +105,11 @@ Shape specifies dimension sizes and order. Six numbers can form a 2 × 3 or 3 ×
 file_id is an open netCDF dataset; name is the C string temperature; variable_out points to a writable int.
 
 ```lmx
-document.netcdf\netcdf\nc_inq_varid(file_id name variable_out)
+file_id :int 0
+variable_out :int 0
+name :[]char "temperature\0"
+document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 ```
 
 Success supplies variable_id. The identifier locates a variable without explaining its units, dimension order or missing-value convention.
@@ -145,7 +149,9 @@ Metadata describes units, axes, measurement time, types and missing values. HDF5
 All reads are finished and file_id is no longer needed.
 
 ```lmx
-document.netcdf\netcdf\nc_close(file_id)
+file_id :int 0
+document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_close(file_id)
 ```
 
 After successful close the identifier is invalid. Numbers already copied into caller-owned output can outlive the dataset; pointers into internal state cannot.

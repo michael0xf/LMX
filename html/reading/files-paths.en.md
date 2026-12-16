@@ -466,7 +466,10 @@ FAT, the File Allocation Table, links a file’s clusters through an allocation 
 path contains /sky/./moon.txt; output is a writable 64-byte buffer; the style is UNIX.
 
 ```lmx
-os.path\cwalk\cwk_path_normalize(path output 64)
+path :[]char "/sky/./moon.txt\0"
+output :@char Standard\malloc(64)
+os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
+os.path\cwk_path_normalize(@path[0] output 64)
 ```
 
 The result is /sky/moon.txt. This is lexical normalization, a spelling transformation. Resolving symbolic links and checking access require filesystem operations.

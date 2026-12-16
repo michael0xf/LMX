@@ -1364,7 +1364,10 @@ MessagePack and CBOR carry type markers inside a message. Protocol Buffers relie
 writer is a cmp_ctx_t with a configured write callback and a live output buffer.
 
 ```lmx
-document.binary\cmp\cmp_write_array(writer 2)
+file :@Standard\File Standard\tmpfile()
+writer :document.binary\cmp\cmp_ctx_t
+document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp\cmp_write_array(@writer 2)
 ```
 
 The call writes a header for a two-element array. The two values have not yet been written; the return value reports whether the header was written.
@@ -1382,8 +1385,12 @@ The header sets the next-read contract; it does not supply the values.
 A two-element array header was successfully written through writer.
 
 ```lmx
-document.binary\cmp\cmp_write_u32(writer 42)
-document.binary\cmp\cmp_write_u32(writer 7)
+file :@Standard\File Standard\tmpfile()
+writer :document.binary\cmp\cmp_ctx_t
+document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp\cmp_write_array(@writer 2)
+document.binary\cmp\cmp_write_u32(@writer 42)
+document.binary\cmp\cmp_write_u32(@writer 7)
 ```
 
 After checking both results, the MessagePack array is [42,7]. Its wire format, the transmitted byte representation, contains type markers rather than a raw copy of two C integers.
@@ -1405,7 +1412,11 @@ A container header states a length or element count. If it announces two values 
 reader is configured for the same MessagePack stream; its array header has been consumed. value points to a writable uint32_t.
 
 ```lmx
-document.binary\cmp\cmp_read_u32(reader value)
+file :@Standard\File Standard\tmpfile()
+reader :document.binary\cmp\cmp_ctx_t
+value :uint32_t 0
+document.binary\cmp_init(@reader file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp\cmp_read_u32(@reader @value)
 ```
 
 The first value becomes 42 only on a successful read. A type mismatch or end of input must not turn into a “successful zero”.

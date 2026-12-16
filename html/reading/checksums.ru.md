@@ -147,7 +147,8 @@ Incremental calculation сохраняет промежуточный checksum �
 data содержит bytes MOON, size = 4. Для нового Adler-32 берётся initial value 1.
 
 ```lmx
-archive.zlib\adler32(1 data 4)
+data :[]uchar [77 79 79 78]
+archive.zlib\adler32(1 @data[0] 4)
 ```
 
 Результат — checksum этих четырёх bytes. Продолжение получает этот результат как первый аргумент и следующие bytes как второй.
@@ -165,7 +166,8 @@ archive.zlib\adler32(1 data 4)
 data содержит те же четыре bytes MOON. Для нового zlib CRC-32 initial value равен 0.
 
 ```lmx
-archive.zlib\crc32(0 data 4)
+data :[]uchar [77 79 79 78]
+archive.zlib\crc32(0 @data[0] 4)
 ```
 
 Здесь initial value отличается от Adler-32. Algorithm и параметры — часть checksum contract; одинаковая длина результата не делает algorithms взаимозаменяемыми.
@@ -187,6 +189,11 @@ Combine operation вычисляет checksum объединённого соо�
 first_crc — CRC-32 bytes MO; second_crc — CRC-32 bytes ON. Вторая часть имеет длину 2.
 
 ```lmx
+[]uchar:
+    first := [77 79]
+    second := [79 78]
+first_crc :archive.zlib\uLong archive.zlib\crc32(0 @first[0] 2)
+second_crc :archive.zlib\uLong archive.zlib\crc32(0 @second[0] 2)
 archive.zlib\crc32_combine(first_crc second_crc 2)
 ```
 

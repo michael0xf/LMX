@@ -1394,13 +1394,13 @@ A convolutional neural network, CNN, reuses small filters across space; pooling 
 operation already connects float tensor [-2,0,3,-0.5] to output shape [4].
 
 ```lmx
-Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
-Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative\success())
+Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative.success())
+Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative.success())
 i :int 0
 while: i < 4
     Standard\assert(result[i] = expected[i])
     i := i + 1
-Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative.success())
 ```
 
 Expected [0,0,3,0] is checked across all four elements.

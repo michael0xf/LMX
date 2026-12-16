@@ -332,7 +332,8 @@ Semaphore хранит число доступных разрешений. Produ
 available — pointer на semaphore, счётчик разрешений; producer закончил подготовку одного элемента.
 
 ```lmx
-os.thread\cute_sync\cute_semaphore_post(available)
+available :os.thread\cute_sync\cute_semaphore_t os.thread\cute_sync\cute_semaphore_create(2)
+os.thread\cute_sync\cute_semaphore_post(@available)
 ```
 
 Успешный post возвращает 1 и добавляет разрешение; 0 сообщает ошибку. Consumer отдельно вызывает wait, забирая разрешение или ожидая его; данными queue управляет согласованный protocol.

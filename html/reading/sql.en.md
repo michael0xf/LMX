@@ -431,7 +431,12 @@ A prepared statement is a parsed query with parameter slots. Binding fills those
 db is an open SQLite connection; sql is the C string SELECT name FROM moons WHERE radius > ?1. stmt_out and tail_out point to writable output variables.
 
 ```lmx
-db.sql\sqlite3\prepare_v2(db sql -1 stmt_out tail_out)
+connection :@db.sql\sqlite3\sqlite3 0
+stmt_out :@db.sql\sqlite3\sqlite3_stmt 0
+tail_out :@char 0
+sql :[]char "SELECT name FROM moons WHERE radius > ?1\0"
+db.sql\open(":memory:" @connection)
+db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt_out @tail_out)
 ```
 
 After successful preparation, stmt_out holds the statement handle. The ?1 placeholder remains a slot for a value; the SQL grammar has already been parsed.
@@ -449,6 +454,12 @@ Prepare fixes the grammar; the value arrives later.
 stmt is the successfully prepared statement from the previous example. The first parameter has index 1.
 
 ```lmx
+connection :@db.sql\sqlite3\sqlite3 0
+stmt :@db.sql\sqlite3\sqlite3_stmt 0
+tail_out :@char 0
+sql :[]char "SELECT name FROM moons WHERE radius > ?1\0"
+db.sql\open(":memory:" @connection)
+db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt @tail_out)
 db.sql\sqlite3\bind_int(stmt 1 100)
 ```
 
@@ -471,6 +482,13 @@ A transaction groups changes into work that is committed or rolled back together
 stmt is prepared and binding succeeded. One call takes one execution step.
 
 ```lmx
+connection :@db.sql\sqlite3\sqlite3 0
+stmt :@db.sql\sqlite3\sqlite3_stmt 0
+tail_out :@char 0
+sql :[]char "SELECT name FROM moons WHERE radius > ?1\0"
+db.sql\open(":memory:" @connection)
+db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt @tail_out)
+db.sql\sqlite3\bind_int(stmt 1 100)
 db.sql\sqlite3\step(stmt)
 ```
 

@@ -462,7 +462,10 @@ FAT, File Allocation Table, связывает clusters файла через т
 path содержит /sky/./moon.txt; output — writable buffer на 64 bytes; style — UNIX.
 
 ```lmx
-os.path\cwalk\cwk_path_normalize(path output 64)
+path :[]char "/sky/./moon.txt\0"
+output :@char Standard\malloc(64)
+os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
+os.path\cwk_path_normalize(@path[0] output 64)
 ```
 
 Получается /sky/moon.txt. Это lexical normalization: преобразование записи. Разрешение symbolic links и проверка доступа требуют обращения к filesystem.

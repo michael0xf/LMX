@@ -299,9 +299,9 @@ Resampling — переход к другой сетке временных от
 result :float
 filter :audio.dsp\liquid_dsp\dotprod_rrrf audio.dsp\dotprod_rrrf_create(@weights[0] 3)
 Standard\assert(filter != 0)
-Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative.okay())
 Standard\assert(result = 4)
-Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())
 ```
 
 Weights [0.25,0.5,0.25] дают 0.5 + 2 + 1.5 = 4.
@@ -369,8 +369,8 @@ AGC, automatic gain control, подстраивает усиление по из
 Buffer содержит четыре mono samples [10,20,30,40].
 
 ```lmx
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
+Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative.MA_SUCCESS())
+Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative.MA_FALSE()) = 1 && output[0] = 40)
 audio.miniaudio\ma_audio_buffer_ref_uninit(@buffer)
 ```
 

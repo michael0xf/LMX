@@ -321,6 +321,7 @@ An executable file packages code with information for a loader, the system compo
 compiler is no longer needed for generation. Previously produced executable code is tracked as a separate resource.
 
 ```lmx
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
 code.jit\sljit\sljit_free_compiler(compiler)
 ```
 

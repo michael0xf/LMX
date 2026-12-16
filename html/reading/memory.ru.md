@@ -225,6 +225,9 @@ Capacity — вместимость выделенного участка; lengt
 Все пользователи block уже закончили работу. pool — тот самый TLSF allocator, который выделил этот блок.
 
 ```lmx
+storage :@ Standard\malloc(8192)
+pool :os.memory\tlsf\tlsf_t os.memory\tlsf\tlsf_create_with_pool(storage 8192)
+block :@char os.memory\tlsf\tlsf_malloc(pool 16)
 os.memory\tlsf\tlsf_free(pool block)
 ```
 

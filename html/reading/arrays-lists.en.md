@@ -553,7 +553,9 @@ A queue adds at one end and removes at the other; a ring buffer or linked list c
 text contains the six bytes banana; suffixes is a writable six-element saidx_t array. A terminating NUL is not included in n.
 
 ```lmx
-text.search\libdivsufsort\divsufsort(text suffixes 6)
+sourceText :[]char "banana"
+suffixes :[6]int32_t
+text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6)
 ```
 
 On success, suffixes contains 5, 3, 1, 0, 4, 2: suffix positions in lexicographic order. Check the return code first.
@@ -571,7 +573,10 @@ Positions are zero-based offsets into the original text.
 text and suffixes are the same text and its completed suffix array. The last argument disables verbose output.
 
 ```lmx
-text.search\libdivsufsort\sufcheck(text suffixes 6 0)
+sourceText :[]char "banana"
+suffixes :[6]int32_t
+text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6)
+text.search\libdivsufsort\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6 0)
 ```
 
 This checks the index against the text and its suffix ordering. Editing text does not automatically update the old index.
@@ -593,7 +598,12 @@ A suffix array stores every suffix’s starting position, sorted by the suffixes
 pattern contains the three bytes ana; left points to a writable saidx_t for the found interval’s start. Other buffers are from the previous example.
 
 ```lmx
-text.search\libdivsufsort\sa_search(text 6 pattern 3 suffixes 6 left)
+sourceText :[]char "banana"
+pattern :[]char "ana"
+suffixes :[6]int32_t
+left :int32_t -1
+text.search\libdivsufsort\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) @suffixes[0] 6)
+text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]) 6 (cast: (const: @(text.search\libdivsufsort\sauchar_t)) @pattern[0]) 3 @suffixes[0] 6 @left)
 ```
 
 Two matching suffixes are adjacent in the index: ana and anana. Their original positions are 3 and 1; index order differs from text order.

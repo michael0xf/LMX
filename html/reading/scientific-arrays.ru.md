@@ -101,7 +101,11 @@ Shape — размеры и порядок dimensions. Шесть чисел м�
 file_id — открытый netCDF dataset; name — C string temperature; variable_out указывает на writable int.
 
 ```lmx
-document.netcdf\netcdf\nc_inq_varid(file_id name variable_out)
+file_id :int 0
+variable_out :int 0
+name :[]char "temperature\0"
+document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 ```
 
 При успехе получаем variable_id. Identifier даёт доступ к variable, но не сообщает её units, порядок dimensions или missing-value convention.
@@ -141,7 +145,9 @@ Metadata описывает units, axes, время измерения, type и 
 Все reads закончены; file_id больше не понадобится.
 
 ```lmx
-document.netcdf\netcdf\nc_close(file_id)
+file_id :int 0
+document.netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+document.netcdf\nc_close(file_id)
 ```
 
 После успешного close identifier недействителен. Уже скопированные в caller-owned output числа могут жить дольше dataset; pointers во внутреннее состояние — нет.

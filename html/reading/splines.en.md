@@ -85,8 +85,8 @@ The control array stores two 2D points, not four 1D points.
 spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
 net :math.spline\tinyspline\tsDeBoorNet math.spline\ts_deboornet_init()
 control :[4]double [0, 0, 4, 8]
-Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
-Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline() @spline 0) = TinySplineNative.success())
+Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())
 ```
 
 Degree one connects (0,0) and (4,8) with a straight segment.
@@ -117,7 +117,7 @@ With control points (0, 0) and (4, 8), degree one and clamped knots that fix the
 The spline has the preceding setup and net is initialized.
 
 ```lmx
-Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())
 const: point :@double math.spline\ts_deboornet_result_ptr(@net)
 Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
 math.spline\ts_deboornet_free(@net)

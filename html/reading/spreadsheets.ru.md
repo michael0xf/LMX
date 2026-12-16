@@ -91,6 +91,12 @@ Worksheet — один лист workbook, книги с несколькими �
 sheet — открытый XLSXIO read handle; приложение обходит worksheet по rows.
 
 ```lmx
+writer :document.sheet\xlsxio\xlsxiowriter document.sheet\xlsxiowrite_open("values.xlsx" "Measures")
+document.sheet\xlsxiowrite_add_cell_int(writer 12)
+document.sheet\xlsxiowrite_next_row(writer)
+document.sheet\xlsxiowrite_close(writer)
+reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
 document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 ```
 
@@ -109,7 +115,15 @@ document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 Следующая cell содержит 12; amount указывает на writable int64_t.
 
 ```lmx
-document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet amount)
+writer :document.sheet\xlsxio\xlsxiowriter document.sheet\xlsxiowrite_open("values.xlsx" "Measures")
+document.sheet\xlsxiowrite_add_cell_int(writer 12)
+document.sheet\xlsxiowrite_next_row(writer)
+document.sheet\xlsxiowrite_close(writer)
+reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
+document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
+amount :int64_t 0
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet @amount)
 ```
 
 После проверки успеха amount получает 12. Прикладной смысл — количество, номер или часть даты — задаётся schema таблицы, а не самим integer type.
@@ -131,7 +145,11 @@ Office Open XML хранит workbook как package связанных XML part
 text_out указывает на writable variable text типа XLSXIOCHAR pointer. Показан путь успешного чтения: между read и free приложение использует полученную text.
 
 ```lmx
-document.sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheet text_out)
+reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
+document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
+text :@char 0
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheet @text)
 document.sheet\xlsxio\xlsxioread_free(text)
 ```
 

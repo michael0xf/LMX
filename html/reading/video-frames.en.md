@@ -406,13 +406,7 @@ The green object moves between frames. Labels mark presentation times at a const
 
 ## Reference frames: reuse what is already known
 
-A codec defines how media is encoded and reconstructed.
-
-Neighbouring pictures often resemble each other, so a video codec can predict part of a new picture from a reference frame, an already reconstructed picture.
-
-A motion vector locates the displaced region; a residual supplies the remaining difference. A prediction of 24 plus a reconstructed residual of +1 produces 25. This models one value, not an entire codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).
-
-A reference may be later in presentation time, so it must be decoded early. In this MPEG example, an I-frame is independently coded, a P-frame uses an earlier reference, and a B-frame may use both directions. Display order I0, B1, B2, P3 therefore differs from decode order I0, P3, B1, B2. Those letter categories and constraints depend on the codec. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks).
+A codec defines how media is encoded and reconstructed. Neighbouring pictures often resemble each other, so a video codec can predict part of a new picture from a reference frame, an already reconstructed picture. A motion vector locates the displaced region; a residual supplies the remaining difference. A prediction of 24 plus a reconstructed residual of +1 produces 25. This models one value, not an entire codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286). A reference may be later in presentation time, so it must be decoded early. In this MPEG example, an I-frame is independently coded, a P-frame uses an earlier reference, and a B-frame may use both directions. Display order I0, B1, B2, P3 therefore differs from decode order I0, P3, B1, B2. Those letter categories and constraints depend on the codec. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks).
 
 <a id="reading-connection-compression"></a>
 
@@ -494,11 +488,7 @@ Full example: [more\_systems\_webm\_signature.lm3](../read.html?doc=docs%2Fcore_
 
 ## Seeking: reconstruct the route to the target frame
 
-Seek means moving to a chosen time. If the target frame depends on earlier pictures, decoding cannot start with that frame alone. The player finds a suitable entry point, reconstructs the necessary frames along the way, then presents the target.
-
-A key frame does not depend on other frames for decoding, although codec configuration is still required. Frequent entry points usually help seeking but can reduce temporal compression gains.
-
-A buffer temporarily holds input bytes, reference pictures or frames awaiting presentation. Each has a lifetime. In PL_MPEG, a plm_decode_video result remains valid until the next such call or decoder destruction. Keeping a picture longer requires preserving its data separately. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
+Seek means moving to a chosen time. If the target frame depends on earlier pictures, decoding cannot start with that frame alone. The player finds a suitable entry point, reconstructs the necessary frames along the way, then presents the target. A key frame does not depend on other frames for decoding, although codec configuration is still required. Frequent entry points usually help seeking but can reduce temporal compression gains. A buffer temporarily holds input bytes, reference pictures or frames awaiting presentation. Each has a lifetime. In PL_MPEG, a plm_decode_video result remains valid until the next such call or decoder destruction. Keeping a picture longer requires preserving its data separately. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
 
 <a id="reading-figure-6"></a>
 

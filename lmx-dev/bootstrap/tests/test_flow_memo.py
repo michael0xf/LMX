@@ -26,45 +26,45 @@ ABI = NumericABI.for_model("lp64")
 
 REPEATED = """Probe:
     cell:
-        int: value 3
+        value :int 3
         return: int
         read:
             return: twice() + twice()
         twice:
             return: value + value
     run:
-        int: first cell\\read()
-        int: second cell\\read()
+        first :int cell\\read()
+        second :int cell\\read()
         return: first + second
 """
 
 UNINITIALIZED = """Probe:
     cell:
-        int: value
+        value :int
         return: int
         read:
             return: twice() + twice()
         twice:
             return: value + value
     run:
-        int: first cell\\read()
-        int: second cell\\read()
+        first :int cell\\read()
+        second :int cell\\read()
         return: first + second
 """
 
 # read writes a field, so it is no native leaf; its third call differs from the second only in a field it does not touch
 ELSEWHERE = """Probe:
     cell:
-        int: value 3
-        int: seen
-        int: other
+        value :int 3
+        seen :int
+        other :int
         return: int
         read:
             seen := 1
             return: value
         walk:
-            int: first read()
-            int: second read()
+            first :int read()
+            second :int read()
             other := 1
             return: first + second + read()
     run:
@@ -73,7 +73,7 @@ ELSEWHERE = """Probe:
 
 RECURSIVE = """Probe:
     loop:
-        int: n 1
+        n :int 1
         return: int
         step:
             return: loop\\step() + n
@@ -83,9 +83,9 @@ RECURSIVE = """Probe:
 
 MUTUAL = """Probe:
     pair:
-        int: depth 4
-        int: g0
-        int: g1
+        depth :int 4
+        g0 :int
+        g1 :int
         return: int
         first:
             if: depth = 0
@@ -103,7 +103,7 @@ MUTUAL = """Probe:
             return: 0
     ---
     Seen:
-        int: total 0
+        total :int 0
     run:
         Seen\\total := pair\\first()
 """
@@ -113,10 +113,10 @@ def flags(count: int, refused: bool = False) -> str:
     """`count` flags that start uninitialized. Each branch of step writes one flag and calls step again, so the recursion
     reaches every sequence of distinct flags: count! paths, but only 2^count call states. A reused region covers them.
     The refused variant reads a flag that nothing writes, on the path that does not recurse."""
-    lines = ["Probe:", "    walk:", "        int: n 1"]
-    lines += [f"        int: f{j}" for j in range(count)]
+    lines = ["Probe:", "    walk:", "        n :int 1"]
+    lines += [f"        f{j} :int" for j in range(count)]
     if refused:
-        lines.append("        int: never")
+        lines.append("        never :int")
     lines += ["        return: int", "        step:"]
     for j in range(count):
         lines += ["            if: n > 0", f"                f{j} := 1", "                return: step()"]

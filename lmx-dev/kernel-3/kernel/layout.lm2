@@ -735,6 +735,10 @@ layout:
         alias_container :@KernelLmx
         # the pointer levels that squares took off the variable a step goes from, items[i]\count: the step goes through the pointers that are left; only member writes it, for the one call of owner
         indexed :int
+        # the association head of the case modifier: the direct children of a case are marked in it (modifiers.lm2)
+        case_head :@@
+        # the cell the case head points to: it lives in the walk record, so the head needs no allocation of its own
+        case_cell :@
         # the RESULT slot of the resolver path, outside the pair: path writes reached (1 where the path applies) and missing (the slot of the first step it does
         # not find, 0 where every step is found) after its restore; only path writes them, and the caller reads them at once and resets both
         reached :int

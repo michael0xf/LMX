@@ -203,7 +203,7 @@ Typing:
             if: row\class = Binding\classes\valued && row\coded != 0
                 return: 0U
             if: row\class = Binding\classes\plain
-                if: Printer\arena_name_word\equals(arena head "length") != 0
+                if: RecordWords\RecordWord\code(arena head) = RecordWords\length_word || RecordWords\RecordWord\code(arena head) = RecordWords\type_word
                     return: 0U
             return: none
     ---
@@ -313,7 +313,12 @@ Typing:
                 return: 0
             if: Binding\walk_name_to_int\evaluated(binding head) != 0 || Binding\walk_slot_to_int\query(binding made\slot) != 0
                 return: Typing\walk_number_closed_to_int\framed(walk number)
-            if: Printer\arena_name_word\equals(arena head "length") != 0
+            # type(x) is the lmx value in the type word of x (semantics 1091): a value of the lmx TYPE
+            if: RecordWords\RecordWord\code(arena head) = RecordWords\type_word
+                made\sort := Expression\sorts\value
+                made\type := Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: RecordWords\RecordWord\code(arena head) = RecordWords\length_word
                 made\sort := Expression\sorts\value
                 made\type := Types\arena_to_ref_lmx\size(arena)
                 return: 0
@@ -435,6 +440,10 @@ Typing:
                 return: 0
             made\sort := Expression\sorts\value
             if: sign\kind = Expression\kinds\assignment
+                # a labelled actual, name := value, takes the TYPE of its value: the label names the input it fills, and the value fills it
+                if: Typing\walk_size_t_to_int\labelled(walk number) != 0
+                    Typing\made_other_to_int\copy(made right)
+                    return: 0
                 Typing\made_other_to_int\copy(made left)
                 return: 0
             if: sign\kind = Expression\kinds\comparison || sign\kind = Expression\kinds\logical
@@ -762,19 +771,17 @@ Typing:
                     head := Names\arena_slot\lookup(arena slots + i)
                     if: head = 0 || Binding\arena_name_to_int\modifier(arena head) != 0 || Types\arena_word_lmx_to_int\test(arena head) != 0 || Printer\arena_name_word\equals(arena head "return") != 0
                         skip := 1
-                name :@KernelLmx 0
                 if: skip = 0
                     body :@KernelLmx (cast: (@KernelLmx) (slots + i)@)
-                    if: length(body) != 1U || Printer\arena_place\field(arena (cast: (@@) body\storage) + 0U) != Printer\field\atom
-                        skip := 1
-                    if: skip = 0
-                        name := Names\arena_slot\lookup(arena (cast: (@@) body\storage) + 0U)
-                if: skip = 0 && name != 0 && Printer\arena_name_word\equals(arena name "depth") != 0
-                    skip := 1
-                if: skip = 0
-                    if: seen = wanted
-                        return: (cast: (int) (head = kind))
-                    seen := seen + 1U
+                    j :size_t 0U
+                    while: j < length(body)
+                        if: Printer\arena_place\field(arena (cast: (@@) body\storage) + j) = Printer\field\atom
+                            name :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) body\storage) + j)
+                            if: name != 0 && Printer\arena_name_word\equals(arena name "depth") = 0
+                                if: seen = wanted
+                                    return: (cast: (int) (head = kind))
+                                seen := seen + 1U
+                        j := j + 1U
                 i := i + 1U
             return: -1
     ---
@@ -832,6 +839,7 @@ Typing:
             if: kind = 0 || data = 0
                 return: 0
             first :@KernelLmx 0
+            supplied :int 0
             if: made\form = Expression\forms\infix || made\form = Expression\forms\prefix || made\form = Expression\forms\suffix
                 positions :size_t 0U
                 while: Typing\walk_kind_position_to_int\position(binding data kind positions) >= 0
@@ -859,9 +867,20 @@ Typing:
                     if: walk\lists[i]\owner != 0U && (walk\nodes + (walk\lists[i]\owner - 1U)) = made
                         at :size_t 0U
                         while: at < walk\lists[i]\count
-                            if: Typing\walk_kind_position_to_int\position(binding data kind at) = 1
+                            # the input the actual fills, by its label or its order in the declaration (a := 2 may stand second in the list)
+                            place :size_t walk\actuals[walk\lists[i]\first + at]\place
+                            if: place != 0U && Typing\walk_kind_position_to_int\position(binding data kind place - 1U) = 1
+                                supplied := 1
                                 node :size_t Expression\walk_node_to_size_t\unwrapped(walk walk\roots[walk\lists[i]\first + at])
+                                # a labelled actual takes the value it assigns, as Expression\walk_owner_at_to_size_t\actual does
+                                if: walk\actuals[walk\lists[i]\first + at]\label != 0
+                                    node := walk\nodes[node - 1U]\right
                                 actual :@ExpressionNode (walk\nodes + (node - 1U))
+                                # a named automatic TYPE by type(x) takes the TYPE of its argument x (semantics 1091)
+                                if: RecordWords\RecordWord\code(arena Names\arena_slot\lookup(arena actual\slot)) = RecordWords\type_word
+                                    taken :size_t Expression\walk_number_index_to_size_t\child(walk node 0U)
+                                    if: taken != 0U
+                                        actual := walk\nodes + (taken - 1U)
                                 if: actual\type != 0
                                     if: first = 0
                                         first := actual\type
@@ -869,6 +888,9 @@ Typing:
                                         first := Static\arena_left_right_to_ref_lmx\arithmetic(arena first actual\type)
                             at := at + 1U
                     i := i + 1U
+                # E24, ruling C (RULINGS-1216 item 1): "an omitted input gives no type"; if no argument fills an input of the automatic TYPE the result names, the call must name T
+                if: supplied = 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E24" made\slot)
             if: first != 0
                 made\type := first
             return: 0
@@ -1128,6 +1150,19 @@ Typing:
                 return: 0
             into :@ExpressionNode (walk\nodes + (made\left - 1U))
             return: Typing\walk_into_size_t_to_int\taken(walk into made\right)
+        # a labelled actual, name := value, written in the list of a call: 1 where the assignment is the root of an actual that a label
+        # names (the input the label names is filled by the value), 0 for any other assignment
+        labelled:
+            i :size_t 0U
+            while: i < walk\binding\list_count
+                at :size_t 0U
+                while: at < walk\lists[i]\count
+                    slot :size_t walk\lists[i]\first + at
+                    if: walk\actuals[slot]\label != 0 && Expression\walk_node_to_size_t\unwrapped(walk walk\roots[slot]) = number
+                        return: 1
+                    at := at + 1U
+                i := i + 1U
+            return: 0
         # the contract of an assignment :=: 0, or 1 where it is refused (E8): a left side that is no place, at its start; a group of places
         # that a group of as many values does not answer, a member that is no place at its start, the rest at the sign
         contracted:

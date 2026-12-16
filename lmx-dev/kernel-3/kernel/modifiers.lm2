@@ -1,4 +1,4 @@
-# Each arena supplies one ordinary association head per modifier. A row
+# The binder's walk supplies one ordinary association head per modifier. A row
 # means true for its address; absence means false. No false-valued rows and
 # no modifier combinations in TYPE descriptors. This API is explicit graph
 # preparation/interpretation work, never injected into native loads/stores.

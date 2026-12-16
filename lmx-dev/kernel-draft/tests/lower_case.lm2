@@ -24,7 +24,7 @@ LowerCaseCheck:
         if: ParserService\arena_thread\start(arena thread) != 0
             return: 8
         Thread\item\make_current(thread)
-        result :int LowerCaseCheck\arena_to_int\case(arena)
+        result :int LowerCaseCheck\arena_to_int\checks(arena)
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 9
@@ -35,7 +35,7 @@ LowerCaseCheck:
         return: int
         # the case: 0 where the C was written, 1 where the environment is incomplete, 2 where memory is short, 3 where a method was refused, 4 where the entry is not
         # found, 5 where the unit was not printed, 6 where the file was not written
-        case:
+        checks:
             size_t: began := Clock\size_t\now()
             @char:
                 root := Platform\name\environment("LMX_KERNEL_TEST_ROOT")

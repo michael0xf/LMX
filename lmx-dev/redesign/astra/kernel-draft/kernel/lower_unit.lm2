@@ -48,6 +48,15 @@ LowerPlan:
             Memory\address\free(unit)
             return: 0
     ---
+    # the name of a record of a layout in the L1 text, in ONE place: the struct that the declarations of the layout write (unit_arena_lmx_text_to_int records) and the field of a shape that names the
+    # record (arena_fact_text_to_int type) both take it from here, so that one record is never spelled two ways. The name of the cell that holds the record in its registry; 0 where it has none
+    arena_record_to_ref_lmx:
+        arena :@KernelArena
+        record :@KernelLmx
+        return: @KernelLmx
+        name:
+            return: Lower\arena_structure_to_lmx\named(arena record)
+    ---
     # Write a proven descriptor as an L1 field TYPE. Binding kind is a
     # spelling fact, not proof of TYPE identity. Record and model heads stay
     # unknown until Binding supplies their resolved owner and levels.
@@ -67,7 +76,7 @@ LowerPlan:
             if: fact\kind = Binding\kinds\record
                 if: fact\type != 0 || fact\owner = 0
                     return: 2
-                record_name :@KernelLmx Lower\arena_structure_to_lmx\named(arena fact\owner)
+                record_name :@KernelLmx LowerPlan\arena_record_to_ref_lmx\name(arena fact\owner)
                 if: record_name = 0
                     return: 2
                 size_t: pointers := 0U
@@ -446,7 +455,10 @@ LowerPlan:
                     field := field + 1U
                 if: foreign != 0
                     continue
-                if: LowerOut\text_word_to_int\add(out "struct: ") != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena here)) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                record_name :@KernelLmx LowerPlan\arena_record_to_ref_lmx\name(arena record)
+                if: record_name = 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(out "struct: ") != 0 || LowerOut\text_lmx_to_int\add(out record_name) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
                     return: 1
                 field := 0U
                 while: field < length(record)
@@ -586,8 +598,10 @@ LowerPlan:
                     return: 1
                 at := at + 1U
             return: LowerOut\text_word_to_int\add(out "        return: 0\n")
-        # the declarations text: the include the frames need, the record of the context, which holds a cell for each frame, and the record
-        # of each frame, from its fields as they were written when its group was met; 0 written, 1 where memory is short
+        # the declarations text: the include the frames need, the records of the layouts, the record of the context, which holds a cell for each frame, and the record
+        # of each shape, from its facts; 0 written, 1 where memory is short. THE ORDER IS PART OF THE RULE: the layouts of every module root are written here, before any shape, in this one method,
+        # so that a field of a shape that names a record of a layout (arena_fact_text_to_int type) always stands after the struct of that record, wherever the record stands in the sources (the case
+        # record_declared_after_its_use of lower_run has the layout after the method that uses it)
         declarations:
             out :@LowerText unit\declarations
             # the includes: what the frames call (memset), then those of the modules that hold a method of the unit

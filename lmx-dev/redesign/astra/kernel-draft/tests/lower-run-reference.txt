@@ -537,6 +537,10 @@ g:
         r :int bump(5)
         return: r + x
 == record_formal_in_the_shape 7 189
+probe:
+    return: int
+    run:
+        return: Holder\run(0)
 layout:
     Box:
         int: value
@@ -547,20 +551,7 @@ Holder:
     return: int
     run:
         return: 7
-probe:
-    return: int
-    run:
-        return: Holder\run(0)
 == record_result_through_a_call 5 239
-layout:
-    Box:
-        int: value
-end: layout
-sys\c\layout:
-Holder:
-    return: @Box
-    make:
-        return: 0
 probe:
     return: int
     run:
@@ -568,3 +559,27 @@ probe:
         if: box = 0
             return: 5
         return: 6
+Holder:
+    return: @Box
+    make:
+        return: 0
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+== record_declared_after_its_use 7 189
+probe:
+    return: int
+    run:
+        return: Holder\run(0)
+Holder:
+    @Box: box
+    return: int
+    run:
+        return: 7
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:

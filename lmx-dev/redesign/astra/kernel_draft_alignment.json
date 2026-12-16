@@ -324,7 +324,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower_unit.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_unit.lm2",
       "previousActiveSha256": "b7404a28bf4037da36cc8fc798e9b5a02c3618265bfb57cc5808bc83e05b47c5",
-      "sha256": "8560febcc5c97a7fe20425404d1c9b3510d71851df5b3aada0ddf3706597c544"
+      "sha256": "2f1c00bcad6436bbb0db65aba3fb9e7c09a46c7a7de74b2d653b9563ad25356a"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/lowered.lm2",
@@ -935,7 +935,7 @@
       "target": "lmx-dev/kernel-draft/tests/lower-run-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
       "previousActiveSha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
-      "sha256": "cbc4c47ed6edad4cfab5a0cfa9edb5a64652a1fc79d25c6aabcc9556b2f892ce"
+      "sha256": "cbb8b936a9866b85fb6dbbf19e1c1d4879fb7792512e64e3d764d5e3b07fbd6f"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/lower.lm2",
@@ -1607,7 +1607,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_unit.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_unit.lm2",
       "previousActiveSha256": "1e8ca058fb8d3e7c88ef783fd44940cfc79093a11733a50a947dc92bdc5cd2ae",
-      "sha256": "8560febcc5c97a7fe20425404d1c9b3510d71851df5b3aada0ddf3706597c544"
+      "sha256": "2f1c00bcad6436bbb0db65aba3fb9e7c09a46c7a7de74b2d653b9563ad25356a"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lowered.lm2",
@@ -2218,7 +2218,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower-run-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
       "previousActiveSha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
-      "sha256": "cbc4c47ed6edad4cfab5a0cfa9edb5a64652a1fc79d25c6aabcc9556b2f892ce"
+      "sha256": "cbb8b936a9866b85fb6dbbf19e1c1d4879fb7792512e64e3d764d5e3b07fbd6f"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower.lm2",

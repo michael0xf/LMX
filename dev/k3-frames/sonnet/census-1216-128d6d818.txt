@@ -1,0 +1,2659 @@
+  refused:
+lmx-dev/kernel-3/tests/actual_attempt.lm2
+ActualAttemptCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/array_commit.lm2
+ArrayCommitCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/array_snapshot.lm2
+ArraySnapshotCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/array_snapshot_oom.lm2
+ArraySnapshotOOMCheck
+run
+target_shape_unknown:result_head_record
+current
+  refused:
+lmx-dev/kernel-3/tests/array_snapshot_reason.lm2
+ArraySnapshotReasonCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/arrays.lm2
+ArrayCheck
+run
+B1
+original_axis@
+  refused:
+lmx-dev/kernel-3/tests/base.lm2
+DraftChecks
+run
+B1
+value@
+  refused:
+lmx-dev/kernel-3/tests/binding.lm2
+BindingCheck
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/binding_find_compat.lm2
+BindingFindCompatCheck
+run
+target_shape_unknown:result_head_record
+current
+  refused:
+lmx-dev/kernel-3/tests/binding_find_fault.lm2
+BindingFindFaultCheck
+run
+target_shape_unknown:result_head_record
+current
+  refused:
+lmx-dev/kernel-3/tests/binding_name_fault.lm2
+BindingNameFaultCheck
+run
+target_shape_unknown:result_head_record
+current
+  refused:
+lmx-dev/kernel-3/tests/builder_pair.lm2
+BuilderPairCheck
+run
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/child.lm2
+ChildCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/collect_current.lm2
+CollectCurrentCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/conversion_table.lm2
+ConversionCheck
+run
+S9
+@
+  refused:
+lmx-dev/kernel-3/tests/definition_collision_check.lm2
+DefinitionCollisionCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/definition_unreached_check.lm2
+DefinitionUnreachedCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/executor_mail.lm2
+ExecutorMailCheck
+run
+B1
+out
+  refused:
+lmx-dev/kernel-3/tests/expression.lm2
+ExpressionCheck
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/forms.lm2
+FormsCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/frame_name_check.lm2
+FrameNameCheck
+run
+target_shape_unknown:result_head_record
+create
+  refused:
+lmx-dev/kernel-3/tests/graph_tables.lm2
+GraphTablesCheck
+run
+target_shape_unknown:result_head_record
+create
+  refused:
+lmx-dev/kernel-3/tests/l1_binding_jump.lm2
+L1BindingJumpCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_callee.lm2
+L1CalleeCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_control_flow.lm2
+L1ControlFlowCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_decl.lm2
+L1EmitDeclCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_expr.lm2
+L1EmitExprCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_fn.lm2
+L1EmitFnCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_header.lm2
+L1EmitHeaderCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_stmt.lm2
+L1EmitStmtCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_graph.lm2
+L1GraphCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_receivers.lm2
+L1ReceiversCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_state.lm2
+L1StateCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_text.lm2
+L1TextCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/l1_unit.lm2
+L1UnitCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/literal_typed.lm2
+LiteralTypedCheck
+run
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/lower.lm2
+LowerCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/lower_case.lm2
+LowerCaseCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/lower_control_roundtrip.lm2
+LowerControlRoundtripCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/lower_draft.lm2
+LowerDraftCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/lower_run.lm2
+LowerRunCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/mail.lm2
+MailCheck
+run
+E7
+=
+  refused:
+lmx-dev/kernel-3/tests/memory.lm2
+MemoryCheck
+run
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/name_identity.lm2
+NameIdentityCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/names.lm2
+NamesCheck
+run
+target_shape_unknown:result_head_record
+create
+  refused:
+lmx-dev/kernel-3/tests/names_index.lm2
+NamesIndexCheck
+run
+target_shape_unknown:result_head_record
+create
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+OwnershipCheck
+run
+target_shape_unknown:result_head_record
+open
+  refused:
+lmx-dev/kernel-3/tests/p0_colon.lm2
+P0ColonCheck
+run
+target_shape_unknown:result_head_record
+create
+  refused:
+lmx-dev/kernel-3/tests/p0_right_tail.lm2
+P0RightTailCheck
+run
+target_shape_unknown:result_head_record
+create
+  refused:
+lmx-dev/kernel-3/tests/p0_square_terminal.lm2
+P0SquareTerminalCheck
+run
+target_shape_unknown:result_head_record
+create
+  refused:
+lmx-dev/kernel-3/tests/p6_address_dump.lm2
+P6AddressDump
+run
+declaration_form
+int
+  refused:
+lmx-dev/kernel-3/tests/parser_service.lm2
+ParserServiceCheck
+run
+B7
+@
+  refused:
+lmx-dev/kernel-3/tests/places.lm2
+PlacesCheck
+run
+kernel3_reference_call_pending
+chosen
+  refused:
+lmx-dev/kernel-3/tests/running.lm2
+RunningCheck
+run
+E7
+=
+  refused:
+lmx-dev/kernel-3/tests/running_message.lm2
+RunningMessageCheck
+run
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/s3a_machine.lm2
+S3aMachineCheck
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/static.lm2
+StaticCheck
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/thread.lm2
+ThreadCheck
+run
+B7
+@
+  refused:
+lmx-dev/kernel-3/tests/translation_service_start.lm2
+TranslationServiceStartCheck
+run
+B7
+@
+  refused:
+lmx-dev/kernel-3/tests/typing.lm2
+TypingCheck
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/executor.lm2
+ExecutorCheck
+R0
+B7
+@
+  refused:
+lmx-dev/kernel-3/kernel/message.lm2
+chunk_size
+open
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/actual_attempt.lm2
+arena_to_int
+check
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/ownership.lm2
+arena
+releasable
+E7
+!=
+  refused:
+lmx-dev/kernel-3/kernel/ownership.lm2
+arena
+release
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/array_commit.lm2
+arena_to_int
+check
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/array_snapshot.lm2
+arena_token_to_int
+check
+B1
+held@
+  refused:
+lmx-dev/kernel-3/kernel/array_snapshot.lm2
+arena_token_to_int
+release
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+ref_lmx
+current
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/message.lm2
+canonical_chunk_size
+open
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/array_snapshot_oom.lm2
+owner_scratch_counters_to_int
+check
+owner_shape_unknown:formal_head_record
+owner
+  refused:
+lmx-dev/kernel-3/kernel/counts.lm2
+set
+run
+owner_shape_unknown:formal_head_record
+record
+  refused:
+lmx-dev/kernel-3/tests/array_snapshot_reason.lm2
+arena_scratch_to_int
+check
+E7
+!=
+  refused:
+lmx-dev/kernel-3/kernel/arena.lm2
+chunk_size
+create
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_int
+start
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_ref_lmx
+integer
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/arrays.lm2
+arena_first_known_first_second_known_second
+pair
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_element_axes
+intern
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/records.lm2
+owner_index_to_ref
+read
+owner_shape_unknown:formal_head_record
+owner
+  refused:
+lmx-dev/kernel-3/kernel/arena.lm2
+arena
+release
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_ref_KernelArena
+canonical
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/records.lm2
+value
+type_of
+B1
+prefix@
+  refused:
+lmx-dev/kernel-3/kernel/records.lm2
+arena_description_source
+write
+E12
+@
+  refused:
+lmx-dev/kernel-3/tests/test_file.lm2
+root_path_out_count
+read
+B1
+out_count@
+  refused:
+lmx-dev/kernel-3/tests/binding.lm2
+reference_cursor
+number
+B1
+cursor@
+  refused:
+lmx-dev/kernel-3/tests/binding_draft.lm2
+grouped_to_int
+check
+declaration_form
+@char
+  refused:
+lmx-dev/kernel-3/tests/binding_find_compat.lm2
+arena_to_int
+check
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/binding_find_fault.lm2
+arena_to_int
+prepare
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/binding_name_fault.lm2
+int_to_int
+case
+declaration_form
+@KernelArena
+  refused:
+lmx-dev/kernel-3/tests/builder_pair.lm2
+arena_source
+built
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/builder_pair.lm2
+arena_root_index_word_type
+is
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_slot
+lookup
+B1
+slot@
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_bytes_count
+intern
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_item
+absent
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/literal.lm2
+arena_spelled
+system
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/admission.lm2
+arena_value
+number
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/builder.lm2
+arena_structure_index_declared_to_ref_lmx
+head
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_ref_lmx
+structure
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/child.lm2
+answers
+check
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/graph.lm2
+arena_parent_count
+create
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+arena_graph_limit
+create
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/child.lm2
+source_arena_child_arena_graph_eternal_roots_limit
+create
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/message.lm2
+arena_graph
+plain
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/thread_mail.lm2
+arena_item_target_donor_queue
+accept
+E7
+=
+  refused:
+lmx-dev/kernel-3/kernel/thread_mail.lm2
+item_queue_to_size_t
+count
+E7
+=
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item
+make_current
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/runtime_records.lm2
+arena_value_to_ref_int
+make
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/collection.lm2
+arena_thread
+collect
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_spelled_description
+get
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/conversion_table.lm2
+admits
+allowed
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/conversion_index.lm2
+head_index_key
+find
+B1
+index@
+  refused:
+lmx-dev/kernel-3/kernel/conversion_table.lm2
+row
+find
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+item_to_ref_lmx
+numeric
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_ref_lmx
+signed_class
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/conversion_table.lm2
+add
+row
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/conversion_table.lm2
+add
+forbidden
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/parser_service.lm2
+arena_thread
+start
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/thread_mail.lm2
+arena_item
+close
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/definition_collision_check.lm2
+arena_to_int
+check
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/settle.lm2
+item_arena_deadline
+one_level
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/definition_unreached_check.lm2
+arena_to_int
+check
+B1
+group_cell@
+  refused:
+lmx-dev/kernel-3/kernel/executor.lm2
+chunk_size_turn_limit_close_limit
+open
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/executor.lm2
+item_to_ref_ExecutorFields
+fields
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_ref_ThreadFields
+fields
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_ref_lmx
+service
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/service.lm2
+service_address_to_ref_lmx
+find
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/service.lm2
+service_to_size_t
+count
+E17
+return
+  refused:
+lmx-dev/kernel-3/kernel/service.lm2
+service_target
+unregister
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/executor_mail.lm2
+item_argc_argv
+post
+E7
+!=
+  refused:
+lmx-dev/kernel-3/kernel/service.lm2
+arena_service_target_target_arena
+register
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/runtime_records.lm2
+arena_parent_count
+create_shape
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/executor_mail.lm2
+arena_sender_payload
+create
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/calls.lm2
+arena_graph_body
+put
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/executor_mail.lm2
+item_code_output_output_count_error_error_count
+send
+E7
+!=
+  refused:
+lmx-dev/kernel-3/kernel/message.lm2
+item_to_ref_MessageFields
+fields
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/executor.lm2
+item_entry_ticks_now
+step
+E7
+!=
+  refused:
+lmx-dev/kernel-3/kernel/post.lm2
+arena_box_parent
+inbox
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/executor_mail.lm2
+item_out_err_code
+take
+S9
+@
+  refused:
+lmx-dev/kernel-3/tests/forms.lm2
+arena_to_int
+cases
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/frame_name_check.lm2
+arena_to_int
+check
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_canonical
+start
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_ref_lmx
+pointer
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+item
+bytes
+E17
+return
+  refused:
+lmx-dev/kernel-3/kernel/graph.lm2
+arena_owner_index_value
+put
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_slot_bytes_count
+bind
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/kernel/graph.lm2
+arena_source_source_index_destination_destination_index_count
+copy_slots
+B1
+@into[
+  refused:
+lmx-dev/kernel-3/kernel/tables.lm2
+arena_key
+native
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/tables.lm2
+arena_key_value
+native
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_binding_jump.lm2
+arena_to_int
+checks
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_callee.lm2
+arena_root
+checks
+B1
+flat_group_cell@
+  refused:
+lmx-dev/kernel-3/tests/l1_control_flow.lm2
+arena
+checks
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_decl.lm2
+arena_root
+checks
+B1
+node_cell@
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_decl.lm2
+arena_root
+enums
+B1
+color_cell@
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_decl.lm2
+arena_root
+prototype_lines
+B1
+proto_cell@
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_expr.lm2
+arena_root
+checks
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_fn.lm2
+arena_root
+checks
+B1
+two_first_cell@
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_header.lm2
+arena_root
+parser_header
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_header.lm2
+arena_root
+alias_unit
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_header.lm2
+arena_root
+spelling_unit
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_header.lm2
+arena_root
+refusals
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_stmt.lm2
+arena_root
+checks
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_graph.lm2
+arena_root
+read
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_graph.lm2
+disabled_root
+active
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_graph.lm2
+pair_root
+boundary
+B1
+first@
+  refused:
+lmx-dev/kernel-3/tests/l1_graph.lm2
+accessor_root
+shapes
+owner_shape_unknown:formal_head_record
+arena
+  refused:
+lmx-dev/kernel-3/tests/l1_state.lm2
+arena_root
+checks
+B1
+typed_cell@
+  refused:
+lmx-dev/kernel-3/tests/l1_unit.lm2
+arena_root
+checks
+B1
+clock_cell@
+  refused:
+lmx-dev/kernel-3/kernel/text.lm2
+source_byte_count_index
+line_break_width_at
+kernel3_place_array_pending
+source[
+  refused:
+lmx-dev/kernel-3/kernel/text.lm2
+text_byte_count_index
+starts_multiline_quote
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/tests/lexer.lm2
+repository
+compare
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_address_record
+bind
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_address
+lookup
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/lower_case.lm2
+arena_to_int
+case
+B1
+found@
+  refused:
+lmx-dev/kernel-3/tests/mail.lm2
+canonical_result_arena
+create
+B1
+result_arena@
+  refused:
+lmx-dev/kernel-3/tests/memory.lm2
+canonical_to_int
+strings
+B1
+first@
+  refused:
+lmx-dev/kernel-3/tests/memory.lm2
+canonical_to_int
+elements
+B1
+moved@
+  refused:
+lmx-dev/kernel-3/tests/memory.lm2
+canonical_to_int
+past
+B1
+moved@
+  refused:
+lmx-dev/kernel-3/tests/name_identity.lm2
+check_attached_once
+body
+E7
+=
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_slot_record
+rename
+B1
+slot@
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_merge
+B1
+result@
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_free
+B1
+value@
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_retained
+B1
+retained_pointer@
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_transition
+B1
+original[
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_plain_external
+B1
+source[
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_shared_root
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_orphan
+E7
+=
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_cascade
+B1
+child_result
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_refused_publish
+E7
+=
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_refused_turn
+E7
+:=
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+canonical_to_int
+run_registered_publish
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/parser.lm2
+arena_source_count
+open
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/parser_output.lm2
+arena_to_int
+borrowed
+E17
+cast
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+summary
+line
+kernel3_place_array_pending
+counts[
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+hit_summary
+lines
+kernel3_place_array_pending
+family_hits[
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+digits
+make
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/places.lm2
+x
+check
+B1
+original@
+  refused:
+lmx-dev/kernel-3/tests/printer.lm2
+arena_text
+made
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/printer.lm2
+arena_root
+from_lmx
+B1
+x@
+  refused:
+lmx-dev/kernel-3/kernel/syntax_graph.lm2
+arena_parent_name_left_right_count
+operation
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/syntax_graph.lm2
+arena_parent_items_count
+path
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/modifiers.lm2
+arena_head_address
+add
+B1
+head@
+  refused:
+lmx-dev/kernel-3/kernel/modifiers.lm2
+arena_head_address
+remove
+B1
+link@
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_ref_lmx
+size
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/frame_types.lm2
+frame_arena_element_axes
+create
+E7
+=
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_ref_lmx
+schedule
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/schedule.lm2
+item_now
+wait
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/running_lane.lm2
+arena_schedule
+start
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/running_lane.lm2
+schedule
+ended
+E7
+=
+  refused:
+lmx-dev/kernel-3/kernel/running_lane.lm2
+schedule
+join
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/process_deadline.lm2
+arena_deadline
+arm
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/process_deadline.lm2
+item
+disarm
+B1
+callback
+  refused:
+lmx-dev/kernel-3/kernel/running_work.lm2
+arena_entry
+start
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/running_work.lm2
+item
+join
+B1
+taken_ticket@
+  refused:
+lmx-dev/kernel-3/kernel/running_work.lm2
+item
+running
+E7
+=
+  refused:
+lmx-dev/kernel-3/kernel/running_work.lm2
+item
+result
+E17
+return
+  refused:
+lmx-dev/kernel-3/tests/running.lm2
+RunningCheck
+nested_check
+B1
+parent_value@
+  refused:
+lmx-dev/kernel-3/tests/running.lm2
+RunningCheck
+lane_tree
+E7
+<
+  refused:
+lmx-dev/kernel-3/tests/running.lm2
+RunningCheck
+counted_check
+B1
+parent_value@
+  refused:
+lmx-dev/kernel-3/kernel/running_work.lm2
+arena_entry_argument
+prepare
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/running_work.lm2
+arena_entry_argument
+start
+E7
++=
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+flag_value
+release
+kernel3_place_address_pending
+@value
+  refused:
+lmx-dev/kernel-3/kernel/thread_mail.lm2
+arena_item_model_admit_result
+select
+B1
+result@
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_int
+enter
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_int
+leave
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/parser.lm2
+arena_source_count
+parse
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/retention.lm2
+arena_to_ref_KernelArena
+open
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/translation_map.lm2
+source_destination_scratch_to_int
+check
+E17
+return
+  refused:
+lmx-dev/kernel-3/tests/translation_map.lm2
+source_destination_scratch_to_int
+bad_child
+E7
+=
+  refused:
+lmx-dev/kernel-3/tests/translation_packet_owner.lm2
+arena_to_int
+check
+S9
+@
+  refused:
+lmx-dev/kernel-3/tests/translation_packet_smoke.lm2
+arena_to_int
+check
+S9
+@
+  refused:
+lmx-dev/kernel-3/kernel/lower_unit.lm2
+to_ref_unit
+new
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/tests/translation_result.lm2
+arena_job_to_int
+check
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/translation_result.lm2
+arena_to_int
+after_release
+E7
+!=
+  refused:
+lmx-dev/kernel-3/tests/callback.lm2
+exercise
+run
+E7
+:=
+  refused:
+lmx-dev/kernel-3/kernel/runtime_records.lm2
+arena_parent_count
+create_array
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_to_ref_lmx
+pointer_array
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/arrays.lm2
+arena_description_parent_count_source
+create
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+adjust
+run
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_item
+pointer
+owner_shape_unknown:result_head_record
+return
+  refused:
+lmx-dev/kernel-3/kernel/records.lm2
+arena_description_parent_count
+create
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/checkpoint.lm2
+scratch_arena
+mark
+E12
+@
+  refused:
+lmx-dev/kernel-3/kernel/graph_transfer.lm2
+source_destination_graph_eternal_roots
+copy
+B2
+pointers
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_ref_KernelArena
+arena
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_int
+lane_ended
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+flag_value
+store
+kernel3_place_address_pending
+@value
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_ref_lmx
+manager
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/manager.lm2
+item_ticks_now
+round
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/service.lm2
+service_address_to_size_t
+lower
+S9
+@
+  refused:
+lmx-dev/kernel-3/kernel/service.lm2
+arena_service_target_target_arena
+place
+E12
+@
+  refused:
+lmx-dev/kernel-3/kernel/schedule.lm2
+item_to_int
+read
+E17
+return
+  refused:
+lmx-dev/kernel-3/kernel/expression.lm2
+walk_words_to_int
+priorities
+E12
+row
+  refused:
+lmx-dev/kernel-3/tests/l1_control_flow.lm2
+unit
+check
+declaration_form
+@KernelLmx
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_header.lm2
+without
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_stmt.lm2
+written
+expect
+declaration_form
+@KernelLmx
+  refused:
+lmx-dev/kernel-3/tests/l1_emit_stmt.lm2
+refused
+expect
+declaration_form
+@KernelLmx
+  refused:
+lmx-dev/kernel-3/kernel/l1_graph.lm2
+type_pointer_depth
+steps
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/l1_graph.lm2
+type_base
+steps
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/l1_platform.lm2
+conditional
+join
+declaration_form
+@char
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+reserved
+name
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+is_bare
+test
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+is_lm1
+test
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+is_h_lm1
+test
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+ieq_prefix
+test
+declaration_form
+int
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+norm
+walk
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+ctype
+of
+array_element
+h
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+scan_compact_atom_piece
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/tests/lexer.lm2
+digits
+hex
+kernel3_place_array_pending
+digits[
+  refused:
+lmx-dev/kernel-3/tests/lexer.lm2
+file
+source_hash
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/literal.lm2
+text_count
+floating_form
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/lower_unit.lm2
+unit_arena_to_int
+finish
+B2
+context
+  refused:
+lmx-dev/kernel-3/tests/mail.lm2
+canonical_arena_thread_box
+closing
+E17
+cast
+  refused:
+lmx-dev/kernel-3/tests/mail.lm2
+canonical_arena_thread_box
+selection
+E17
+cast
+  refused:
+lmx-dev/kernel-3/tests/mail.lm2
+canonical_arena_thread_box
+full_registry
+E17
+cast
+  refused:
+lmx-dev/kernel-3/tests/memory.lm2
+canonical_arena_scratch_graph
+checkpoint
+S9
+@
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_structure_name_occurrence
+address
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+arena_stride_to_int
+verify
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/operator_registry.lm2
+arena_root_to_ref_mark
+find
+E17
+cast
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+arena_to_ref_lmx
+owner
+E17
+cast
+  refused:
+lmx-dev/kernel-3/tests/ownership.lm2
+arena_to_ref_lmx
+graph
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_ref_lmx
+parent
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+item_to_ref_lmx
+children
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+child_parent
+move
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/orphan.lm2
+ledger_to_size_t
+reclaimed
+E17
+return
+  refused:
+lmx-dev/kernel-3/kernel/child.lm2
+parent_arena
+publishable
+E17
+cast
+  refused:
+lmx-dev/kernel-3/tests/p0_square_terminal.lm2
+arena_graph_mode_to_int
+p0
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/parser.lm2
+text_byte_count_line_column
+offset_from_line_column
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+source_generation
+one_source
+target_shape_unknown:formal_head_record
+text_used
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+check
+run
+target_shape_unknown:formal_head_record
+current_family
+  refused:
+lmx-dev/kernel-3/tests/parser_stream.lm2
+from_bytes_to
+unescaped
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/places.lm2
+ref_int
+get
+kernel3_place_address_pending
+@x
+  refused:
+lmx-dev/kernel-3/tests/printer.lm2
+reference_count_at
+line_end
+kernel3_place_array_pending
+reference[
+  refused:
+lmx-dev/kernel-3/tests/printer.lm2
+reference_marker
+code
+kernel3_place_array_pending
+reference[
+  refused:
+lmx-dev/kernel-3/kernel/platform.lm2
+callback_release
+release
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+flag
+acquire
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+statistics
+allocations
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+statistics
+searches
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/expression.lm2
+written_used_text
+add
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/translation.lm2
+int_to_int
+failed
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/translation_map.lm2
+map_context_to_int
+seal
+B2
+pointers
+  refused:
+lmx-dev/kernel-3/kernel/translation_packet.lm2
+arena_roots_entries_number
+prepare
+B2
+pointers
+  refused:
+lmx-dev/kernel-3/kernel/callback.lm2
+packet
+enter
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/arrays.lm2
+arena_description
+dense
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+item
+alignment
+E17
+return
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_item_to_size_t
+held
+E17
+cast
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+spelling_at
+of
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/platform.lm2
+callback_release
+done
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/binding.lm2
+written_at_value
+number
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/binding_draft.lm2
+modules_at
+path
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+cell_value
+release
+kernel3_place_address_pending
+@value
+  refused:
+lmx-dev/kernel-3/kernel/counts.lm2
+add
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/platform.lm2
+buffer_size
+current
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/platform.lm2
+size_t
+id
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+counter
+load
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+flag_value_to_int
+exchange
+kernel3_place_address_pending
+@value
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+counter_value
+store
+kernel3_place_address_pending
+@value
+  refused:
+lmx-dev/kernel-3/tests/forms.lm2
+contains_to_int
+inside
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_cname.lm2
+L1CName
+name
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/platform.lm2
+stream_bytes_count
+write
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+buffer_start
+begin
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+parts
+check
+declaration_type
+item
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+parts
+preamble
+target_shape_unknown:formal_head_record
+guard
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+parts
+ending
+target_shape_unknown:formal_head_record
+guard
+  refused:
+lmx-dev/kernel-3/kernel/l1_platform.lm2
+replace_file
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_platform.lm2
+byte_at
+value
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_receivers.lm2
+buffer_start
+begin
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/l1_receivers.lm2
+say
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_receivers.lm2
+tls_runtime
+write
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+equals
+text
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+buffer_start
+begin
+kernel3_place_array_pending
+out[
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+ident
+write
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+c99
+write
+kernel3_place_array_pending
+value[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_int
+starts_c_prefixed_quote
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+scan_c_prefixed_quote_token
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+character
+is_word_start_byte
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/text.lm2
+value
+is_word_byte
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_int
+inner_dot
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+glued_mark_end
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_int
+number_at
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+scan_c_char_token
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+scan_registry_compact_atom_piece
+declaration_form
+char
+  refused:
+lmx-dev/kernel-3/tests/lexer.lm2
+answer
+fold
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/lexer.lm2
+position
+classes
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/tests/lexer.lm2
+position_stop
+answers
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/literal.lm2
+text_count_value
+floating
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/lower_unit.lm2
+unit_arena_lmx_char_to_int
+entry
+B2
+context
+  refused:
+lmx-dev/kernel-3/kernel/memory.lm2
+observed
+search
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/kernel/reparent.lm2
+home_moved_view_proposed_external_prepare
+run
+B9
+context
+  refused:
+lmx-dev/kernel-3/tests/p0_colon.lm2
+source_size_first_each_expected
+matches
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_output.lm2
+record_text
+is
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_output.lm2
+listed
+trees
+kernel3_place_array_pending
+listed[
+  refused:
+lmx-dev/kernel-3/tests/parser_output.lm2
+slot_text
+first
+target_shape_unknown:formal_head_record
+at
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+pick
+value
+target_shape_unknown:formal_head_record
+state
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+vertical_lines
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+segment_forms
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+trailer_forms
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+source_form
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+boundary
+run
+target_shape_unknown:formal_head_record
+text_used
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+dump_str
+add
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+dump_num
+add
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+push
+add
+target_shape_unknown:formal_head_record
+st_top
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+family_mark
+add
+kernel3_place_array_pending
+family_used[
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+text_str
+add
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+family8_text
+add
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+repeat_byte
+run
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+dump_indent
+add
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+prefix
+add
+target_shape_unknown:formal_head_record
+dotted
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+word
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+rec_put
+add
+target_shape_unknown:formal_head_record
+rec_used
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+dots
+add
+kernel3_synthetic_call_pending
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+field
+run
+target_shape_unknown:formal_head_record
+text_used
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+slice_copy
+make
+kernel3_place_array_pending
+source[
+  refused:
+lmx-dev/kernel-3/tests/parser_set.lm2
+printed_expected_bytes
+matches
+kernel3_place_array_pending
+printed[
+  refused:
+lmx-dev/kernel-3/tests/binding_draft.lm2
+written_used_value
+spaced
+kernel3_place_array_pending
+written[
+  refused:
+lmx-dev/kernel-3/kernel/names.lm2
+text_count_to_size_t
+hash
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/post.lm2
+Post
+API
+B7
+@
+  refused:
+lmx-dev/kernel-3/kernel/thread.lm2
+Thread
+API
+B7
+@
+  refused:
+lmx-dev/kernel-3/kernel/l1_cname.lm2
+buffer_start
+begin
+kernel3_place_array_pending
+out[
+  refused:
+lmx-dev/kernel-3/kernel/l1_cname.lm2
+bytes
+add
+kernel3_place_array_pending
+out[
+  refused:
+lmx-dev/kernel-3/kernel/l1_cname.lm2
+fnv
+hash
+declaration_form
+uint64_t
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2
+buffer_start
+begin
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2
+else_follows
+run
+target_shape_unknown:formal_head_record
+frames
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2
+spaces
+add
+target_shape_unknown:formal_head_record
+indent
+  refused:
+lmx-dev/kernel-3/kernel/l1_unit.lm2
+join
+text
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+escaped
+run
+kernel3_place_array_pending
+source[
+  refused:
+lmx-dev/kernel-3/kernel/l1_receivers.lm2
+add
+run
+target_shape_unknown:formal_head_record
+out
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+bytes
+add
+kernel3_place_array_pending
+out[
+  refused:
+lmx-dev/kernel-3/kernel/l1_text.lm2
+char_add
+add
+kernel3_place_array_pending
+out[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_quote_index
+scan_c_quoted_token
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+mark_end
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+signs_sign
+among
+kernel3_place_array_pending
+signs[
+  refused:
+lmx-dev/kernel-3/kernel/lower_callback.lm2
+unit_to_int
+declarations
+B9
+context
+  refused:
+lmx-dev/kernel-3/kernel/deliver.lm2
+Deliver
+API
+B7
+@
+  refused:
+lmx-dev/kernel-3/kernel/literal.lm2
+text_count
+literal
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+dump_slice
+add
+target_shape_unknown:formal_head_record
+text
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+dump_put
+add
+target_shape_unknown:formal_head_record
+dump_used
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+text_put
+add
+target_shape_unknown:formal_head_record
+text_used
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+codepoint
+draw
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+sign_atom
+run
+target_shape_unknown:formal_head_record
+current_family
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+blocktext
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+exact
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+multiline
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+char_constant
+run
+target_shape_unknown:formal_head_record
+char_at
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+quoted
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+numspell
+run
+target_shape_unknown:formal_head_record
+current_family
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+dotnumber
+run
+target_shape_unknown:formal_head_record
+num_end
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+segmented
+run
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+headword
+run
+target_shape_unknown:formal_head_record
+current_family
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+first_difference
+lines
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/translation_service.lm2
+arena_output_service_request
+reply
+E16
+-
+  refused:
+lmx-dev/kernel-3/kernel/manager.lm2
+Manager
+API
+B7
+@
+  refused:
+lmx-dev/kernel-3/tests/expression.lm2
+arena_type_written_used
+spelled
+S9
+@
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2
+bytes
+add
+target_shape_unknown:formal_head_record
+out
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_fn.lm2
+buffer_start
+begin
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+add
+run
+target_shape_unknown:formal_head_record
+out
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+put
+run
+kernel3_place_array_pending
+out[
+  refused:
+lmx-dev/kernel-3/kernel/l1_receivers.lm2
+grow
+ensure
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_decl.lm2
+buffer_start
+begin
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+protected_end
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/graph_dump.lm2
+bytes_count
+add
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/tests/graph_dump.lm2
+address_bytes
+doubled
+declaration_type
+grown
+  refused:
+lmx-dev/kernel-3/kernel/literal.lm2
+sign_fence
+series
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/literal.lm2
+text_count_units
+wide
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+forbidden
+is
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+quoted_escape
+run
+target_shape_unknown:formal_head_record
+escape_guard
+  refused:
+lmx-dev/kernel-3/tests/parser_random.lm2
+hexdigit
+add
+declaration_form
+size_t
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_index_to_int
+index_is_line_start
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+arena_type_to_ref_lmx
+internal_name
+S9
+@
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2
+grow
+ensure
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/l1_emit_header.lm2
+grow
+ensure
+target_shape_unknown:formal_head_record
+used
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_int
+comment_at
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/types.lm2
+floating
+written
+target_shape_unknown:formal_head_record
+bytes
+  refused:
+lmx-dev/kernel-3/tests/graph_dump.lm2
+character
+add
+kernel3_place_address_pending
+@character
+  refused:
+lmx-dev/kernel-3/kernel/literal.lm2
+buffer_code
+utf8
+kernel3_place_array_pending
+buffer[
+  refused:
+lmx-dev/kernel-3/kernel/scan.lm2
+text_end_index_start_to_size_t
+find_physical_line_end
+kernel3_place_array_pending
+text[
+  refused:
+lmx-dev/kernel-3/kernel/parser.lm2
+content
+comment_line
+target_shape_unknown:formal_head_record
+queue_comment
+  refused:
+lmx-dev/kernel-3/kernel/parser.lm2
+content
+item_line
+target_shape_unknown:formal_head_record
+document
+  refused:
+lmx-dev/kernel-3/kernel/parser.lm2
+code_message
+refused
+target_shape_unknown:formal_head_record
+set_diagnostic
+  refused:
+lmx-dev/kernel-3/kernel/fields.lm2
+span
+word
+target_shape_unknown:formal_head_record
+context
+  refused:
+lmx-dev/kernel-3/kernel/fields.lm2
+fault
+refused
+target_shape_unknown:formal_head_record
+refused
+methods lowered: 90
+methods refused: 1781
+rule:
+target_shape_unknown:result_head_record
+  methods 84
+rule:
+B1
+  methods 206
+rule:
+declaration_form
+  methods 46
+rule:
+E7
+  methods 174
+rule:
+S9
+  methods 8
+rule:
+B7
+  methods 8
+rule:
+kernel3_reference_call_pending
+  methods 1
+rule:
+owner_shape_unknown:result_head_record
+  methods 199
+rule:
+owner_shape_unknown:formal_head_record
+  methods 739
+rule:
+E17
+  methods 89
+rule:
+E12
+  methods 4
+rule:
+kernel3_place_array_pending
+  methods 51
+rule:
+kernel3_place_address_pending
+  methods 7
+rule:
+B2
+  methods 5
+rule:
+kernel3_synthetic_call_pending
+  methods 109
+rule:
+array_element
+  methods 1
+rule:
+target_shape_unknown:formal_head_record
+  methods 45
+rule:
+declaration_type
+  methods 2
+rule:
+B9
+  methods 2
+rule:
+E16
+  methods 1
+owners: 1009
+frames: 874
+kernel lower_draft: census, refusals stand

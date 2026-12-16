@@ -49,14 +49,14 @@ def deal(groups: list[list[int]], workers: int) -> list[list[int]]:
 
 
 def entry_line(program, abi: NumericABI, target_os: str | None, source_hashes: list[dict], item: dict, publish,
-               peak_rss, flow: str) -> dict:
+               peak_rss, flow: str, check_flow: bool = False) -> dict:
     """One entry, translated and timed as batch.run_batch translates it (the same keys in seconds)."""
     seconds: dict = {}
     started = time.perf_counter()
     line = {"event": "case", "case": item.get("case", item["entry"]), "entry": item["entry"], "flowMemory": flow}
     try:
         _, result, manifest = translate(program, abi, target_os, source_hashes, item["entry"], item.get("observe", []),
-                                        seconds)
+                                        seconds, check_flow)
         written = time.perf_counter()
         publish(Path(item["output"]), result)
         if item.get("manifest"):
@@ -121,7 +121,7 @@ def run_forked(args, input_files, publish, Phases, peak_rss, jobs: int) -> int:
                     with spool_file.open("w", encoding="utf-8") as stream:
                         for number in share:
                             line = entry_line(program, abi, args.target_os, source_hashes, items[number], publish,
-                                              peak_rss, args.flow_memory)
+                                              peak_rss, args.flow_memory, getattr(args, "check_flow", False))
                             line["index"] = number
                             stream.write(json.dumps(line) + "\n")
                             stream.flush()

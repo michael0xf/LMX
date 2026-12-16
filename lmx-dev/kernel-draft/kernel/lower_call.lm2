@@ -230,9 +230,10 @@ LowerCall:
             made :@LowerOwner (job\unit\owners + owner_at)
             actuals :size_t Expression\walk_node_to_size_t\actuals(grouping held)
             place :size_t 0U
+            which :size_t 0U
             while: place < made\count
                 given :size_t 0U
-                which :size_t 0U
+                which := 0U
                 while: which < actuals
                     if: LowerCall\job_node_which_to_int\place(job owner_at held which) = (cast: (int) place)
                         given := given + 1U

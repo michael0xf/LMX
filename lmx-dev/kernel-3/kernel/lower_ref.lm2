@@ -256,7 +256,7 @@ LowerRef:
             found :int LowerRef\job_lmx_to_int\index(job method)
             if: found < 0
                 return: 2
-            if: LowerOut\text_word_to_int\add(out "e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) found)) != 0 || LowerOut\text_char_to_int\put(out ']') != 0
+            if: LowerOut\text_word_to_int\add(out "lm_e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) found)) != 0 || LowerOut\text_char_to_int\put(out ']') != 0
                 return: 2
             return: 0
     ---
@@ -1323,7 +1323,7 @@ LowerRef:
                 LowerRef\job_to_int\release(made)
                 return: called
             result_type :@KernelLmx Lower\arena_data_to_lmx\returned(arena method\parent)
-            if: LowerOut\text_word_to_int\add(synthetic "LmBridge_") != 0 || LowerOut\text_number_to_int\write(synthetic place) != 0 || LowerOut\text_word_to_int\add(synthetic ":\n    e :@Ctx\n    args :@\n") != 0
+            if: LowerOut\text_word_to_int\add(synthetic "LmBridge_") != 0 || LowerOut\text_number_to_int\write(synthetic place) != 0 || LowerOut\text_word_to_int\add(synthetic ":\n    lm_e :@Ctx\n    args :@\n") != 0
                 LowerRef\job_to_int\release(made)
                 return: 2
             if: result_type != 0
@@ -1350,7 +1350,7 @@ LowerRef:
                 LowerOut\text_to_int\release(key)
                 LowerOut\text_to_int\release(bridge)
                 return: 2
-            if: LowerOut\text_word_to_int\add(key "e\\methods[") != 0 || LowerOut\text_number_to_int\write(key place) != 0 || LowerOut\text_char_to_int\put(key ']') != 0 || LowerOut\text_word_to_int\add(bridge "(cast: (@) @(LmBridge_") != 0 || LowerOut\text_number_to_int\write(bridge place) != 0 || LowerOut\text_word_to_int\add(bridge "\\call))") != 0
+            if: LowerOut\text_word_to_int\add(key "lm_e\\methods[") != 0 || LowerOut\text_number_to_int\write(key place) != 0 || LowerOut\text_char_to_int\put(key ']') != 0 || LowerOut\text_word_to_int\add(bridge "(cast: (@) @(LmBridge_") != 0 || LowerOut\text_number_to_int\write(bridge place) != 0 || LowerOut\text_word_to_int\add(bridge "\\call))") != 0
                 LowerRef\job_to_int\release(made)
                 Memory\address\free(row_actuals)
                 LowerOut\text_to_int\release(key)
@@ -1388,7 +1388,7 @@ LowerRef:
             if: called != 0
                 LowerRef\job_to_int\release(made)
                 return: called
-            if: LowerOut\text_word_to_int\add(synthetic "LmRow_") != 0 || LowerOut\text_number_to_int\write(synthetic place) != 0 || LowerOut\text_word_to_int\add(synthetic ":\n    e :@Ctx\n    arena :@\n    return: int\n    put:\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(synthetic made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(synthetic made\body\bytes made\body\used) != 0 || LowerOut\text_word_to_int\add(synthetic "        return: lm_r2\n") != 0
+            if: LowerOut\text_word_to_int\add(synthetic "LmRow_") != 0 || LowerOut\text_number_to_int\write(synthetic place) != 0 || LowerOut\text_word_to_int\add(synthetic ":\n    lm_e :@Ctx\n    arena :@\n    return: int\n    put:\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(synthetic made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(synthetic made\body\bytes made\body\used) != 0 || LowerOut\text_word_to_int\add(synthetic "        return: lm_r2\n") != 0
                 LowerRef\job_to_int\release(made)
                 return: 2
             LowerRef\job_to_int\release(made)
@@ -1491,7 +1491,7 @@ LowerRef:
                 if: LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0 || LowerOut\text_lmx_to_int\add(out result_type) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
                     return: 2
                 job\subs[call] := 2U * k
-            if: LowerCall\lm_name_text_to_int\write(out 'c' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "(e, ") != 0
+            if: LowerCall\lm_name_text_to_int\write(out 'c' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "(lm_e, ") != 0
                 return: 2
             if: number != 0U
                 if: LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0
@@ -1523,7 +1523,7 @@ LowerRef:
             prepared :int LowerCall\job_root_indent_discard_to_int\prelude(job root indent 0)
             if: prepared != 0
                 return: prepared
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "LmInstall\\run(e, ") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "LmInstall\\run(lm_e, ") != 0
                 return: 2
             written :int Lower\job_node_to_int\expression(job given)
             if: written != 0

@@ -114,7 +114,7 @@ LowerCheck:
                     declarations := source + source_bytes
                     methods := declarations + declarations_bytes
                 # a case whose name starts with refuse_ expects the refusal of the lowering: the rule is the text of the declarations
-                refusing :int (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "refuse_" 7U) = 0))
+                refusing :int (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "refuse_" 7U) = 0 || Memory\left_right_count\compare(reference + at + 3U "rec_refuse_" 11U) = 0))
                 # a case named text_ is compared as text and not printed: the printers of P2 do not print the form yet (the request to Haiku)
                 printing :int (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "text_" 5U) != 0))
                 if: chosen = 0U || Memory\left_right_count\compare(reference + at + 3U prefix chosen) = 0

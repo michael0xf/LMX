@@ -2706,7 +2706,7 @@ probe:
     run:
         x :int 5
         return: x
-== rec_text 73 103 134
+== rec_text 73 103 140
 probe:
     return: int
     run:
@@ -2718,9 +2718,16 @@ struct: Ctx
 struct: S_l_probe_f97691246db266f1
     result :int 0
 probe:
-    e :@Ctx
-    s :@S_l_probe_f97691246db266f1
+    lm_e :@Ctx
+    lm_s :@S_l_probe_f97691246db266f1
     return: int
     run:
         t :@char cast: (@char) "abc"
         return: 0
+== rec_refuse_reserved_prefix 73 20 0
+probe:
+    return: int
+    run:
+        lm_x :int 1
+        return: lm_x
+generated_name_clash

@@ -867,9 +867,10 @@ Typing:
                     if: walk\lists[i]\owner != 0U && (walk\nodes + (walk\lists[i]\owner - 1U)) = made
                         at :size_t 0U
                         while: at < walk\lists[i]\count
-                            # the input the actual fills, by its label or its order in the declaration (a := 2 may stand second in the list)
+                            # the input the actual fills, by its label or its order in the declaration (a := 2 may stand second in the list);
+                            # a named automatic TYPE takes no position, so its actual has no place and is taken by its label (ruling C)
                             place :size_t walk\actuals[walk\lists[i]\first + at]\place
-                            if: place != 0U && Typing\walk_kind_position_to_int\position(binding data kind place - 1U) = 1
+                            if: (place != 0U && Typing\walk_kind_position_to_int\position(binding data kind place - 1U) = 1) || (place = 0U && walk\actuals[walk\lists[i]\first + at]\label != 0)
                                 supplied := 1
                                 node :size_t Expression\walk_node_to_size_t\unwrapped(walk walk\roots[walk\lists[i]\first + at])
                                 # a labelled actual takes the value it assigns, as Expression\walk_owner_at_to_size_t\actual does

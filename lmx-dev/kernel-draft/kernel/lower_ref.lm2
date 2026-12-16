@@ -606,6 +606,136 @@ LowerRef:
                 at := at + 1U
             return: 0
     ---
+    # why the shape of a DATA cannot be captured, from the contract Binding made of it, for the refusal that names it: the first cause that applies, into kept (the codes are in the field shape_why
+    # of LowerOwner), and the slot it blames into blamed (a place, or the result; 0 for the contract); kept is 17, another cause, where none of them applies. It reads, it changes nothing
+    job_data_code_slot_to_int:
+        job :@LowerJob
+        data :@BindingData
+        kept :@size_t
+        blamed :@size_t
+        return: int
+        why:
+            kept@ := 17U
+            blamed@ := 0U
+            if: data = 0 || data\known != 1
+                kept@ := 1U
+                return: 0
+            if: data\answer != Binding\answers\present && data\answer != Binding\answers\absent
+                kept@ := 2U
+                return: 0
+            node :@ExpressionNode (cast: (@ExpressionNode) Memory\count_size\allocate(1U sizeof(ExpressionNode)))
+            if: node = 0
+                return: 0
+            if: data\answer = Binding\answers\present
+                if: data\result_slot = 0 || data\result_head = 0
+                    kept@ := 3U
+                    blamed@ := (cast: (size_t) data\result_slot)
+                    Memory\address\free(node)
+                    return: 0
+                if: LowerRef\job_data_node_to_int\result_type(job data node) = 3
+                    kept@ := 17U
+                    if: data\result_kind >= 0 && data\result_kind <= 5
+                        kept@ := 4U + (cast: (size_t) data\result_kind)
+                    blamed@ := (cast: (size_t) data\result_slot)
+                    Memory\address\free(node)
+                    return: 0
+            at :size_t 0U
+            while: at < data\count && data\formals != 0
+                formal :@BindingFormal data\formals + at
+                if: LowerRef\job_formal_node_to_int\known_type(job formal node) = 3
+                    blamed@ := (cast: (size_t) formal\slot)
+                    if: formal\head = 0 && formal\type = 0
+                        kept@ := 10U
+                    else:
+                        kept@ := 17U
+                        if: formal\kind >= 0 && formal\kind <= 5
+                            kept@ := 11U + (cast: (size_t) formal\kind)
+                    Memory\address\free(node)
+                    return: 0
+                at := at + 1U
+            Memory\address\free(node)
+            return: 0
+    ---
+    # the word of a refusal that a shape is unknown: site 0 the owner of the method being lowered, 1 the target of a call; why the cause (LowerRef job_data_code_slot_to_int why; 0 where none was kept)
+    int_int_to_ref_char:
+        site :int
+        why :int
+        return: @char
+        rule:
+            if: site = 0
+                if: why = 1
+                    return: "owner_shape_unknown:contract"
+                if: why = 2
+                    return: "owner_shape_unknown:answer"
+                if: why = 3
+                    return: "owner_shape_unknown:result_slot"
+                if: why = 4
+                    return: "owner_shape_unknown:result_head_none"
+                if: why = 5
+                    return: "owner_shape_unknown:result_head_record"
+                if: why = 6
+                    return: "owner_shape_unknown:result_head_model"
+                if: why = 7
+                    return: "owner_shape_unknown:result_head_signature"
+                if: why = 8
+                    return: "owner_shape_unknown:result_head_array"
+                if: why = 9
+                    return: "owner_shape_unknown:result_head_typed"
+                if: why = 10
+                    return: "owner_shape_unknown:formal_none"
+                if: why = 11
+                    return: "owner_shape_unknown:formal_head_none"
+                if: why = 12
+                    return: "owner_shape_unknown:formal_head_record"
+                if: why = 13
+                    return: "owner_shape_unknown:formal_head_model"
+                if: why = 14
+                    return: "owner_shape_unknown:formal_head_signature"
+                if: why = 15
+                    return: "owner_shape_unknown:formal_head_array"
+                if: why = 16
+                    return: "owner_shape_unknown:formal_head_typed"
+                if: why = 17
+                    return: "owner_shape_unknown:other"
+                return: "owner_shape_unknown"
+            if: site = 1
+                if: why = 1
+                    return: "target_shape_unknown:contract"
+                if: why = 2
+                    return: "target_shape_unknown:answer"
+                if: why = 3
+                    return: "target_shape_unknown:result_slot"
+                if: why = 4
+                    return: "target_shape_unknown:result_head_none"
+                if: why = 5
+                    return: "target_shape_unknown:result_head_record"
+                if: why = 6
+                    return: "target_shape_unknown:result_head_model"
+                if: why = 7
+                    return: "target_shape_unknown:result_head_signature"
+                if: why = 8
+                    return: "target_shape_unknown:result_head_array"
+                if: why = 9
+                    return: "target_shape_unknown:result_head_typed"
+                if: why = 10
+                    return: "target_shape_unknown:formal_none"
+                if: why = 11
+                    return: "target_shape_unknown:formal_head_none"
+                if: why = 12
+                    return: "target_shape_unknown:formal_head_record"
+                if: why = 13
+                    return: "target_shape_unknown:formal_head_model"
+                if: why = 14
+                    return: "target_shape_unknown:formal_head_signature"
+                if: why = 15
+                    return: "target_shape_unknown:formal_head_array"
+                if: why = 16
+                    return: "target_shape_unknown:formal_head_typed"
+                if: why = 17
+                    return: "target_shape_unknown:other"
+                return: "target_shape_unknown"
+            return: "shape_unknown"
+    ---
     # Interpret the TYPE already recorded on a formal. No node or contract
     # pointer is retained: only the persistent descriptor enters a shape.
     job_formal_node_to_int:
@@ -903,6 +1033,14 @@ LowerRef:
         data :@BindingData
         return: int
         capture:
+            raw :int LowerRef\job_owner_data_to_int\capture_raw(job owner_index data)
+            if: raw = 3 && job != 0 && job\unit != 0 && job\unit\owners != 0 && owner_index < job\unit\owner_count
+                size_t: kept := 17U, blamed := 0U
+                LowerRef\job_data_code_slot_to_int\why(job data @kept @blamed)
+                job\unit\owners[owner_index]\shape_why := (cast: (int) kept)
+                job\unit\owners[owner_index]\shape_why_slot := (cast: (@@) blamed)
+            return: raw
+        capture_raw:
             if: job = 0 || job\unit = 0 || job\grouping = 0 || job\grouping\binding = 0 || job\grouping\refusal = 0 || data = 0
                 return: 3
             if: data\known != 1
@@ -1065,7 +1203,7 @@ LowerRef:
             if: captured != 0
                 if: was_known = 1
                     return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "target_shape_revalidation_failed") - 1
-                return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown") - 1
+                return: 0 - Lower\job_slot_rule_to_int\refuse(job slot LowerRef\int_int_to_ref_char\rule(1 job\unit\owners[owner_index]\shape_why)) - 1
             representative :size_t job\unit\owners[owner_index]\shape_representative
             if: representative >= job\unit\owner_count || job\unit\owners[representative]\shape_known != 1
                 return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "target_shape_revalidation_failed") - 1
@@ -1102,7 +1240,9 @@ LowerRef:
             if: checked = 2
                 return: -1
             if: checked != 0
-                return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown") - 1
+                size_t: kept := 17U, blamed := 0U
+                LowerRef\job_data_code_slot_to_int\why(job data @kept @blamed)
+                return: 0 - Lower\job_slot_rule_to_int\refuse(job slot LowerRef\int_int_to_ref_char\rule(1 (cast: (int) kept))) - 1
             at :size_t 0U
             while: at < unit\owner_count
                 if: unit\owners[at]\data = target
